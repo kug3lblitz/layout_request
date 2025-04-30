@@ -1,0 +1,59 @@
+services:
+  lr-app:
+    build: .
+    container_name: lr-app
+    # for new projects
+    # working_dir: /var/www/html
+    # uncomment these lines and comment the preceding once project is set up
+    working_dir: /var/www/html/lr
+    command: php artisan serve --host=0.0.0.0
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8010:8000"
+    networks:
+      - lr-network
+
+  lr-webserver:
+    image: nginx:alpine
+    container_name: lr-webserver
+    restart: unless-stopped
+    ports:
+      - "86:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - lr-network
+
+  lr-db:
+    image: mariadb:latest
+    container_name: lr-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: laravel
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: root
+      MYSQL_USER: root
+    volumes:
+      - lrdata:/var/lib/mysql
+    ports:
+      - "3309:3306"
+    networks:
+      - lr-network
+
+  lr-redis:
+    image: redis:latest
+    container_name: lr-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    networks:
+      - lr-network
+
+networks:
+  lr-network:
+    driver: bridge
+
+volumes:
+  lrdata:
