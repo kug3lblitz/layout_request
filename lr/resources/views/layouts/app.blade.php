@@ -28,6 +28,17 @@
             @endif
 
             <!-- Page Content -->
+            @if (session()->has('message'))
+                <div class="mb-4 font-medium text-sm text-green-600">
+                    {{ session('message') }}
+                </div>
+            @endif
+
+            @if (session()->has('error'))
+                <div class="mb-4 font-medium text-sm text-red-600">
+                    {{ session('error') }}
+                </div>
+            @endif
             <main>
                 {{ $slot }}
             </main>
