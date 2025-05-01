@@ -37,30 +37,4 @@ class LayoutRequestController extends Controller
 
         return redirect()->route('dashboard')->with('message', 'Request created successfully!');
     }
-
-    public function claimedRequests()
-    {
-        $requests = LayoutRequest::where('claimed_by', auth()->id())->get();
-        return view('claimed-requests', compact('requests'));
-    }
-
-    public function claim($id)
-    {
-        $request = LayoutRequest::findOrFail($id);
-        $request->claimed_by = auth()->id();
-        $request->save();
-
-        return redirect()->route('claimed-requests')->with('message', 'Request claimed successfully!');
-    }
-
-    public function unclaim($id)
-    {
-        $request = LayoutRequest::findOrFail($id);
-        if ($request->claimed_by === auth()->id()) {
-            $request->claimed_by = null;
-            $request->save();
-        }
-
-        return redirect()->route('claimed-requests')->with('message', 'Request unclaimed successfully!');
-    }
 }

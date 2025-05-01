@@ -1,7 +1,9 @@
-<div>
-    <h2 class="text-lg font-medium text-gray-900">
-        Submit a New Layout Request
-    </h2>
+<div style="width: 80%; margin: 0 auto; padding-top: 2em;">
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Submit a New Layout Request') }}
+        </h2>
+    </x-slot>
 
     @if (session('message'))
         <div class="mb-4 font-medium text-sm text-green-600">

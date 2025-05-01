@@ -11,7 +11,7 @@ Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-Route::get('claimed-requests', [LayoutRequestController::class, 'claimedRequests'])
+Route::get('claimed-requests', \App\Livewire\ClaimedRequests::class)
     ->middleware(['auth', 'verified'])
     ->name('claimed-requests');
 
