@@ -22,7 +22,7 @@ return new class extends Migration
              $table->string('customer')->nullable();
              $table->unsignedBigInteger('entered_by');
              $table->string('serial')->nullable();
-             $table->string('dwg')->nullable();
+             $table->json('dwg')->nullable();
              $table->timestamp('closed_on')->nullable();
              $table->unsignedBigInteger('claimed_by')->nullable();
              $table->timestamps();

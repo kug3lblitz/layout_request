@@ -36,7 +36,7 @@
                     </td>
                      <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $request->created_at->format('Y-m-d') }}</td>
                      <td class="px-6 py-4.whitespace-nowrap.text-sm.text-gray-500"
-                        <button wire:click="viewRequest({{ $request->id }})" class="text-indigo-600 hover:text-indigo-900">View</button>
+                        <button wire:click="viewRequest({{ $request->id }})" id="requestViewButton" class="text-indigo-600 hover:text-indigo-900">View</button>
                      </td>
                 </tr>
             @empty

@@ -6,7 +6,7 @@
     </x-slot>
 
     @if (session('message'))
-        <div class="mb-4 font-medium text-sm text-green-600">
+        <div class="mb-4 font-medium text-sm text-green-600" style="font-size: 1em; font-weight: 600; background: black; padding: 0.5em;">
             {{ session('message') }}
         </div>
     @endif
@@ -36,10 +36,10 @@
         </div>
 
         <div>
-            <x-input-label for="attachment" :value="__('Attachments (Optional)')" />
-            <input id="attachment" wire:model="attachment" type="file" class="mt-1 block w-full" />
-            <div wire:loading wire:target="attachment" class="mt-2 text-sm text-gray-500">Uploading...</div>
-            <x-input-error :messages="$errors->get('attachment')" class="mt-2" />
+            <x-input-label for="attachments" :value="__('Attachments (Optional - select multiple)')" />
+            <input id="attachments" wire:model="attachments" type="file" multiple class="mt-1 block w-full" />
+            <div wire:loading wire:target="attachments" class="mt-2 text-sm text-gray-500">Uploading...</div>
+            <x-input-error :messages="$errors->get('attachments.*')" class="mt-2" />
         </div>
 
         <div class="flex items-center gap-4">

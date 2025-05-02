@@ -14,13 +14,13 @@ class NewRequest extends Component
     public $title;
     public $description;
     public $pool_type;
-    public $attachment;
+    public $attachments = [];
 
     protected $rules = [
         'title' => 'required|string|max:255',
         'description' => 'required|string|max:1000',
         'pool_type' => 'required|string|max:255',
-        'attachment' => 'nullable|file|max:10240', // 10MB max
+        'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
     ];
 
     public function submitRequest()
@@ -37,9 +37,14 @@ class NewRequest extends Component
             'description' => $this->description,
         ]);
 
-        if ($this->attachment) {
-            $path = $this->attachment->store('attachments');
-            $layoutRequest->dwg = $path;
+        // handle file uploads
+        $paths = [];
+        foreach ($this->attachments as $attachment) {
+            $paths[] = $attachment->store('attachments', 'public');
+        }
+
+        if (!empty($paths)) {
+            $layoutRequest->dwg = json_encode($paths);
             $layoutRequest->save();
         }
 
