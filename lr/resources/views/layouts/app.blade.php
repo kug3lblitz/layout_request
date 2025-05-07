@@ -28,14 +28,14 @@
             @endif
 
             <!-- Page Content -->
-            @if (session()->has('message'))
-                <div class="mb-4 font-medium text-sm text-green-600">
+            @if (session('message'))
+                <div class="mb-4 font-medium text-sm text-green-600" style="font-size: 1em; font-weight: 600; background: black; padding: 0.5em;">
                     {{ session('message') }}
                 </div>
             @endif
 
-            @if (session()->has('error'))
-                <div class="mb-4 font-medium text-sm text-red-600">
+            @if (session('error'))
+                <div class="mb-4 font-medium text-sm text-red-600" style="font-size: 1em; font-weight: 600; background: black; padding: 0.5em;">
                     {{ session('error') }}
                 </div>
             @endif

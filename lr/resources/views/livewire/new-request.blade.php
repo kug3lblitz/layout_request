@@ -5,12 +5,6 @@
         </h2>
     </x-slot>
 
-    @if (session('message'))
-        <div class="mb-4 font-medium text-sm text-green-600" style="font-size: 1em; font-weight: 600; background: black; padding: 0.5em;">
-            {{ session('message') }}
-        </div>
-    @endif
-
     <form wire:submit.prevent="submitRequest" class="space-y-6">
         <div>
             <x-input-label for="title" :value="__('Request Title')" />
