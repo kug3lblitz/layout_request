@@ -13,6 +13,38 @@ class LayoutRequestController extends Controller
         return view('dashboard', compact('requests'));
     }
 
+    public function storeComment(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'comment' => 'required|string',
+        ]);
+
+        $layoutRequest = LayoutRequest::findOrFail($id);
+
+        $layoutRequest->comments()->create([
+            'user_id' => auth()->id(),
+            'comment' => $validated['comment'],
+        ]);
+
+        return redirect()->back()->with('message', 'Comment added successfully!');
+    }
+
+    public function closeRequest(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'closing_comment' => 'required|string',
+        ]);
+
+        $layoutRequest = LayoutRequest::findOrFail($id);
+
+        $layoutRequest->update([
+            'status' => 'closed',
+            'closing_comment' => $validated['closing_comment'],
+        ]);
+
+        return redirect()->route('dashboard')->with('message', 'Request closed successfully!');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

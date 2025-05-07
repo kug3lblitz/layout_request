@@ -26,6 +26,14 @@ Route::post('claim/{id}', [LayoutRequestController::class, 'claim'])
     ->middleware(['auth', 'verified'])
     ->name('claim-request');
 
+Route::post('comments/{id}', [LayoutRequestController::class, 'storeComment'])
+    ->middleware(['auth', 'verified'])
+    ->name('comments.store');
+
+Route::post('close-request/{id}', [LayoutRequestController::class, 'closeRequest'])
+    ->middleware(['auth', 'verified'])
+    ->name('requests.close');
+
 Route::post('unclaim/{id}', [LayoutRequestController::class, 'unclaim'])
     ->middleware(['auth', 'verified'])
     ->name('unclaim-request');

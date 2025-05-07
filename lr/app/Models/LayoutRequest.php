@@ -8,12 +8,17 @@ class LayoutRequest extends Model
 {
     protected $fillable = [
         'status', 'type', 'express', 'priority', 'dealer', 'order', 'customer',
-        'entered_by', 'serial', 'dwg', 'closed_on', 'claimed_by',
+        'entered_by', 'serial', 'dwg', 'closed_on', 'claimed_by', 'closing_comment',
     ];
 
     public function enteredBy()
     {
         return $this->belongsTo(User::class, 'entered_by');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'layout_request_id');
     }
 
     public function claimedBy()
