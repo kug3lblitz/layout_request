@@ -19,6 +19,5 @@ Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
 
 // Public channel for layout requests
 Broadcast::channel('layout-request.{id}', function ($user, $id) {
-    // This is a public channel, so anyone can subscribe
-    return true;
+    return Auth::check(); // Only check if the user is logged in
 });

@@ -9,7 +9,7 @@
                 @if (count($comments) > 0)
                     <ul class="mb-4 space-y-4" id="comments-container">
                         @foreach ($comments as $comment)
-                            <li class="p-3 bg-gray-50 rounded-lg transition-all duration-500 {{ $loop->first ? 'comment-highlight' : '' }}" 
+                            <li class="p-3 bg-gray-50 rounded-lg transition-all duration-500 {{ $loop->first ? 'comment-highlight' : '' }}"
                                 wire:key="comment-{{ $comment['id'] }}" id="comment-{{ $comment['id'] }}">
                                 <div class="flex items-start justify-between">
                                     <div>
@@ -48,44 +48,46 @@
                 </svg>
                 Receiving new comments...
             </div>
-            
-            <script>
-                // Use a different approach to avoid DOM ready issues
-                if (window.commentListenersInitialized !== true) {
-                    window.commentListenersInitialized = true;
-                    console.log('Setting up comment event listeners');
-                    // Store request ID in the window for debugging
-                    window.currentLayoutRequestId = "{{ $layoutRequest->id }}";
-                    
+
+            <script defer>
+                 if (window.commentListenersInitialized !== true) {
+                     window.commentListenersInitialized = true;
+                     console.log('Setting up comment event listeners');
+                     // Store request ID in the window for debugging
+                     window.currentLayoutRequestId = "{{ $layoutRequest->id }}";
                     // Listen for Echo events from the bootstrap.js file
-                    document.addEventListener('echo-comment-received', function(e) {
-                        console.log('Comment received via Echo:', e.detail);
-                        
-                        // Show notification
-                        const notification = document.getElementById('comment-notification');
-                        if (notification) {
-                            notification.classList.remove('hidden');
-                            setTimeout(() => {
-                                notification.classList.add('hidden');
-                            }, 3000);
-                        }
-                        
-                        // Use a safer way to dispatch Livewire events
-                        if (window.Livewire) {
-                            window.Livewire.dispatch('refreshComments');
-                        }
-                        
-                        // Animate the comments container
-                        const commentsContainer = document.getElementById('comments-container');
-                        if (commentsContainer) {
-                            commentsContainer.classList.add('comments-updated');
-                            setTimeout(() => {
-                                commentsContainer.classList.remove('comments-updated');
-                            }, 1000);
-                        }
-                    });
-                }
-            </script>
+                     if (typeof window.Echo !== 'undefined') {
+                         window.Echo.channel(`layout-request.{{ $layoutRequest->id }}`)
+                         .listen('.comment.added', (e) => {
+                             console.log('Comment received via Echo:', e);
+                             // Show notification
+                             const notification = document.getElementById('comment-notification');
+                             if (notification) {
+                                 notification.classList.remove('hidden');
+                                 setTimeout(() => {
+                                     notification.classList.add('hidden');
+                                 }, 3000);
+                             }
+
+                             // Use a safer way to dispatch Livewire events
+                             if (window.Livewire) {
+                                 window.Livewire.dispatch('refreshComments');
+                             }
+
+                             // Animate the comments container
+                             const commentsContainer = document.getElementById('comments-container');
+                             if (commentsContainer) {
+                                 commentsContainer.classList.add('comments-updated');
+                                 setTimeout(() => {
+                                     commentsContainer.classList.remove('comments-updated');
+                                 }, 1000);
+                             }
+                         });
+                     } else {
+                         console.error('Laravel Echo is not initialized!');
+                     }
+                 }
+             </script>
 
             @if($layoutRequest->status !== 'closed')
                 <div class="mt-8 pt-6 border-t border-gray-200">

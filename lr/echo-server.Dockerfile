@@ -1,4 +1,4 @@
-FROM node:lts-alpine
+FROM node:current-alpine3.20
 
 WORKDIR /app
 

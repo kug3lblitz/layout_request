@@ -13,12 +13,12 @@ class RequestComments extends Component
     public $layoutRequest;
     public $comment = '';
     public $closingComment = '';
-    
+
     // This will be filled by the subscription from Echo
     public $comments = [];
 
     // We'll set up listeners in getListeners() to target specific channels
-    protected $listeners = ['echo-new-comment' => 'refreshComments'];
+    protected $listeners = [];
 
     public function mount($requestId)
     {
@@ -30,27 +30,27 @@ class RequestComments extends Component
     {
         return [
             // For socket.io based Echo server
-            "echo-private:layout-request.{$this->layoutRequest->id},.comment.added" => 'handleEchoEvent',
+            "echo-private:layout-request.{$this->layoutRequest->id},comment.added" => 'handleEchoEvent',
             // Include the standard Livewire refresh listener
             'refreshComments' => 'refreshComments'
         ];
     }
-    
+
     public function handleEchoEvent($event)
     {
         // Log the event for debugging
         Log::info('Comment received via broadcast', ['event' => $event]);
-        
+
         // Add a flash message for debugging
         session()->flash('message', 'New comment received via broadcast!');
-        
+
         // Refresh comments
         $this->refreshComments();
-        
+
         // Notify the browser for UI updates
         $this->dispatch('comment-received', $event);
     }
-    
+
     public function refreshComments()
     {
         // Refresh data without a full page reload
@@ -70,15 +70,9 @@ class RequestComments extends Component
         ]);
 
         $this->comment = '';
-        
+
         // Broadcast the event
         event(new CommentAdded($newComment));
-        
-        // Re-fetch the layout request to get updated comments
-        $this->refreshComments();
-        
-        // Notify other Livewire components on the same page
-        $this->dispatch('echo-new-comment');
     }
 
     public function closeRequest()
