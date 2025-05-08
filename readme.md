@@ -1,9 +1,60 @@
 # layout request template
 
+NEW SETUP FLOW
+# Rebuild assets
+docker exec -it lr-app npm run build
+
+# Restart the containers
+docker-compose down
+docker-compose up -d
+
+# Clear Laravel caches
+docker exec -it lr-app php artisan config:clear
+docker exec -it lr-app php artisan cache:clear
+docker exec -it lr-app php artisan route:clear
+
+# Ensure queue worker is running
+docker exec -d lr-app php artisan queue:work
 
 FEATURE requests
 emails go to person who opened ticket, salesperson, engineer, and any others that they want to specify
 make it so that people cannot edit any of these records once they're entered
+
+## Real-time Comments System Documentation
+
+### Overview
+
+The Layout Request application includes a real-time comments system that allows users to add comments to layout requests and see them appear in real-time for all users viewing the same request. This is implemented using Laravel Echo Server, Redis, and Livewire, without relying on external services like Pusher.
+
+### System Components
+
+1. **Laravel Echo Server**: A WebSocket server that handles broadcasting events to connected clients.
+2. **Redis**: Used for both the queue system and as the pub/sub mechanism for broadcasting.
+3. **Livewire**: For dynamic UI updates without page reloads.
+4. **Laravel Events**: The `CommentAdded` event is dispatched when a new comment is created.
+
+### Architecture
+
+When a user adds a comment:
+1. The Livewire component saves the comment to the database
+2. It dispatches a `CommentAdded` event
+3. Laravel broadcasts this event via Redis
+4. Laravel Echo Server picks up the event and sends it to all connected clients
+5. Client-side JavaScript receives the event and updates the UI
+
+### Maintenance and Troubleshooting
+
+If comments are not appearing in real-time:
+
+1. **Check if Laravel Echo Server is running**:
+   ```bash
+   docker logs lr-echo-server
+
+### further troubleshooting
+  docker logs -f lr-echo-server
+  docker exec lr-app php artisan queue:listen --verbose
+  docker exec lr-app php artisan tinker --execute="echo \Illuminate\Support\Facades\Redis::connection()->ping();"
+
 
 This will be a standalone implementation of functionality already present within kitquote - the "requests" section
 	- collect information from csr's, send email to engineering

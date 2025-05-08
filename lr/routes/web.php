@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Broadcast;
 use App\Http\Controllers\LayoutRequestController;
 
 Route::get('/', function () {
@@ -45,5 +46,8 @@ Route::view('profile', 'profile')
 Route::get('request-details/{id}', \App\Livewire\RequestDetails::class)
     ->middleware(['auth', 'verified'])
     ->name('request-details');
+
+// Broadcasting routes
+Broadcast::routes(['middleware' => ['auth']]);
 
 require __DIR__.'/auth.php';

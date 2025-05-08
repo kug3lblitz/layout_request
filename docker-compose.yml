@@ -50,6 +50,27 @@ services:
       - "6380:6379"
     networks:
       - lr-network
+      
+  lr-echo-server:
+    build:
+      context: ./lr
+      dockerfile: echo-server.Dockerfile
+    container_name: lr-echo-server
+    restart: unless-stopped
+    ports:
+      - "6001:6001"
+    environment:
+      - REDIS_HOST=lr-redis
+      - REDIS_PORT=6379
+      - LARAVEL_HOST=lr-app
+      - LARAVEL_PORT=8000
+    volumes:
+      - ./lr:/app 
+    depends_on:
+      - lr-redis
+      - lr-app
+    networks:
+      - lr-network
 
 networks:
   lr-network:

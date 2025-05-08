@@ -16,6 +16,8 @@ class RequestDetails extends Component
         $this->request = LayoutRequest::findOrFail($id);
     }
 
+    // No need to modify this component's render method as we're keeping
+    // the overall structure but using a nested component for comments
     public function render()
     {
         return view('livewire.request-details')->layout('layouts.app');

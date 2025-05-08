@@ -19,6 +19,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Enable serialization of models with relationships for broadcasting
+        if (method_exists(\Illuminate\Database\Eloquent\Model::class, 'preventLazyLoading')) {
+            \Illuminate\Database\Eloquent\Model::preventLazyLoading();
+        }
+        
+        // Make sure broadcasting works with Redis
+        \Illuminate\Support\Facades\Broadcast::routes();
     }
 }
