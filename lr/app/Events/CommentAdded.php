@@ -8,7 +8,6 @@ use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Broadcasting\PrivateChannel;
 
 class CommentAdded implements ShouldBroadcast
 {
@@ -32,8 +31,7 @@ class CommentAdded implements ShouldBroadcast
     public function broadcastOn(): array
     {
         return [
-            // Using a public channel for simplicity
-            // You can change to a private channel if you need authentication
+            // Using a public channel without prefix - Laravel will add the prefix automatically
             new Channel('layout-request.' . $this->comment->layout_request_id),
         ];
     }

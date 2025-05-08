@@ -8,11 +8,17 @@
     color: white;
     padding: 10px 15px;
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     z-index: 1000;
     transition: all 0.3s ease;
     transform: translateY(0);
     opacity: 1;
+    animation: notification-appear 0.3s ease;
+}
+
+@keyframes notification-appear {
+    0% { transform: translateY(-30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
 }
 
 .comment-notification.hidden {
@@ -28,6 +34,7 @@
 
 @keyframes highlight-comment {
     0% { background-color: rgba(79, 70, 229, 0.2); }
+    50% { background-color: rgba(79, 70, 229, 0.1); }
     100% { background-color: rgb(249, 250, 251); }
 }
 
@@ -38,7 +45,14 @@
 
 @keyframes container-updated {
     0% { box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.5); }
+    50% { box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.3); }
     100% { box-shadow: none; }
+}
+
+/* Background animation for comment updates */
+.bg-blue-50 {
+    transition: background-color 0.5s ease;
+    background-color: rgba(219, 234, 254, 0.5) !important;
 }
 
 /* Loading indicator styles */

@@ -2,10 +2,10 @@
     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
         <div class="p-6 text-gray-900">
             <h3 class="text-lg font-semibold mb-4">Comments <span class="text-sm text-blue-600">(Real-time)</span></h3>
-            <div id="comment-notification" class="comment-notification hidden">
+            <div id="comment-notification" class="comment-notification hidden bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4">
                 New comment received!
             </div>
-            <div wire:poll.60s>
+            <div>
                 @if (count($comments) > 0)
                     <ul class="mb-4 space-y-4" id="comments-container">
                         @foreach ($comments as $comment)
@@ -50,44 +50,84 @@
             </div>
 
             <script defer>
-                 if (window.commentListenersInitialized !== true) {
-                     window.commentListenersInitialized = true;
-                     console.log('Setting up comment event listeners');
-                     // Store request ID in the window for debugging
-                     window.currentLayoutRequestId = "{{ $layoutRequest->id }}";
-                    // Listen for Echo events from the bootstrap.js file
-                     if (typeof window.Echo !== 'undefined') {
-                         window.Echo.channel(`layout-request.{{ $layoutRequest->id }}`)
-                         .listen('.comment.added', (e) => {
-                             console.log('Comment received via Echo:', e);
-                             // Show notification
-                             const notification = document.getElementById('comment-notification');
-                             if (notification) {
-                                 notification.classList.remove('hidden');
-                                 setTimeout(() => {
-                                     notification.classList.add('hidden');
-                                 }, 3000);
-                             }
-
-                             // Use a safer way to dispatch Livewire events
-                             if (window.Livewire) {
-                                 window.Livewire.dispatch('refreshComments');
-                             }
-
-                             // Animate the comments container
-                             const commentsContainer = document.getElementById('comments-container');
-                             if (commentsContainer) {
-                                 commentsContainer.classList.add('comments-updated');
-                                 setTimeout(() => {
-                                     commentsContainer.classList.remove('comments-updated');
-                                 }, 1000);
-                             }
-                         });
-                     } else {
-                         console.error('Laravel Echo is not initialized!');
-                     }
-                 }
-             </script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (window.commentListenersInitialized !== true) {
+                        window.commentListenersInitialized = true;
+                        console.log('Setting up comment event listeners');
+                        // Store request ID in the window for debugging
+                        window.currentLayoutRequestId = "{{ $layoutRequest->id }}";
+                         
+                        // Listen for Echo events from the bootstrap.js file
+                        if (typeof window.Echo !== 'undefined') {
+                            console.log('Echo is available, setting up listeners');
+                            // Listen on the public channel with the Redis prefix
+                            // The Redis prefix is set in config/database.php
+                            const channelName = `layoutrequestservice_database_layout-request.{{ $layoutRequest->id }}`;
+                            console.log('Subscribing to channel:', channelName);
+                            window.Echo.channel(channelName)
+                            .listen('.comment.added', (e) => {
+                                console.log('Comment received via Echo:', e);
+                                // Show notification
+                                const notification = document.getElementById('comment-notification');
+                                if (notification) {
+                                    notification.classList.remove('hidden');
+                                    setTimeout(() => {
+                                        notification.classList.add('hidden');
+                                    }, 3000);
+                                }
+                                 
+                                // Use Livewire to refresh comments
+                                if (window.Livewire) {
+                                    console.log('Dispatching commentReceived event to Livewire');
+                                    window.Livewire.dispatch('commentReceived', e);
+                                }
+                                 
+                                // Animate the comments container
+                                const commentsContainer = document.getElementById('comments-container');
+                                if (commentsContainer) {
+                                    commentsContainer.classList.add('bg-blue-50');
+                                    setTimeout(() => {
+                                        commentsContainer.classList.remove('bg-blue-50');
+                                    }, 1000);
+                                }
+                            });
+                        } else {
+                            console.error('Laravel Echo is not initialized!');
+                        }
+                         
+                        // Listen for Livewire events
+                        document.addEventListener('livewire:initialized', () => {
+                            console.log('Livewire initialized, setting up event listeners');
+                             
+                            // Listen for comment-received event from Livewire
+                            Livewire.on('comment-received', (event) => {
+                                console.log('comment-received event from Livewire:', event);
+                                // Show notification
+                                const notification = document.getElementById('comment-notification');
+                                if (notification) {
+                                    notification.classList.remove('hidden');
+                                    setTimeout(() => {
+                                        notification.classList.add('hidden');
+                                    }, 3000);
+                                }
+                            });
+                             
+                            // Listen for comments-refreshed event from Livewire
+                            Livewire.on('comments-refreshed', () => {
+                                console.log('Comments refreshed by Livewire');
+                                // Highlight the comments container
+                                const commentsContainer = document.getElementById('comments-container');
+                                if (commentsContainer) {
+                                    commentsContainer.classList.add('bg-blue-50');
+                                    setTimeout(() => {
+                                        commentsContainer.classList.remove('bg-blue-50');
+                                    }, 1000);
+                                }
+                            });
+                        });
+                    }
+                });
+            </script>
 
             @if($layoutRequest->status !== 'closed')
                 <div class="mt-8 pt-6 border-t border-gray-200">

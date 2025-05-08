@@ -45,7 +45,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Listen to layout request channel if we have an ID
     if (requestId) {
         try {
-            const channelName = `layout-request.${requestId}`;
+            const redisPrefix = 'layoutrequestservice_database_';
+            const channelName = `${redisPrefix}layout-request.${requestId}`;
             console.log(`Subscribing to channel: ${channelName}`);
             
             window.Echo.channel(channelName)

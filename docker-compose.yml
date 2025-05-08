@@ -71,6 +71,19 @@ services:
       - lr-app
     networks:
       - lr-network
+      
+  lr-queue-worker:
+    build: .
+    container_name: lr-queue-worker
+    working_dir: /var/www/html/lr
+    command: php artisan queue:work redis --tries=3
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - lr-app
+      - lr-redis
+    networks:
+      - lr-network
 
 networks:
   lr-network:

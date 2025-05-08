@@ -23,16 +23,18 @@ class RequestComments extends Component
     public function mount($requestId)
     {
         $this->layoutRequest = LayoutRequest::with(['comments.user'])->findOrFail($requestId);
-        $this->comments = $this->layoutRequest->comments->sortByDesc('created_at')->values()->toArray();
+        $this->refreshComments();
     }
 
     public function getListeners()
     {
         return [
-            // For socket.io based Echo server
-            "echo-private:layout-request.{$this->layoutRequest->id},comment.added" => 'handleEchoEvent',
+            // For socket.io based Echo server with Redis prefix
+            "echo:layoutrequestservice_database_layout-request.{$this->layoutRequest->id},comment.added" => 'handleEchoEvent',
             // Include the standard Livewire refresh listener
-            'refreshComments' => 'refreshComments'
+            'refreshComments' => 'refreshComments',
+            // Add a direct event listener from JS
+            'commentReceived' => 'refreshComments'
         ];
     }
 
@@ -47,7 +49,7 @@ class RequestComments extends Component
         // Refresh comments
         $this->refreshComments();
 
-        // Notify the browser for UI updates
+        // Notify the browser for UI updates - using dispatch
         $this->dispatch('comment-received', $event);
     }
 
@@ -56,6 +58,9 @@ class RequestComments extends Component
         // Refresh data without a full page reload
         $this->layoutRequest = LayoutRequest::with(['comments.user'])->findOrFail($this->layoutRequest->id);
         $this->comments = $this->layoutRequest->comments->sortByDesc('created_at')->values()->toArray();
+        
+        // Dispatch an event to notify the UI that comments were refreshed
+        $this->dispatch('comments-refreshed');
     }
 
     public function addComment()
@@ -91,8 +96,12 @@ class RequestComments extends Component
 
     public function render()
     {
-        // Ensure $this->comments is always an array of arrays for consistency
-        // This assumes mount() and refreshComments() correctly populate $this->comments as an array.
+        // Ensure comments are properly sorted and formatted for the view
+        // Always convert to an array of arrays for consistency in the blade template
+        if (empty($this->comments)) {
+            $this->refreshComments();
+        }
+        
         $commentsForView = is_array($this->comments) ? $this->comments : collect($this->comments)->toArray();
 
         return view('livewire.request-comments', [
