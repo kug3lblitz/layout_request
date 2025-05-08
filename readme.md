@@ -1,5 +1,10 @@
 # layout request template
 
+
+FEATURE requests
+emails go to person who opened ticket, salesperson, engineer, and any others that they want to specify
+make it so that people cannot edit any of these records once they're entered
+
 This will be a standalone implementation of functionality already present within kitquote - the "requests" section
 	- collect information from csr's, send email to engineering
 	- pretty much needs to preserve the functionality of kitquote's requests, e.g. comments, see who drawings are claimed by/assigned to,
