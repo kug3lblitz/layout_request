@@ -75,13 +75,24 @@ services:
   lr-queue-worker:
     build: .
     container_name: lr-queue-worker
+    restart: unless-stopped
     working_dir: /var/www/html/lr
-    command: php artisan queue:work redis --tries=3
+    command: >
+      sh -c "
+        echo 'Waiting for database connection...'
+        while ! mysqladmin ping -h lr-db -P 3306 -u root -proot --silent; do
+          echo 'Database is unavailable - sleeping'
+          sleep 3
+        done
+        echo 'Database is up - executing queue worker'
+        php artisan queue:work redis --tries=3
+      "
     volumes:
       - ./:/var/www/html
     depends_on:
       - lr-app
       - lr-redis
+      - lr-db
     networks:
       - lr-network
 

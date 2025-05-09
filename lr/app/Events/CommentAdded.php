@@ -54,7 +54,7 @@ class CommentAdded implements ShouldBroadcast
         return [
             'id' => $this->comment->id,
             'comment' => $this->comment->comment,
-            'created_at' => $this->comment->created_at->format('F d, Y H:i'),
+            'created_at' => $this->comment->created_at->setTimezone('America/New_York')->format('M d, Y g:iA T'),
             'user' => [
                 'id' => $this->comment->user->id,
                 'name' => $this->comment->user->name,

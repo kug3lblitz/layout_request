@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-use App\Models\Comment;
 use App\Models\LayoutRequest;
 use App\Events\CommentAdded;
 use Illuminate\Support\Facades\Log;
@@ -58,7 +57,7 @@ class RequestComments extends Component
         // Refresh data without a full page reload
         $this->layoutRequest = LayoutRequest::with(['comments.user'])->findOrFail($this->layoutRequest->id);
         $this->comments = $this->layoutRequest->comments->sortByDesc('created_at')->values()->toArray();
-        
+
         // Dispatch an event to notify the UI that comments were refreshed
         $this->dispatch('comments-refreshed');
     }
@@ -101,7 +100,7 @@ class RequestComments extends Component
         if (empty($this->comments)) {
             $this->refreshComments();
         }
-        
+
         $commentsForView = is_array($this->comments) ? $this->comments : collect($this->comments)->toArray();
 
         return view('livewire.request-comments', [
