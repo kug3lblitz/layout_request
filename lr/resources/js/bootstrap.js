@@ -24,16 +24,16 @@ window.Echo = new Echo({
 // Debug Echo listeners
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Setting up Echo debug listeners');
-    
+
     // Get the layout request ID from the URL or data attribute
     let requestId = null;
-    
+
     // Try to get the ID from the URL (e.g., /requests/123)
     const urlMatch = window.location.pathname.match(/\/requests\/(\d+)/);
     if (urlMatch && urlMatch[1]) {
         requestId = urlMatch[1];
     }
-    
+
     // If not found in URL, try to get from data attribute
     if (!requestId) {
         const requestElement = document.querySelector('[data-request-id]');
@@ -41,30 +41,30 @@ document.addEventListener('DOMContentLoaded', function() {
             requestId = requestElement.getAttribute('data-request-id');
         }
     }
-    
+
     // Listen to layout request channel if we have an ID
     if (requestId) {
         try {
             const redisPrefix = 'layoutrequestservice_database_';
             const channelName = `${redisPrefix}layout-request.${requestId}`;
-            console.log(`Subscribing to channel: ${channelName}`);
-            
+            // console.log(`Subscribing to channel: ${channelName}`);
+
             window.Echo.channel(channelName)
                 .listen('.comment.added', (e) => {
-                    console.log(`Echo event received on ${channelName}:`, e);
-                    document.dispatchEvent(new CustomEvent('echo-comment-received', { 
+                    // console.log(`Echo event received on ${channelName}:`, e);
+                    document.dispatchEvent(new CustomEvent('echo-comment-received', {
                         detail: { comment: e }
                     }));
                 });
-                
-            console.log('Echo channel subscription successful');
+
+            // console.log('Echo channel subscription successful');
         } catch (error) {
             console.error('Echo channel error:', error);
         }
     } else {
         console.log('No layout request ID found, skipping Echo subscription');
     }
-    
+
     // Listen for connection status
     window.addEventListener('echo-connection-error', () => {
         console.error('Echo connection error!');

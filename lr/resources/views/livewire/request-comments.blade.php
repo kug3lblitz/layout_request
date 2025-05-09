@@ -16,7 +16,7 @@
                                         <strong class="text-blue-600">{{ $comment['user']['name'] }}</strong>
                                         <p class="mt-1">{{ $comment['comment'] }}</p>
                                     </div>
-                                    <span class="text-xs text-gray-500">{{ $comment['created_at'] }}</span>
+                                    <span class="text-xs text-gray-500">{{ \Carbon\Carbon::parse($comment['created_at'])->setTimezone('America/New_York')->format('M d, Y g:iA T') }}</span>
                                 </div>
                             </li>
                         @endforeach

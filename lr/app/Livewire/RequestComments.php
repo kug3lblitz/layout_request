@@ -56,7 +56,15 @@ class RequestComments extends Component
     {
         // Refresh data without a full page reload
         $this->layoutRequest = LayoutRequest::with(['comments.user'])->findOrFail($this->layoutRequest->id);
-        $this->comments = $this->layoutRequest->comments->sortByDesc('created_at')->values()->toArray();
+        
+        // Format each comment before converting to array
+        $formattedComments = $this->layoutRequest->comments->map(function($comment) {
+            $commentArray = $comment->toArray();
+            $commentArray['created_at'] = $comment->created_at->setTimezone('America/New_York')->format('M d, Y g:iA T');
+            return $commentArray;
+        });
+        
+        $this->comments = $formattedComments->sortByDesc('created_at')->values()->toArray();
 
         // Dispatch an event to notify the UI that comments were refreshed
         $this->dispatch('comments-refreshed');
