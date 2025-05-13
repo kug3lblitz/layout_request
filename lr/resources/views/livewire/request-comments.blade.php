@@ -108,19 +108,6 @@
                     }
                 });
             </script>
-
-            @if($layoutRequest->status !== 'closed')
-                <div class="mt-8 pt-6 border-t border-gray-200">
-                    <h3 class="text-lg font-semibold mb-4">Close Ticket</h3>
-                    <form wire:submit="closeRequest">
-                        <div class="mb-2">
-                            <textarea wire:model="closingComment" rows="3" class="w-full border-gray-300 rounded-md" placeholder="Add a closing comment..." required></textarea>
-                            @error('closingComment') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                        </div>
-                        <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition">Close Ticket</button>
-                    </form>
-                </div>
-            @endif
         </div>
     </div>
 </div>

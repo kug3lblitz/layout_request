@@ -8,11 +8,23 @@ use App\Models\LayoutRequest;
 class LayoutRequestsDashboard extends Component
 {
     public $requests = [];
+    public $showClosedRequests = false;
 
     public function mount()
     {
-        // Fetch all layout requests when the component is mounted
-        $this->requests = LayoutRequest::with(['enteredBy', 'claimedBy'])->get();
+        // Fetch layout requests based on the filter
+        $this->loadRequests();
+    }
+    
+    public function loadRequests()
+    {
+        $query = LayoutRequest::with(['enteredBy', 'claimedBy']);
+        
+        if (!$this->showClosedRequests) {
+            $query->where('status', '!=', 'closed');
+        }
+        
+        $this->requests = $query->get();
     }
 
     public function viewRequest($requestId)
@@ -37,7 +49,13 @@ class LayoutRequestsDashboard extends Component
             session()->flash('message', 'Request claimed successfully!');
         }
 
-        $this->requests = LayoutRequest::with(['enteredBy', 'claimedBy'])->get();
+        $this->loadRequests();
+    }
+    
+    public function toggleClosedRequests()
+    {
+        $this->showClosedRequests = !$this->showClosedRequests;
+        $this->loadRequests();
     }
 
     public function render()
