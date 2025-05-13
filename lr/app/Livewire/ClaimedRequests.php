@@ -16,7 +16,10 @@ class ClaimedRequests extends Component
 
     public function loadRequests()
     {
-        $this->requests = LayoutRequest::where('claimed_by', auth()->id())->get();
+        $this->requests = LayoutRequest::with(['enteredBy'])
+            ->where('claimed_by', auth()->id())
+            ->orderBy('created_at', 'desc')
+            ->get();
     }
 
     public function unclaim($id)
@@ -30,6 +33,17 @@ class ClaimedRequests extends Component
 
         $this->loadRequests(); // Refresh the list
         session()->flash('message', 'Request unclaimed successfully!');
+    }
+
+    public function viewRequest($id)
+    {
+        return redirect()->route('request-details', ['id' => $id]);
+    }
+    
+    public function refresh()
+    {
+        $this->loadRequests();
+        session()->flash('message', 'Request list refreshed!');
     }
 
     public function render()

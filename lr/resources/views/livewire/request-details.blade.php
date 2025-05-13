@@ -19,8 +19,34 @@
                     <p><strong>Created At:</strong> {{ $request->created_at->format('Y-m-d') }}</p>
                     @if($request->closed_on)
                         <p><strong>Closed On:</strong> {{ \Carbon\Carbon::parse($request->closed_on)->format('Y-m-d') }}</p>
-                        @if($request->closing_comment)
-                            <p><strong>Closing Comment:</strong> {{ $request->closing_comment }}</p>
+                        @php
+                            $completedDrawingPath = null;
+                            
+                            // Look for a PDF in the dwg field that could be a completed drawing
+                            if($request->dwg) {
+                                $attachments = json_decode($request->dwg, true);
+                                if(is_array($attachments) && count($attachments) > 0) {
+                                    // Get the last attachment added after the request was closed
+                                    $latestAttachment = end($attachments);
+                                    if(is_string($latestAttachment)) {
+                                        $completedDrawingPath = $latestAttachment;
+                                    }
+                                }
+                            }
+                        @endphp
+                        
+                        @if($completedDrawingPath)
+                            <p><strong>Completed Drawing:</strong> 
+                                <a href="{{ Storage::url($completedDrawingPath) }}" target="_blank" class="text-blue-600 hover:underline">
+                                    View PDF
+                                </a>
+                                <a href="{{ Storage::url($completedDrawingPath) }}" download class="ml-2 text-blue-600 hover:underline">
+                                    Download
+                                </a>
+                                <span class="ml-2 bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded">
+                                    COMPLETED DRAWING
+                                </span>
+                            </p>
                         @endif
                     @endif
                 </div>
@@ -71,13 +97,28 @@
                             <p class="mb-4">Are you sure you want to close this request?</p>
                             
                             <div class="mb-4">
-                                <label for="closingComment" class="block text-sm font-medium text-gray-700">Closing Comment</label>
-                                <textarea 
-                                    id="closingComment" 
-                                    wire:model.defer="closingComment"
+                                <label for="completedDrawing" class="block text-sm font-medium text-gray-700">Upload Completed Drawing (PDF only)</label>
+                                <input 
+                                    id="completedDrawing"
+                                    type="file"
+                                    wire:model="completedDrawing"
                                     class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"
-                                    rows="3"
-                                    placeholder="Add any final comments about this request"></textarea>
+                                    accept=".pdf"
+                                />
+                                @error('completedDrawing') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                
+                                <div class="mt-4">
+                                    <label for="notificationEmails" class="block text-sm font-medium text-gray-700">Additional Notification Emails</label>
+                                    <p class="text-xs text-gray-500 mb-1">Comma-separated list of emails (the requester will automatically be notified)</p>
+                                    <input
+                                        id="notificationEmails"
+                                        type="text"
+                                        wire:model.defer="notificationEmails"
+                                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"
+                                        placeholder="email1@example.com, email2@example.com"
+                                    />
+                                    @error('notificationEmails') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                                </div>
                             </div>
                             
                             <div class="flex justify-end space-x-3">
@@ -114,6 +155,12 @@
                 @if(session('message'))
                     <div class="mt-4 p-4 bg-green-100 text-green-700 rounded">
                         {{ session('message') }}
+                    </div>
+                @endif
+                
+                @if(session('error'))
+                    <div class="mt-4 p-4 bg-red-100 text-red-700 rounded">
+                        {{ session('error') }}
                     </div>
                 @endif
             </div>

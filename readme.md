@@ -20,6 +20,13 @@ FEATURE requests
 emails go to person who opened ticket, salesperson, engineer, and any others that they want to specify
 make it so that people cannot edit any of these records once they're entered
 
+the migration should take care of this, but in case it doesn't:
+```
+ALTER TABLE layout_requests
+ADD COLUMN notification_emails JSON NULL AFTER closed_on,
+ADD COLUMN completed_drawing VARCHAR(255) NULL AFTER notification_emails;
+```
+
 ## Real-time Comments System Documentation
 
 ### Overview

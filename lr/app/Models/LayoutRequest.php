@@ -9,6 +9,7 @@ class LayoutRequest extends Model
     protected $fillable = [
         'status', 'type', 'express', 'priority', 'dealer', 'order', 'customer',
         'entered_by', 'serial', 'dwg', 'closed_on', 'claimed_by', 'closing_comment',
+        'notification_emails', 'completed_drawing',
     ];
 
     public function enteredBy()
