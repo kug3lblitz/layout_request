@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('layout_request_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->text('comment');
+            $table->string('comment_type')->default('user')->nullable();
             $table->timestamps();
         });
     }

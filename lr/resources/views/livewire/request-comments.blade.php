@@ -53,21 +53,13 @@
                 document.addEventListener('DOMContentLoaded', function() {
                     if (window.commentListenersInitialized !== true) {
                         window.commentListenersInitialized = true;
-                        // console.log('Setting up comment event listeners');
-                        // Store request ID in the window for debugging
                         window.currentLayoutRequestId = "{{ $layoutRequest->id }}";
 
-                        // Listen for Echo events from the bootstrap.js file
                         if (typeof window.Echo !== 'undefined') {
-                            // console.log('Echo is available, setting up listeners');
-                            // Listen on the public channel with the Redis prefix
-                            // The Redis prefix is set in config/database.php
-                            const channelName = `layoutrequestservice_database_layout-request.{{ $layoutRequest->id }}`;
-                            // console.log('Subscribing to channel:', channelName);
+                            // FIX: Remove Redis prefix, use only 'layout-request.{id}'
+                            const channelName = `layout-request.{{ $layoutRequest->id }}`;
                             window.Echo.channel(channelName)
                             .listen('.comment.added', (e) => {
-                                // console.log('Comment received via Echo:', e);
-                                // Show notification
                                 const notification = document.getElementById('comment-notification');
                                 if (notification) {
                                     notification.classList.remove('hidden');
@@ -76,13 +68,10 @@
                                     }, 3000);
                                 }
 
-                                // Use Livewire to refresh comments
                                 if (window.Livewire) {
-                                    // console.log('Dispatching commentReceived event to Livewire');
                                     window.Livewire.dispatch('commentReceived', e);
                                 }
 
-                                // Animate the comments container
                                 const commentsContainer = document.getElementById('comments-container');
                                 if (commentsContainer) {
                                     commentsContainer.classList.add('bg-blue-50');
@@ -95,14 +84,8 @@
                             console.error('Laravel Echo is not initialized!');
                         }
 
-                        // Listen for Livewire events
                         document.addEventListener('livewire:initialized', () => {
-                            // console.log('Livewire initialized, setting up event listeners');
-
-                            // Listen for comment-received event from Livewire
                             Livewire.on('comment-received', (event) => {
-                                // console.log('comment-received event from Livewire:', event);
-                                // Show notification
                                 const notification = document.getElementById('comment-notification');
                                 if (notification) {
                                     notification.classList.remove('hidden');
@@ -112,10 +95,7 @@
                                 }
                             });
 
-                            // Listen for comments-refreshed event from Livewire
                             Livewire.on('comments-refreshed', () => {
-                                // console.log('Comments refreshed by Livewire');
-                                // Highlight the comments container
                                 const commentsContainer = document.getElementById('comments-container');
                                 if (commentsContainer) {
                                     commentsContainer.classList.add('bg-blue-50');

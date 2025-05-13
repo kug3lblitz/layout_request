@@ -56,7 +56,7 @@ services:
       context: ./lr
       dockerfile: echo-server.Dockerfile
     container_name: lr-echo-server
-    restart: unless-stopped
+    restart: always
     ports:
       - "6001:6001"
     environment:
@@ -64,11 +64,17 @@ services:
       - REDIS_PORT=6379
       - LARAVEL_HOST=lr-app
       - LARAVEL_PORT=8000
+      - NODE_ENV=production
     volumes:
       - ./lr:/app 
     depends_on:
       - lr-redis
       - lr-app
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:6001/socket.io/?EIO=4&transport=polling"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     networks:
       - lr-network
       
@@ -98,7 +104,7 @@ services:
 
 networks:
   lr-network:
-    driver: bridge
+    external: true
 
 volumes:
   lrdata:

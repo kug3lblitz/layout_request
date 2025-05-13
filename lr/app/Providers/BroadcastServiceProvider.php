@@ -12,8 +12,15 @@ class BroadcastServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Broadcast::routes();
+        // Register routes for channel authorization
+        Broadcast::routes(['middleware' => ['web', 'auth']]);
 
+        // Register public channels
+        Broadcast::channel('layout-request.{id}', function ($user, $id) {
+            return true; // Public channel, anyone can subscribe
+        });
+
+        // Include defined channel routes
         require base_path('routes/channels.php');
     }
 }

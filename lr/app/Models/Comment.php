@@ -7,8 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Comment extends Model
 {
     protected $fillable = [
-        'layout_request_id', 'user_id', 'comment',
+        'layout_request_id', 'user_id', 'comment', 'comment_type',
     ];
+
+    protected $with = ['user'];
 
     public function layoutRequest()
     {

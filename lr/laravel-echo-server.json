@@ -6,7 +6,9 @@
   "databaseConfig": {
     "redis": {
       "port": "6379",
-      "host": "lr-redis"
+      "host": "lr-redis",
+      "keyPrefix": "layoutrequestservice_database_",
+      "db": 0
     },
     "sqlite": {
       "databasePath": "/database/laravel-echo-server.sqlite"
@@ -16,7 +18,14 @@
   "host": "0.0.0.0",
   "port": "6001",
   "protocol": "http",
-  "socketio": {},
+  "socketio": {
+    "pingTimeout": 60000,
+    "pingInterval": 25000,
+    "cors": {
+      "origin": "*",
+      "methods": ["GET", "POST"]
+    }
+  },
   "secureOptions": 67108864,
   "sslCertPath": "",
   "sslKeyPath": "",
