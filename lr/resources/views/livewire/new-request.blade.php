@@ -10,30 +10,57 @@
 
                 <form wire:submit.prevent="submitRequest" class="space-y-6">
                     <div>
-                        <x-input-label for="title" :value="__('Request Title')" />
-                        <x-text-input id="title" wire:model="title" type="text" class="mt-1 block w-full" required />
-                        <x-input-error :messages="$errors->get('title')" class="mt-2" />
+                        <x-input-label for="cname" :value="__('Customer Name')" />
+                        <x-text-input id="cname" wire:model="cname" type="text" class="mt-1 block w-full" required />
+                        <x-input-error :messages="$errors->get('cname')" class="mt-2" />
                     </div>
 
                     <div>
-                        <x-input-label for="description" :value="__('Description')" />
-                        <textarea id="description" wire:model="description" rows="4" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required></textarea>
-                        <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                        <x-input-label for="order" :value="__('Order (PO/SO)')" />
+                        <x-text-input id="order" wire:model="order" type="text" class="mt-1 block w-full" required />
+                        <x-input-error :messages="$errors->get('order')" class="mt-2" />
                     </div>
 
                     <div>
-                        <x-input-label for="pool_type" :value="__('Pool Type')" />
-                        <select id="pool_type" wire:model="pool_type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                            <option value="">Select Pool Type</option>
-                            <option value="inground">Inground</option>
-                            <option value="aboveground">Above Ground</option>
+                        <p>General Details</p>
+                        <x-input-label for="pool_shape" :value="__('Pool Shape')" />
+                        <select id="pool_shape" wire:model="pool_shape" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                            <option value="rectangle">Rectangle</option>
+                            <option value="grecian">Grecian</option>
+                            <option value="roman">Roman End</option>
+                            <option value="hampton">Hampton</option>
+                            <option value="truel">True L</option>
+                            <option value="lazyl">Lazy L</option>
+                            <option value="tee">Tee</option>
+                            <option value="kidney">Kidney</option>
+                            <option value="fbkidney">Flat Back Kidney</option>
+                            <option value="oval">Oval</option>
                             <option value="spa">Spa/Hot Tub</option>
+                            <option value="agcoast">Gold Coast</option>
+                            <option value="mloch">Mountain Loch</option>
+                            <option value="mlake">Mountain Lake</option>
+                            <option value="malibu">Malibu</option>
+                            <option value="oasis">Oasis</option>
+                            <option value="lagoon">Lagoon/Ameba</option>
+                            <option value="dubai">Dubai</option>
+                            <option value="round">Round</option>
+                            <option value="lap">Lap</option>
+                            <option value="lshapedlap">L Shaped Lap</option>
+                            <option value="smallplunge">Small Plunge Pools</option>
+                            <option value="custom">Custom</option>
                         </select>
                         <x-input-error :messages="$errors->get('pool_type')" class="mt-2" />
                     </div>
 
                     <div>
-                        <x-input-label for="attachments" :value="__('Attachments (Optional - select multiple)')" />
+                        <x-input-label for="description" :value="__('Description, Notes, or other Comments')" />
+                        <textarea id="description" wire:model="description" rows="4" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required></textarea>
+                        <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                    </div>
+
+
+                    <div>
+                        <x-input-label for="attachments" :value="__('Attachments (Optional - select multiple files with ctrl + click, or click and drag if needed)')" />
                         <input id="attachments" wire:model="attachments" type="file" multiple class="mt-1 block w-full" />
                         <div wire:loading wire:target="attachments" class="mt-2 text-sm text-gray-500">Uploading...</div>
                         <x-input-error :messages="$errors->get('attachments.*')" class="mt-2" />
