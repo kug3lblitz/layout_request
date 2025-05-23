@@ -49,8 +49,125 @@
                             <option value="smallplunge">Small Plunge Pools</option>
                             <option value="custom">Custom</option>
                         </select>
-                        <x-input-error :messages="$errors->get('pool_type')" class="mt-2" />
+                        <x-input-error :messages="$errors->get('pool_shape')" class="mt-2" />
+
+                        <p>Dimensions</p>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <x-input-label for="width_feet" :value="__('Width (ft)')" />
+                                    <x-text-input id="width_feet" wire:model="width_feet" type="number" min="0" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('width_feet')" class="mt-2" />
+                                </div>
+                                <div>
+                                    <x-input-label for="width_inches" :value="__('Width (in)')" />
+                                    <x-text-input id="width_inches" wire:model="width_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('width_inches')" class="mt-2" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <x-input-label for="length_feet" :value="__('Length (ft)')" />
+                                    <x-text-input id="length_feet" wire:model="length_feet" type="number" min="0" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('length_feet')" class="mt-2" />
+                                </div>
+                                <div>
+                                    <x-input-label for="length_inches" :value="__('Length (in)')" />
+                                    <x-text-input id="length_inches" wire:model="length_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('length_inches')" class="mt-2" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <x-input-label for="shallow_depth_feet" :value="__('Shallow Depth (ft)')" />
+                                    <x-text-input id="shallow_depth_feet" wire:model="shallow_depth_feet" type="number" min="0" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('shallow_depth_feet')" class="mt-2" />
+                                </div>
+                                <div>
+                                    <x-input-label for="shallow_depth_inches" :value="__('Shallow Depth (in)')" />
+                                    <x-text-input id="shallow_depth_inches" wire:model="shallow_depth_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('shallow_depth_inches')" class="mt-2" />
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <x-input-label for="deep_depth_feet" :value="__('Deep Depth (ft)')" />
+                                    <x-text-input id="deep_depth_feet" wire:model="deep_depth_feet" type="number" min="0" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('deep_depth_feet')" class="mt-2" />
+                                </div>
+                                <div>
+                                    <x-input-label for="deep_depth_inches" :value="__('Deep Depth (in)')" />
+                                    <x-text-input id="deep_depth_inches" wire:model="deep_depth_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-input-error :messages="$errors->get('deep_depth_inches')" class="mt-2" />
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+                    <x-input-label for="panel_line" :value="__('Panel Line')" />
+                    <select id="panel_line" wire:model="panel_line" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="ss14">Samson Steel 14 Gauge</option>
+                        <option value="as18">Atlas Steel 18 Gauge</option>
+                        <option value="ss48">Samson Steel 48" Wall</option>
+                        <option value="100h">100 Hydra Series</option>
+                        <option value="200e">200 E Series</option>
+                        <option value="500p">500 Pinnacle Series</option>
+                        <option value="825s">825 Series</option>
+                        <option value="850s">850 Series</option>
+                        <option value="875s">875 Series</option>
+                        <option value="950s">950 Series</option>
+                    </select>
+                    <x-input-error :messages="$errors->get('panel_line')" class="mt-2" />
+
+                    <x-input-label for="dig_type" :value="__('Dig Type')" />
+                    <select id="dig_type" wire:model="dig_type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="diving">Diving</option>
+                        <option value="ndiving">Non-Diving</option>
+                        <option value="sportbottom">Sport Bottom</option>
+                        <option value="wedge">Wedge</option>
+                        <option value="flatbottom">Flat Bottom</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <x-input-error :messages="$errors->get('dig_type')" class="mt-2" />
+
+                    <!--/*
+                    to be added next:
+                    if 'radius' : radio selection to the side - "Radius sizes" -- 6" 4' 2'
+                    if 'diagonal' : radio selection to the side - "Diagonal sizes" -- 4' 6' 8'
+                    */-->
+                    <x-input-label for="corners" :value="__('Corners')" />
+                    <select id="corners" wire:model="corners" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="diving">Radius</option>
+                        <option value="ndiving">Diagonal</option>
+                        <option value="sportbottom">Free Form</option>
+                        <option value="wedge">Square</option>
+                    </select>
+                    <x-input-error :messages="$errors->get('corners')" class="mt-2" />
+
+                    <x-input-label for="coping" :value="__('Coping')" />
+                    <select id="coping" wire:model="coping" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="bullnoseflex">Bullnose/Flex</option>
+                        <option value="cantilever">Cantilever</option>
+                    </select>
+                    <x-input-error :messages="$errors->get('coping')" class="mt-2" />
+
+                    <p>Brace Options</p>
+                    <x-input-label for="deck_support" :value="__('Deck Support')" />
+                    <select id="deck_support" wire:model="deck_support" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="none">No Deck Supports Needed</option>
+                        <option value="hpsfods">HPSFODS (00002635) - one piece deck support</option>
+                    </select>
+                    <x-input-error :messages="$errors->get('deck_support')" class="mt-2" />
+
+                    <x-input-label for="auto_cover" :value="__('Auto Cover')" />
+                    <select id="auto_cover" wire:model="auto_cover" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                    <x-input-error :messages="$errors->get('auto_cover')" class="mt-2" />
 
                     <div>
                         <x-input-label for="description" :value="__('Description, Notes, or other Comments')" />
