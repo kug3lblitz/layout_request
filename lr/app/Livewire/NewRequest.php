@@ -11,15 +11,47 @@ class NewRequest extends Component
 
     use WithFileUploads;
 
-    public $title;
+    public $cname;
+    public $order;
+    public $pool_shape;
+    public $width_feet;
+    public $width_inches;
+    public $length_feet;
+    public $length_inches;
+    public $shallow_depth_feet;
+    public $shallow_depth_inches;
+    public $deep_depth_feet;
+    public $deep_depth_inches;
+    public $panel_line;
+    public $dig_type;
+    public $corners;
+    public $corner_size;
+    public $coping;
+    public $deck_support;
+    public $auto_cover;
     public $description;
-    public $pool_type;
     public $attachments = [];
 
     protected $rules = [
-        'title' => 'required|string|max:255',
+        'cname' => 'required|string|max:255',
+        'order' => 'required|string|max:255',
+        'pool_shape' => 'required|string',
+        'width_feet' => 'required|numeric|min:0',
+        'width_inches' => 'required|numeric|min:0|max:11',
+        'length_feet' => 'required|numeric|min:0',
+        'length_inches' => 'required|numeric|min:0|max:11',
+        'shallow_depth_feet' => 'required|numeric|min:0',
+        'shallow_depth_inches' => 'required|numeric|min:0|max:11',
+        'deep_depth_feet' => 'required|numeric|min:0',
+        'deep_depth_inches' => 'required|numeric|min:0|max:11',
+        'panel_line' => 'required|string',
+        'dig_type' => 'required|string',
+        'corners' => 'required|string',
+        'corner_size' => 'required_if:corners,radius,diagonal',
+        'coping' => 'required|string',
+        'deck_support' => 'required|string',
+        'auto_cover' => 'required|string',
         'description' => 'required|string|max:1000',
-        'pool_type' => 'required|string|max:255',
         'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
     ];
 
@@ -30,11 +62,26 @@ class NewRequest extends Component
         // save to db
         $layoutRequest = LayoutRequest::create([
             'status' => 'open',
-            'type' => $this->pool_type,
+            'type' => $this->pool_shape,
             'entered_by' => auth()->id(),
-            'customer' => "Customer Name",
-            'title' => $this->title,
+            'customer' => $this->cname,
+            'order_number' => $this->order,
             'description' => $this->description,
+            'width_feet' => $this->width_feet,
+            'width_inches' => $this->width_inches,
+            'length_feet' => $this->length_feet,
+            'length_inches' => $this->length_inches,
+            'shallow_depth_feet' => $this->shallow_depth_feet,
+            'shallow_depth_inches' => $this->shallow_depth_inches,
+            'deep_depth_feet' => $this->deep_depth_feet,
+            'deep_depth_inches' => $this->deep_depth_inches,
+            'panel_line' => $this->panel_line,
+            'dig_type' => $this->dig_type,
+            'corners' => $this->corners,
+            'corner_size' => $this->corner_size,
+            'coping' => $this->coping,
+            'deck_support' => $this->deck_support,
+            'auto_cover' => $this->auto_cover,
         ]);
 
         // handle file uploads

@@ -1,19 +1,24 @@
 # layout request template
 
+## feature request
+from Israel:
+managers need the aiblity to assign tickets to other employees
+also display user activity in real time while users are logged in
+
 NEW SETUP FLOW
-# Rebuild assets
+## Rebuild assets
 docker exec -it lr-app npm run build
 
-# Restart the containers
+## Restart the containers
 docker-compose down
 docker-compose up -d
 
-# Clear Laravel caches
+## Clear Laravel caches
 docker exec -it lr-app php artisan config:clear
 docker exec -it lr-app php artisan cache:clear
 docker exec -it lr-app php artisan route:clear
 
-# Ensure queue worker is running
+## Ensure queue worker is running
 docker exec -d lr-app php artisan queue:work
 
 FEATURE requests

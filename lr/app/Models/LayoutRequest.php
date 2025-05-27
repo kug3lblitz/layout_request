@@ -7,9 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class LayoutRequest extends Model
 {
     protected $fillable = [
-        'status', 'type', 'express', 'priority', 'dealer', 'order', 'customer',
+        'status', 'type', 'express', 'priority', 'dealer', 'order', 'order_number', 'customer',
         'entered_by', 'serial', 'dwg', 'closed_on', 'claimed_by', 'closing_comment',
-        'notification_emails', 'completed_drawing',
+        'notification_emails', 'completed_drawing', 'description', 'pool_shape',
+        'width_feet', 'width_inches', 'length_feet', 'length_inches',
+        'shallow_depth_feet', 'shallow_depth_inches', 'deep_depth_feet', 'deep_depth_inches',
+        'panel_line', 'dig_type', 'corners', 'corner_size', 'coping', 'deck_support', 'auto_cover',
     ];
 
     public function enteredBy()

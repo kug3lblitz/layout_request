@@ -107,6 +107,8 @@
                         </div>
                     </div>
 
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
                     <x-input-label for="panel_line" :value="__('Panel Line')" />
                     <select id="panel_line" wire:model="panel_line" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                         <option value="ss14">Samson Steel 14 Gauge</option>
@@ -121,7 +123,8 @@
                         <option value="950s">950 Series</option>
                     </select>
                     <x-input-error :messages="$errors->get('panel_line')" class="mt-2" />
-
+                        </div>
+                       <div>
                     <x-input-label for="dig_type" :value="__('Dig Type')" />
                     <select id="dig_type" wire:model="dig_type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                         <option value="diving">Diving</option>
@@ -132,20 +135,88 @@
                         <option value="other">Other</option>
                     </select>
                     <x-input-error :messages="$errors->get('dig_type')" class="mt-2" />
+                    </div>
+                    </div>
 
-                    <!--/*
-                    to be added next:
-                    if 'radius' : radio selection to the side - "Radius sizes" -- 6" 4' 2'
-                    if 'diagonal' : radio selection to the side - "Diagonal sizes" -- 4' 6' 8'
-                    */-->
-                    <x-input-label for="corners" :value="__('Corners')" />
-                    <select id="corners" wire:model="corners" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                        <option value="diving">Radius</option>
-                        <option value="ndiving">Diagonal</option>
-                        <option value="sportbottom">Free Form</option>
-                        <option value="wedge">Square</option>
-                    </select>
-                    <x-input-error :messages="$errors->get('corners')" class="mt-2" />
+                    <!-- Corners section with JavaScript for dynamic display -->
+                    <div class="mt-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <x-input-label for="corners" :value="__('Corners')" />
+                                <select id="corners" wire:model="corners" onchange="toggleCornerSizes()" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                    <option value="">Select corner type</option>
+                                    <option value="radius">Radius</option>
+                                    <option value="diagonal">Diagonal</option>
+                                    <option value="freeform">Free Form</option>
+                                    <option value="square">Square</option>
+                                </select>
+                                <x-input-error :messages="$errors->get('corners')" class="mt-2" />
+                            </div>
+
+                            <div>
+                                <!-- Radius Sizes -->
+                                <div id="radius_sizes" style="display: {{ isset($corners) && $corners === 'radius' ? 'block' : 'none' }};">
+                                    <x-input-label :value="__('Radius Sizes')" />
+                                    <div class="mt-2 space-y-2">
+                                        <div class="flex items-center">
+                                            <input id="radius_size_6in" name="corner_size" type="radio" wire:model="corner_size" value="6in" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                            <label for="radius_size_6in" class="ml-2 block text-sm text-gray-900">6"</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="radius_size_4ft" name="corner_size" type="radio" wire:model="corner_size" value="4ft" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                            <label for="radius_size_4ft" class="ml-2 block text-sm text-gray-900">4'</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="radius_size_2ft" name="corner_size" type="radio" wire:model="corner_size" value="2ft" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                            <label for="radius_size_2ft" class="ml-2 block text-sm text-gray-900">2'</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Diagonal Sizes -->
+                                <div id="diagonal_sizes" style="display: {{ isset($corners) && $corners === 'diagonal' ? 'block' : 'none' }};">
+                                    <x-input-label :value="__('Diagonal Sizes')" />
+                                    <div class="mt-2 space-y-2">
+                                        <div class="flex items-center">
+                                            <input id="diagonal_size_4ft" name="corner_size" type="radio" wire:model="corner_size" value="4ft" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                            <label for="diagonal_size_4ft" class="ml-2 block text-sm text-gray-900">4'</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="diagonal_size_6ft" name="corner_size" type="radio" wire:model="corner_size" value="6ft" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                            <label for="diagonal_size_6ft" class="ml-2 block text-sm text-gray-900">6'</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input id="diagonal_size_8ft" name="corner_size" type="radio" wire:model="corner_size" value="8ft" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                            <label for="diagonal_size_8ft" class="ml-2 block text-sm text-gray-900">8'</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <script>
+                                    // Initialize the display based on current value (if any)
+                                    document.addEventListener('DOMContentLoaded', function() {
+                                        toggleCornerSizes();
+                                    });
+
+                                    function toggleCornerSizes() {
+                                        var cornerType = document.getElementById('corners').value;
+                                        var radiusSizes = document.getElementById('radius_sizes');
+                                        var diagonalSizes = document.getElementById('diagonal_sizes');
+
+                                        radiusSizes.style.display = (cornerType === 'radius') ? 'block' : 'none';
+                                        diagonalSizes.style.display = (cornerType === 'diagonal') ? 'block' : 'none';
+                                    }
+
+                                    // Listen for Livewire updates
+                                    document.addEventListener('livewire:load', function() {
+                                        Livewire.hook('message.processed', function(message, component) {
+                                            toggleCornerSizes();
+                                        });
+                                    });
+                                </script>
+                            </div>
+                        </div>
+                    </div>
 
                     <x-input-label for="coping" :value="__('Coping')" />
                     <select id="coping" wire:model="coping" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
