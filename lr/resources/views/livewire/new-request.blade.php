@@ -109,33 +109,33 @@
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                    <x-input-label for="panel_line" :value="__('Panel Line')" />
-                    <select id="panel_line" wire:model="panel_line" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                        <option value="ss14">Samson Steel 14 Gauge</option>
-                        <option value="as18">Atlas Steel 18 Gauge</option>
-                        <option value="ss48">Samson Steel 48" Wall</option>
-                        <option value="100h">100 Hydra Series</option>
-                        <option value="200e">200 E Series</option>
-                        <option value="500p">500 Pinnacle Series</option>
-                        <option value="825s">825 Series</option>
-                        <option value="850s">850 Series</option>
-                        <option value="875s">875 Series</option>
-                        <option value="950s">950 Series</option>
-                    </select>
-                    <x-input-error :messages="$errors->get('panel_line')" class="mt-2" />
+                            <x-input-label for="panel_line" :value="__('Panel Line')" />
+                            <select id="panel_line" wire:model="panel_line" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                <option value="ss14">Samson Steel 14 Gauge</option>
+                                <option value="as18">Atlas Steel 18 Gauge</option>
+                                <option value="ss48">Samson Steel 48" Wall</option>
+                                <option value="100h">100 Hydra Series</option>
+                                <option value="200e">200 E Series</option>
+                                <option value="500p">500 Pinnacle Series</option>
+                                <option value="825s">825 Series</option>
+                                <option value="850s">850 Series</option>
+                                <option value="875s">875 Series</option>
+                                <option value="950s">950 Series</option>
+                            </select>
+                            <x-input-error :messages="$errors->get('panel_line')" class="mt-2" />
                         </div>
-                       <div>
-                    <x-input-label for="dig_type" :value="__('Dig Type')" />
-                    <select id="dig_type" wire:model="dig_type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                        <option value="diving">Diving</option>
-                        <option value="ndiving">Non-Diving</option>
-                        <option value="sportbottom">Sport Bottom</option>
-                        <option value="wedge">Wedge</option>
-                        <option value="flatbottom">Flat Bottom</option>
-                        <option value="other">Other</option>
-                    </select>
-                    <x-input-error :messages="$errors->get('dig_type')" class="mt-2" />
-                    </div>
+                        <div>
+                            <x-input-label for="dig_type" :value="__('Dig Type')" />
+                            <select id="dig_type" wire:model="dig_type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                <option value="diving">Diving</option>
+                                <option value="ndiving">Non-Diving</option>
+                                <option value="sportbottom">Sport Bottom</option>
+                                <option value="wedge">Wedge</option>
+                                <option value="flatbottom">Flat Bottom</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <x-input-error :messages="$errors->get('dig_type')" class="mt-2" />
+                        </div>
                     </div>
 
                     <!-- Corners section with JavaScript for dynamic display -->
@@ -193,26 +193,26 @@
                                 </div>
 
                                 <script>
-                                    // Initialize the display based on current value (if any)
-                                    document.addEventListener('DOMContentLoaded', function() {
+                                // Initialize the display based on current value (if any)
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    toggleCornerSizes();
+                                });
+
+                                function toggleCornerSizes() {
+                                    var cornerType = document.getElementById('corners').value;
+                                    var radiusSizes = document.getElementById('radius_sizes');
+                                    var diagonalSizes = document.getElementById('diagonal_sizes');
+
+                                    radiusSizes.style.display = (cornerType === 'radius') ? 'block' : 'none';
+                                    diagonalSizes.style.display = (cornerType === 'diagonal') ? 'block' : 'none';
+                                }
+
+                                // Listen for Livewire updates
+                                document.addEventListener('livewire:load', function() {
+                                    Livewire.hook('message.processed', function(message, component) {
                                         toggleCornerSizes();
                                     });
-
-                                    function toggleCornerSizes() {
-                                        var cornerType = document.getElementById('corners').value;
-                                        var radiusSizes = document.getElementById('radius_sizes');
-                                        var diagonalSizes = document.getElementById('diagonal_sizes');
-
-                                        radiusSizes.style.display = (cornerType === 'radius') ? 'block' : 'none';
-                                        diagonalSizes.style.display = (cornerType === 'diagonal') ? 'block' : 'none';
-                                    }
-
-                                    // Listen for Livewire updates
-                                    document.addEventListener('livewire:load', function() {
-                                        Livewire.hook('message.processed', function(message, component) {
-                                            toggleCornerSizes();
-                                        });
-                                    });
+                                });
                                 </script>
                             </div>
                         </div>
@@ -253,178 +253,521 @@
                     <x-input-error :messages="$errors->get('auto_cover')" class="mt-2" />
 
                     <x-input-label for="steps" :value="__('Steps (Optional - Click Add Step to include steps in your pool design)')" />
-                   <div class="mt-2">
-                       <div class="mb-4">
-                           <button type="button" wire:click="addStep" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                               <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                               </svg>
-                               Add Step
-                           </button>
-                       </div>
+                    <div class="mt-2">
+                        <div class="mb-4">
+                            <button type="button" wire:click="addStep" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                Add Step
+                            </button>
+                        </div>
 
-                       @if(count($steps) > 0)
-                           <div class="space-y-6">
-                               @foreach($steps as $index => $step)
-                                   <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
-                                       <div class="flex justify-between items-center mb-3">
-                                           <h3 class="font-medium">Step {{ $index + 1 }}</h3>
-                                           <button type="button" wire:click="removeStep({{ $index }})" class="text-red-600 hover:text-red-800">
-                                               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                               </svg>
-                                           </button>
-                                       </div>
+                        @if(count($steps) > 0)
+                        <div class="space-y-6">
+                            @foreach($steps as $index => $step)
+                            <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h3 class="font-medium">Step {{ $index + 1 }}</h3>
+                                    <button type="button" wire:click="removeStep({{ $index }})" class="text-red-600 hover:text-red-800">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    </button>
+                                </div>
 
-                                       <div class="grid grid-cols-2 gap-4">
-                                           <div>
-                                               <x-input-label for="steps.{{ $index }}.material" :value="__('Material')" />
-                                               <select id="steps.{{ $index }}.material" wire:model.live="steps.{{ $index }}.material" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                                   <option value="">Select Material</option>
-                                                   <option value="steel">Steel</option>
-                                                   <option value="polymer">Polymer</option>
-                                               </select>
-                                               <x-input-error :messages="$errors->get('steps.'.$index.'.material')" class="mt-2" />
-                                           </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <x-input-label for="steps.{{ $index }}.material" :value="__('Material')" />
+                                        <div class="mt-2 space-y-2">
+                                            <div class="flex items-center">
+                                                <input id="steps.{{ $index }}.material_steel_open" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="steel_open" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="steps.{{ $index }}.material_steel_open" class="ml-2 block text-sm text-gray-900">Steel - Open-Pour</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="steps.{{ $index }}.material_steel_emboss" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="steel_emboss" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="steps.{{ $index }}.material_steel_emboss" class="ml-2 block text-sm text-gray-900">Steel - Emboss</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="steps.{{ $index }}.material_steel_closed" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="steel_closed" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="steps.{{ $index }}.material_steel_closed" class="ml-2 block text-sm text-gray-900">Steel - Closed-Top</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="steps.{{ $index }}.material_polymer" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="polymer" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="steps.{{ $index }}.material_polymer" class="ml-2 block text-sm text-gray-900">Polymer</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="steps.{{ $index }}.material_pore" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="pore" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="steps.{{ $index }}.material_pore" class="ml-2 block text-sm text-gray-900">Open-Pour Polymer</label>
+                                            </div>
+                                        </div>
 
-                                           <div>
-                                               <x-input-label for="steps.{{ $index }}.type" :value="__('Type')" />
-                                               <select id="steps.{{ $index }}.type" wire:model.live="steps.{{ $index }}.type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                                   <option value="">Select Type</option>
-                                                   @if(isset($steps[$index]['material']) && $steps[$index]['material'] === 'steel')
-                                                       <option value="HSS07980">HSS07980 - Steel Top - 4 Tread - Not Open Pour</option>
-                                                       <option value="HSS07988">HSS07988 - Steel Top - 4 Tread - Not Open Pour</option>
-                                                       <option value="HSSM40041">HSSM40041 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40044">HSSM40044 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40045">HSSM40045 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40048">HSSM40048 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40049">HSSM40049 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40050">HSSM40050 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40052">HSSM40052 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40028">HSSM40028 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40031">HSSM40031 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40033">HSSM40033 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40036">HSSM40036 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40037">HSSM40037 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40038">HSSM40038 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM40040">HSSM40040 - Full Length 4 Tread - Open Pour Steps</option>
-                                                       <option value="HSSM34362">HSSM34362 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34364">HSSM34364 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34363">HSSM34363 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34365">HSSM34365 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34368">HSSM34368 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34374">HSSM34374 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34375">HSSM34375 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34341">HSSM34341 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34342">HSSM34342 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34347">HSSM34347 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34345">HSSM34345 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34352">HSSM34352 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34349">HSSM34349 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34346">HSSM34346 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM36100">HSSM36100 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM36098">HSSM36098 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34993">HSSM34993 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34995">HSSM34995 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM35012">HSSM35012 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM35014">HSSM35014 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM35016">HSSM35016 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM36097">HSSM36097 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM36096">HSSM36096 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34864">HSSM34864 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34592">HSSM34592 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34865">HSSM34865 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34866">HSSM34866 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSM34868">HSSM34868 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF37316">HSSF37316 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37317">HSSF37317 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37319">HSSF37319 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37322">HSSF37322 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37324">HSSF37324 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37325">HSSF37325 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37326">HSSF37326 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF13685">HSSF13685 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37263">HSSF37263 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37271">HSSF37271 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37273">HSSF37273 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37285">HSSF37285 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37286">HSSF37286 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37288">HSSF37288 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37289">HSSF37289 - Full Length 4 Tread Open Pour Steps</option>
-                                                       <option value="HSSF37859">HSSF37859 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF37858">HSSF37858 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF35242">HSSF35242 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF35243">HSSF35243 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF35246">HSSF35246 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF35247">HSSF35247 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF35248">HSSF35248 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF37888">HSSF37888 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF37882">HSSF37882 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF34932">HSSF34932 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF34933">HSSF34933 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF34934">HSSF34934 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF34935">HSSF34935 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="HSSF34936">HSSF34936 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
-                                                       <option value="other_stock">Other Stock Steel Steps - Indicated In Comments</option>
+                                        <div class="mt-4">
+                                            <x-input-label for="steps.{{ $index }}.length" :value="__('Length (imperial feet)')" />
+                                            <div class="flex items-center space-x-3">
+                                                <input type="range" id="steps.{{ $index }}.length_slider" wire:model.live="steps.{{ $index }}.length" min="8" max="24" step="2" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                                <input type="number" id="steps.{{ $index }}.length_input" wire:model.live="steps.{{ $index }}.length" min="8" max="24" step="2" class="w-16 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" readonly>
+                                            </div>
+                                            <div class="text-xs text-gray-500 mt-1">8ft - 24ft (in 2ft increments)</div>
+                                            <x-input-error :messages="$errors->get('steps.'.$index.'.length')" class="mt-2" />
+                                        </div>
+                                    </div>
 
-                                                   @elseif(isset($steps[$index]['material']) && $steps[$index]['material'] === 'polymer')
-                                                       <option value="hs390">HS390 - 90° Cantilever Radius Step</option>
-                                                       <option value="hs609n">HS609N - 2' Radius Corner Step</option>
-                                                       <option value="hs609nb">HS609NB - 2' Radius Corner Step Blue</option>
-                                                       <option value="hs609ng">HS609NG - 2' Radius Corner Step Gray</option>
-                                                   @else
-                                                       <option value="hs111n">HS111N - 6' Four Tread Radius Step</option>
-                                                       <option value="hs111ng">HS111NG - 6 Four Tread Radius Gray Step</option>
-                                                       <option value="hs112n">HS112N - 8' Four Tread Radius Step</option>
-                                                       <option value="hs112ng">HS112NG - 8 Four Tread Radius Gray Step</option>
-                                                       <option value="hs102n">HS102N 4' Three Tread Straight Step</option>
-                                                       <option value="hs105n">HS105N 6' Four Tread Straight Step</option>
-                                                       <option value="hs105ng">HS105NG 6 Four Tread Straight Gray Step</option>
-                                                       <option value="hs108n">HS108N 8' Four Tread Straight Step</option>
-                                                       <option value="hs108ng">HS108NG 8 Four Tread Straight Gray Step</option>
-                                                       <option value="hs110n">HS110N 8' Four Tread Straight Twin Seat Step</option>
-                                                       <option value="hs110ng">HS110NG 8' Four Tread Straight Twin Seat Gray Step</option>
-                                                       <option value="hs113n">HS113N 8' Four Tread Straight Step</option>
-                                                       <option value="hs113ng">HS113NG 8' Four Tread Straight Gray Step</option>
-                                                       <option value="hs101n">HS101N 4' Cozy Corner Radius Step</option>
-                                                       <option value="hs101ng">HS101NG 4' Cozy Corner Radius Gray Step</option>
-                                                   @endif
-                                               </select>
-                                               <x-input-error :messages="$errors->get('steps.'.$index.'.type')" class="mt-2" />
-                                           </div>
+                                    <div>
+                                        <x-input-label for="steps.{{ $index }}.primary_location" :value="__('Location')" />
+                                        <select id="steps.{{ $index }}.primary_location" wire:model="steps.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                            <option value="designer_choice">Designer's Choice</option>
+                                            <option value="shallow_end">Shallow End</option>
+                                            <option value="deep_end">Deep End</option>
+                                            <option value="center">Center</option>
+                                        </select>
+                                        <x-input-error :messages="$errors->get('steps.'.$index.'.primary_location')" class="mt-2" />
 
-                                           <div>
-                                               <x-input-label for="steps.{{ $index }}.primary_location" :value="__('Location')" />
-                                               <select id="steps.{{ $index }}.primary_location" wire:model="steps.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                                   <option value="designer_choice">Designer's Choice</option>
-                                                   <option value="shallow_end">Shallow End</option>
-                                                   <option value="deep_end">Deep End</option>
-                                                   <option value="center">Center</option>
-                                               </select>
-                                               <x-input-error :messages="$errors->get('steps.'.$index.'.primary_location')" class="mt-2" />
-                                           </div>
-
-                                           <div>
-                                               <x-input-label for="steps.{{ $index }}.secondary_location" :value="__('Alignment')" />
-                                               <select id="steps.{{ $index }}.secondary_location" wire:model="steps.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                                                   <option value="designer_choice">Designer's Choice</option>
-                                                   <option value="left_corner">Left Corner</option>
-                                                   <option value="right_corner">Right Corner</option>
-                                                   <option value="center">Center</option>
-                                                   <option value="left_side">Left Side</option>
-                                                   <option value="right_side">Right Side</option>
-                                               </select>
-                                               <x-input-error :messages="$errors->get('steps.'.$index.'.secondary_location')" class="mt-2" />
-                                           </div>
-                                       </div>
-                                   </div>
-                               @endforeach
-                           </div>
-                       @else
-                           <p class="text-gray-500 italic">No steps added yet.</p>
-                       @endif
-                   </div>
+                                        <x-input-label for="steps.{{ $index }}.secondary_location" :value="__('Alignment')" class="mt-4" />
+                                        <select id="steps.{{ $index }}.secondary_location" wire:model="steps.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                            <option value="designer_choice">Designer's Choice</option>
+                                            <option value="left_corner">Left Corner</option>
+                                            <option value="right_corner">Right Corner</option>
+                                            <option value="center">Center</option>
+                                            <option value="left_side">Left Side</option>
+                                            <option value="right_side">Right Side</option>
+                                        </select>
+                                        <x-input-error :messages="$errors->get('steps.'.$index.'.secondary_location')" class="mt-2" />
+                                    </div>
+                                </div>
+                            </div>
+                            @endforeach
+                        </div>
+                        @else
+                        <p class="text-gray-500 italic">No steps added yet.</p>
+                        @endif
+                    </div>
                     <x-input-error :messages="$errors->get('steps')" class="mt-2" />
+
+                    <x-input-label for="benches" :value="__('Swimouts/Bench (Optional - Click Add Bench to include benches in your pool design)')" />
+                    <div class="mt-2">
+                        <div class="mb-4">
+                            <button type="button" wire:click="addBench" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                Add Bench
+                            </button>
+                        </div>
+
+                        @if(count($benches) > 0)
+                        <div class="space-y-6">
+                            @foreach($benches as $index => $bench)
+                            <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h3 class="font-medium">Bench {{ $index + 1 }}</h3>
+                                    <button type="button" wire:click="removeBench({{ $index }})" class="text-red-600 hover:text-red-800">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <x-input-label for="benches.{{ $index }}.material" :value="__('Material')" />
+                                        <div class="mt-2 space-y-2">
+                                            <div class="flex items-center">
+                                                <input id="benches.{{ $index }}.material_steel_open" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="steel_open" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="benches.{{ $index }}.material_steel_open" class="ml-2 block text-sm text-gray-900">Steel - Open-Pour</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="benches.{{ $index }}.material_steel_emboss" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="steel_emboss" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="benches.{{ $index }}.material_steel_emboss" class="ml-2 block text-sm text-gray-900">Steel - Emboss</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="benches.{{ $index }}.material_steel_closed" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="steel_closed" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="benches.{{ $index }}.material_steel_closed" class="ml-2 block text-sm text-gray-900">Steel - Closed-Top</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="benches.{{ $index }}.material_polymer" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="polymer" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="benches.{{ $index }}.material_polymer" class="ml-2 block text-sm text-gray-900">Polymer</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input id="benches.{{ $index }}.material_pore" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="pore" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="benches.{{ $index }}.material_pore" class="ml-2 block text-sm text-gray-900">Open-Pour Polymer</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-4">
+                                            <x-input-label for="benches.{{ $index }}.length" :value="__('Length (imperial feet)')" />
+                                            <div class="flex items-center space-x-3">
+                                                <input type="range" id="benches.{{ $index }}.length_slider" wire:model.live="benches.{{ $index }}.length" min="8" max="24" step="2" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                                <input type="number" id="benches.{{ $index }}.length_input" wire:model.live="benches.{{ $index }}.length" min="8" max="24" step="2" class="w-16 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" readonly>
+                                            </div>
+                                            <div class="text-xs text-gray-500 mt-1">8ft - 24ft (in 2ft increments)</div>
+                                            <x-input-error :messages="$errors->get('benches.'.$index.'.length')" class="mt-2" />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <x-input-label for="benches.{{ $index }}.primary_location" :value="__('Location')" />
+                                        <select id="benches.{{ $index }}.primary_location" wire:model="benches.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                            <option value="designer_choice">Designer's Choice</option>
+                                            <option value="shallow_end">Shallow End</option>
+                                            <option value="deep_end">Deep End</option>
+                                            <option value="center">Center</option>
+                                        </select>
+                                        <x-input-error :messages="$errors->get('benches.'.$index.'.primary_location')" class="mt-2" />
+
+                                        <x-input-label for="benches.{{ $index }}.secondary_location" :value="__('Alignment')" class="mt-4" />
+                                        <select id="benches.{{ $index }}.secondary_location" wire:model="benches.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                            <option value="designer_choice">Designer's Choice</option>
+                                            <option value="left_corner">Left Corner</option>
+                                            <option value="right_corner">Right Corner</option>
+                                            <option value="center">Center</option>
+                                            <option value="left_side">Left Side</option>
+                                            <option value="right_side">Right Side</option>
+                                        </select>
+                                        <x-input-error :messages="$errors->get('benches.'.$index.'.secondary_location')" class="mt-2" />
+                                    </div>
+                                </div>
+                            </div>
+                            @endforeach
+                        </div>
+                        @else
+                        <p class="text-gray-500 italic">No benches added yet.</p>
+                        @endif
+                    </div>
+                    <x-input-error :messages="$errors->get('benches')" class="mt-2" />
+
+                    <div>
+                        <x-input-label for="tanning_ledge" :value="__('Tanning Ledge')" />
+                        <div class="mt-2 space-y-2">
+                            <div class="flex items-center">
+                                <input id="tanning_ledge_no" name="tanning_ledge" type="radio" wire:model.live="tanning_ledge" value="no" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                <label for="tanning_ledge_no" class="ml-2 block text-sm text-gray-900">No</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input id="tanning_ledge_yes" name="tanning_ledge" type="radio" wire:model.live="tanning_ledge" value="yes" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                <label for="tanning_ledge_yes" class="ml-2 block text-sm text-gray-900">Yes</label>
+                            </div>
+                        </div>
+
+                        @if($tanning_ledge === 'yes')
+                        <div class="mt-4 p-4 border border-gray-200 rounded-md bg-gray-50">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <x-input-label for="tanning_ledge_primary_location" :value="__('Location')" />
+                                    <select id="tanning_ledge_primary_location" wire:model="tanning_ledge_primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                        <option value="">Select Location</option>
+                                        <option value="designer_choice">Designer's Choice</option>
+                                        <option value="shallow_end">Shallow End</option>
+                                        <option value="deep_end">Deep End</option>
+                                        <option value="center">Center</option>
+                                    </select>
+                                    <x-input-error :messages="$errors->get('tanning_ledge_primary_location')" class="mt-2" />
+                                </div>
+
+                                <div>
+                                    <x-input-label for="tanning_ledge_secondary_location" :value="__('Alignment')" />
+                                    <select id="tanning_ledge_secondary_location" wire:model="tanning_ledge_secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                        <option value="">Select Alignment</option>
+                                        <option value="designer_choice">Designer's Choice</option>
+                                        <option value="left_corner">Left Corner</option>
+                                        <option value="right_corner">Right Corner</option>
+                                        <option value="center">Center</option>
+                                        <option value="left_side">Left Side</option>
+                                        <option value="right_side">Right Side</option>
+                                    </select>
+                                    <x-input-error :messages="$errors->get('tanning_ledge_secondary_location')" class="mt-2" />
+                                </div>
+                            </div>
+                        </div>
+                        @endif
+                        <x-input-error :messages="$errors->get('tanning_ledge')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="skimmers" :value="__('Skimmers (Optional - Click Add Skimmer to include skimmers in your pool design)')" />
+                        <div class="mt-2">
+                            <div class="mb-4">
+                                <button type="button" wire:click="addSkimmer" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                    Add Skimmer
+                                </button>
+                            </div>
+
+                            @if(count($skimmers) > 0)
+                            <div class="space-y-6">
+                                @foreach($skimmers as $index => $skimmer)
+                                <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <h3 class="font-medium">Skimmer {{ $index + 1 }}</h3>
+                                        <button type="button" wire:click="removeSkimmer({{ $index }})" class="text-red-600 hover:text-red-800">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <x-input-label for="skimmers.{{ $index }}.type" :value="__('Type')" />
+                                            <div class="mt-2 space-y-2">
+                                                <div class="flex items-center">
+                                                    <input id="skimmers.{{ $index }}.type_aqua_genie" name="skimmers.{{ $index }}.type" type="radio" wire:model.live="skimmers.{{ $index }}.type" value="aqua_genie" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                    <label for="skimmers.{{ $index }}.type_aqua_genie" class="ml-2 block text-sm text-gray-900">Aqua Genie</label>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <input id="skimmers.{{ $index }}.type_1084" name="skimmers.{{ $index }}.type" type="radio" wire:model.live="skimmers.{{ $index }}.type" value="1084" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                    <label for="skimmers.{{ $index }}.type_1084" class="ml-2 block text-sm text-gray-900">1084</label>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <input id="skimmers.{{ $index }}.type_1085" name="skimmers.{{ $index }}.type" type="radio" wire:model.live="skimmers.{{ $index }}.type" value="1085" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                    <label for="skimmers.{{ $index }}.type_1085" class="ml-2 block text-sm text-gray-900">1085</label>
+                                                </div>
+                                            </div>
+                                            <x-input-error :messages="$errors->get('skimmers.'.$index.'.type')" class="mt-2" />
+                                        </div>
+
+                                        <div>
+                                            <x-input-label for="skimmers.{{ $index }}.primary_location" :value="__('Location')" />
+                                            <select id="skimmers.{{ $index }}.primary_location" wire:model="skimmers.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                <option value="">Select Location</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="shallow_end">Shallow End</option>
+                                                <option value="deep_end">Deep End</option>
+                                                <option value="center">Center</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('skimmers.'.$index.'.primary_location')" class="mt-2" />
+
+                                            <x-input-label for="skimmers.{{ $index }}.secondary_location" :value="__('Alignment')" class="mt-4" />
+                                            <select id="skimmers.{{ $index }}.secondary_location" wire:model="skimmers.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                                <option value="">Select Alignment</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="left_corner">Left Corner</option>
+                                                <option value="right_corner">Right Corner</option>
+                                                <option value="center">Center</option>
+                                                <option value="left_side">Left Side</option>
+                                                <option value="right_side">Right Side</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('skimmers.'.$index.'.secondary_location')" class="mt-2" />
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                            @else
+                            <p class="text-gray-500 italic">No skimmers added yet.</p>
+                            @endif
+                        </div>
+                        <x-input-error :messages="$errors->get('skimmers')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="inlets" :value="__('Inlets/Outlets (Optional - Click Add Inlet/Outlet to include inlets/outlets in your pool design)')" />
+                        <div class="mt-2">
+                            <div class="mb-4">
+                                <button type="button" wire:click="addInlet" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                    Add Inlet/Outlet
+                                </button>
+                            </div>
+
+                            @if(count($inlets) > 0)
+                            <div class="space-y-6">
+                                @foreach($inlets as $index => $inlet)
+                                <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <h3 class="font-medium">Inlet/Outlet {{ $index + 1 }}</h3>
+                                        <button type="button" wire:click="removeInlet({{ $index }})" class="text-red-600 hover:text-red-800">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <x-input-label for="inlets.{{ $index }}.primary_location" :value="__('Location')" />
+                                            <select id="inlets.{{ $index }}.primary_location" wire:model="inlets.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                <option value="">Select Location</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="shallow_end">Shallow End</option>
+                                                <option value="deep_end">Deep End</option>
+                                                <option value="center">Center</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('inlets.'.$index.'.primary_location')" class="mt-2" />
+                                        </div>
+
+                                        <div>
+                                            <x-input-label for="inlets.{{ $index }}.secondary_location" :value="__('Alignment')" />
+                                            <select id="inlets.{{ $index }}.secondary_location" wire:model="inlets.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                                <option value="">Select Alignment</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="left_corner">Left Corner</option>
+                                                <option value="right_corner">Right Corner</option>
+                                                <option value="center">Center</option>
+                                                <option value="left_side">Left Side</option>
+                                                <option value="right_side">Right Side</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('inlets.'.$index.'.secondary_location')" class="mt-2" />
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                            @else
+                            <p class="text-gray-500 italic">No inlets/outlets added yet.</p>
+                            @endif
+                        </div>
+                        <x-input-error :messages="$errors->get('inlets')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="lights" :value="__('Large Lights (Optional - Click Add Light to include large lights in your pool design)')" />
+                        <div class="mt-2">
+                            <div class="mb-4">
+                                <button type="button" wire:click="addLight" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                    Add Light
+                                </button>
+                            </div>
+
+                            @if(count($lights) > 0)
+                            <div class="space-y-6">
+                                @foreach($lights as $index => $light)
+                                <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <h3 class="font-medium">Large Light {{ $index + 1 }}</h3>
+                                        <button type="button" wire:click="removeLight({{ $index }})" class="text-red-600 hover:text-red-800">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <x-input-label for="lights.{{ $index }}.primary_location" :value="__('Location')" />
+                                            <select id="lights.{{ $index }}.primary_location" wire:model="lights.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                <option value="">Select Location</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="shallow_end">Shallow End</option>
+                                                <option value="deep_end">Deep End</option>
+                                                <option value="center">Center</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('lights.'.$index.'.primary_location')" class="mt-2" />
+                                        </div>
+
+                                        <div>
+                                            <x-input-label for="lights.{{ $index }}.secondary_location" :value="__('Alignment')" />
+                                            <select id="lights.{{ $index }}.secondary_location" wire:model="lights.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                                <option value="">Select Alignment</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="left_corner">Left Corner</option>
+                                                <option value="right_corner">Right Corner</option>
+                                                <option value="center">Center</option>
+                                                <option value="left_side">Left Side</option>
+                                                <option value="right_side">Right Side</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('lights.'.$index.'.secondary_location')" class="mt-2" />
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                            @else
+                            <p class="text-gray-500 italic">No large lights added yet.</p>
+                            @endif
+                        </div>
+                        <x-input-error :messages="$errors->get('lights')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="ladders" :value="__('In-wall Ladders (Optional - Click Add Ladder to include in-wall ladders in your pool design)')" />
+                        <div class="mt-2">
+                            <div class="mb-4">
+                                <button type="button" wire:click="addLadder" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                    Add Ladder
+                                </button>
+                            </div>
+
+                            @if(count($ladders) > 0)
+                            <div class="space-y-6">
+                                @foreach($ladders as $index => $ladder)
+                                <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <h3 class="font-medium">In-wall Ladder {{ $index + 1 }}</h3>
+                                        <button type="button" wire:click="removeLadder({{ $index }})" class="text-red-600 hover:text-red-800">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <x-input-label for="ladders.{{ $index }}.primary_location" :value="__('Location')" />
+                                            <select id="ladders.{{ $index }}.primary_location" wire:model="ladders.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                <option value="">Select Location</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="shallow_end">Shallow End</option>
+                                                <option value="deep_end">Deep End</option>
+                                                <option value="center">Center</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('ladders.'.$index.'.primary_location')" class="mt-2" />
+                                        </div>
+
+                                        <div>
+                                            <x-input-label for="ladders.{{ $index }}.secondary_location" :value="__('Alignment')" />
+                                            <select id="ladders.{{ $index }}.secondary_location" wire:model="ladders.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                                <option value="">Select Alignment</option>
+                                                <option value="designer_choice">Designer's Choice</option>
+                                                <option value="left_corner">Left Corner</option>
+                                                <option value="right_corner">Right Corner</option>
+                                                <option value="center">Center</option>
+                                                <option value="left_side">Left Side</option>
+                                                <option value="right_side">Right Side</option>
+                                            </select>
+                                            <x-input-error :messages="$errors->get('ladders.'.$index.'.secondary_location')" class="mt-2" />
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                            @else
+                            <p class="text-gray-500 italic">No in-wall ladders added yet.</p>
+                            @endif
+                        </div>
+                        <x-input-error :messages="$errors->get('ladders')" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <x-input-label for="layout_type" :value="__('Layout')" />
+                        <div class="mt-2 space-y-2">
+                            <div class="flex items-center">
+                                <input id="layout_type_hydra" name="layout_type" type="radio" wire:model="layout_type" value="hydra" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                <label for="layout_type_hydra" class="ml-2 block text-sm text-gray-900">Hydra Layout</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input id="layout_type_drawing" name="layout_type" type="radio" wire:model="layout_type" value="drawing" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                <label for="layout_type_drawing" class="ml-2 block text-sm text-gray-900">Exactly like attached drawing(s)</label>
+                            </div>
+                        </div>
+                        <x-input-error :messages="$errors->get('layout_type')" class="mt-2" />
+                    </div>
+
+                    <div class="flex items-center mt-4">
+                        <input id="express_kit" name="express_kit" type="checkbox" wire:model="express_kit" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                        <label for="express_kit" class="ml-2 block text-sm text-gray-900">Express Kit</label>
+                        <x-input-error :messages="$errors->get('express_kit')" class="mt-2 ml-2" />
+                    </div>
 
                     <div>
                         <x-input-label for="description" :value="__('Description, Notes, or other Comments')" />

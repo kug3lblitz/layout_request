@@ -12,7 +12,9 @@ class LayoutRequest extends Model
         'notification_emails', 'completed_drawing', 'description', 'pool_shape',
         'width_feet', 'width_inches', 'length_feet', 'length_inches',
         'shallow_depth_feet', 'shallow_depth_inches', 'deep_depth_feet', 'deep_depth_inches',
-        'panel_line', 'dig_type', 'corners', 'corner_size', 'coping', 'deck_support', 'deck_support_quantity', 'auto_cover', 'steps',
+        'panel_line', 'dig_type', 'corners', 'corner_size', 'coping', 'deck_support', 'deck_support_quantity', 
+        'auto_cover', 'steps', 'benches', 'tanning_ledge', 'tanning_ledge_primary_location', 
+        'tanning_ledge_secondary_location', 'skimmers', 'inlets', 'lights', 'ladders', 'layout_type', 'express_kit',
     ];
 
     public function enteredBy()
