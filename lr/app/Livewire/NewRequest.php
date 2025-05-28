@@ -28,6 +28,7 @@ class NewRequest extends Component
     public $corner_size;
     public $coping;
     public $deck_support;
+    public $deck_support_quantity;
     public $auto_cover;
     public $description;
     public $attachments = [];
@@ -50,6 +51,7 @@ class NewRequest extends Component
         'corner_size' => 'required_if:corners,radius,diagonal',
         'coping' => 'required|string',
         'deck_support' => 'required|string',
+        'deck_support_quantity' => 'required_if:deck_support,hpsfods|nullable|integer|min:1',
         'auto_cover' => 'required|string',
         'description' => 'required|string|max:1000',
         'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
@@ -81,6 +83,7 @@ class NewRequest extends Component
             'corner_size' => $this->corner_size,
             'coping' => $this->coping,
             'deck_support' => $this->deck_support,
+            'deck_support_quantity' => $this->deck_support_quantity,
             'auto_cover' => $this->auto_cover,
         ]);
 

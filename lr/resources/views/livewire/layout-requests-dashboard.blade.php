@@ -1,8 +1,8 @@
 <div>
     <div class="mb-4 flex justify-between items-center">
         <div>
-            <button 
-                wire:click="toggleClosedRequests" 
+            <button
+                wire:click="toggleClosedRequests"
                 class="px-4 py-2 {{ $showClosedRequests ? 'bg-blue-100 text-blue-700' : 'bg-gray-200 text-gray-700' }} hover:bg-gray-300 rounded-md flex items-center transition-colors duration-200"
             >
                 <span class="{{ $showClosedRequests ? 'text-blue-600' : 'text-gray-600' }} mr-2">
@@ -33,7 +33,7 @@
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Entered By</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Claimed By</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created At</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"></th>
             </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">

@@ -5,6 +5,9 @@ from Israel:
 managers need the aiblity to assign tickets to other employees
 also display user activity in real time while users are logged in
 
+my own idea:
+have a save and review option or something, where the user can check the values of the form to confirm, or save it so they can come back to anything prior to submission
+
 NEW SETUP FLOW
 ## Rebuild assets
 docker exec -it lr-app npm run build

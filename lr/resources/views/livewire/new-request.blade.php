@@ -226,12 +226,24 @@
                     <x-input-error :messages="$errors->get('coping')" class="mt-2" />
 
                     <p>Brace Options</p>
-                    <x-input-label for="deck_support" :value="__('Deck Support')" />
-                    <select id="deck_support" wire:model="deck_support" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                        <option value="none">No Deck Supports Needed</option>
-                        <option value="hpsfods">HPSFODS (00002635) - one piece deck support</option>
-                    </select>
-                    <x-input-error :messages="$errors->get('deck_support')" class="mt-2" />
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <x-input-label for="deck_support" :value="__('Deck Support')" />
+                            <select id="deck_support" wire:model="deck_support" wire:change="$refresh" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                <option value="none">No Deck Supports Needed</option>
+                                <option value="hpsfods">HPSFODS (00002635) - one piece deck support</option>
+                            </select>
+                            <x-input-error :messages="$errors->get('deck_support')" class="mt-2" />
+                        </div>
+
+                        @if($deck_support && $deck_support !== 'none')
+                        <div>
+                            <x-input-label for="deck_support_quantity" :value="__('Quantity')" />
+                            <x-text-input id="deck_support_quantity" wire:model="deck_support_quantity" type="number" min="1" class="mt-1 block w-full" />
+                            <x-input-error :messages="$errors->get('deck_support_quantity')" class="mt-2" />
+                        </div>
+                        @endif
+                    </div>
 
                     <x-input-label for="auto_cover" :value="__('Auto Cover')" />
                     <select id="auto_cover" wire:model="auto_cover" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
