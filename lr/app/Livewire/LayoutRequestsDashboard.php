@@ -24,6 +24,9 @@ class LayoutRequestsDashboard extends Component
             $query->where('status', '!=', 'closed');
         }
         
+        // Order by express_kit (true first) and then by created_at (newest first)
+        $query->orderByDesc('express_kit')->orderByDesc('created_at');
+        
         $this->requests = $query->get();
     }
 

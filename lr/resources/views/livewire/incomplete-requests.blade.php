@@ -51,7 +51,7 @@
                                         <td class="p-3 border-b">{{ $draft->type ?: 'Not specified' }}</td>
                                         <td class="p-3 border-b">
                                             <div class="flex space-x-2">
-                                                <a href="{{ route('layout-requests.edit', $draft->id) }}" class="bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded text-sm">
+                                                <a href="{{ route('edit-request', $draft->id) }}" class="bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded text-sm">
                                                     Continue
                                                 </a>
                                                 <button 

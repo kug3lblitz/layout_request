@@ -2,7 +2,7 @@
 
 ## feature request
 from Israel:
-managers need the aiblity to assign tickets to other employees
+managers need the aiblity to assign tickets to other employees, so I'll need to create classes of user, e.g. admin, manager, engineer, csr
 also display user activity in real time while users are logged in
 
 my own idea:

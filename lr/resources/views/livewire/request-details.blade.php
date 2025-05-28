@@ -13,6 +13,167 @@
                     <p><strong>Status:</strong> {{ $request->status }}</p>
                     <p><strong>Type:</strong> {{ $request->type }}</p>
                     <p><strong>Customer:</strong> {{ $request->customer }}</p>
+                    <p><strong>Order Number:</strong> {{ $request->order_number ?? 'N/A' }}</p>
+                    
+                    @if($request->express_kit)
+                    <p><strong>Express Kit:</strong> <span class="inline-flex items-center rounded-md bg-red-100 px-2.5 py-0.5 text-sm font-medium text-red-800">Yes</span></p>
+                    @endif
+                    
+                    <hr class="my-4">
+                    
+                    <h3 class="text-lg font-semibold mb-3">Pool Specifications</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p><strong>Shape:</strong> {{ $request->pool_shape }}</p>
+                            <p><strong>Width:</strong> {{ $request->width_feet }}' {{ $request->width_inches }}"</p>
+                            <p><strong>Length:</strong> {{ $request->length_feet }}' {{ $request->length_inches }}"</p>
+                            <p><strong>Shallow Depth:</strong> {{ $request->shallow_depth_feet }}' {{ $request->shallow_depth_inches }}"</p>
+                            <p><strong>Deep Depth:</strong> {{ $request->deep_depth_feet }}' {{ $request->deep_depth_inches }}"</p>
+                        </div>
+                        <div>
+                            <p><strong>Panel Line:</strong> {{ $request->panel_line ?? 'N/A' }}</p>
+                            <p><strong>Dig Type:</strong> {{ $request->dig_type ?? 'N/A' }}</p>
+                            <p><strong>Corners:</strong> {{ $request->corners ?? 'N/A' }}</p>
+                            <p><strong>Corner Size:</strong> {{ $request->corner_size ?? 'N/A' }}</p>
+                            <p><strong>Coping:</strong> {{ $request->coping ?? 'N/A' }}</p>
+                            <p><strong>Deck Support:</strong> {{ $request->deck_support ?? 'N/A' }}</p>
+                            <p><strong>Deck Support Quantity:</strong> {{ $request->deck_support_quantity ?? 'N/A' }}</p>
+                            <p><strong>Auto Cover:</strong> {{ $request->auto_cover ?? 'N/A' }}</p>
+                            <p><strong>Layout Type:</strong> {{ $request->layout_type === 'hydra' ? 'Hydra Layout' : 'Exactly like attached drawing(s)' }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <!-- Pool Features Section -->
+                    <h3 class="text-lg font-semibold mb-2">Pool Features</h3>
+                    
+                    <!-- Steps -->
+                    @if($request->steps && json_decode($request->steps))
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">Steps</h4>
+                        <div class="pl-4 mt-2">
+                            @foreach(json_decode($request->steps, true) as $index => $step)
+                            <div class="mb-3 pb-2 border-b border-gray-200">
+                                <p><strong>Step {{ $index + 1 }}:</strong> {{ $step['type'] ?? 'N/A' }}</p>
+                                <p><strong>Material:</strong> {{ $step['material'] ?? 'N/A' }}</p>
+                                <p><strong>Location:</strong> {{ $step['primary_location'] ?? 'N/A' }}</p>
+                                @if(!empty($step['secondary_location']))
+                                <p><strong>Alignment:</strong> {{ $step['secondary_location'] }}</p>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <!-- Benches -->
+                    @if($request->benches && json_decode($request->benches))
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">Benches/Swimouts</h4>
+                        <div class="pl-4 mt-2">
+                            @foreach(json_decode($request->benches, true) as $index => $bench)
+                            <div class="mb-3 pb-2 border-b border-gray-200">
+                                <p><strong>Bench {{ $index + 1 }}:</strong></p>
+                                <p><strong>Material:</strong> {{ $bench['material'] ?? 'N/A' }}</p>
+                                <p><strong>Length:</strong> {{ $bench['length'] ?? 'N/A' }} ft</p>
+                                <p><strong>Location:</strong> {{ $bench['primary_location'] ?? 'N/A' }}</p>
+                                @if(!empty($bench['secondary_location']))
+                                <p><strong>Alignment:</strong> {{ $bench['secondary_location'] }}</p>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <!-- Tanning Ledge -->
+                    @if($request->tanning_ledge === 'yes')
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">Tanning Ledge</h4>
+                        <div class="pl-4 mt-2">
+                            <p><strong>Location:</strong> {{ $request->tanning_ledge_primary_location ?? 'N/A' }}</p>
+                            @if($request->tanning_ledge_secondary_location)
+                            <p><strong>Alignment:</strong> {{ $request->tanning_ledge_secondary_location }}</p>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <!-- Skimmers -->
+                    @if($request->skimmers && json_decode($request->skimmers))
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">Skimmers</h4>
+                        <div class="pl-4 mt-2">
+                            @foreach(json_decode($request->skimmers, true) as $index => $skimmer)
+                            <div class="mb-3 pb-2 border-b border-gray-200">
+                                <p><strong>Skimmer {{ $index + 1 }}:</strong> {{ $skimmer['type'] ?? 'N/A' }}</p>
+                                <p><strong>Location:</strong> {{ $skimmer['primary_location'] ?? 'N/A' }}</p>
+                                @if(!empty($skimmer['secondary_location']))
+                                <p><strong>Alignment:</strong> {{ $skimmer['secondary_location'] }}</p>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <!-- Inlets/Outlets -->
+                    @if($request->inlets && json_decode($request->inlets))
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">Inlets/Outlets</h4>
+                        <div class="pl-4 mt-2">
+                            @foreach(json_decode($request->inlets, true) as $index => $inlet)
+                            <div class="mb-3 pb-2 border-b border-gray-200">
+                                <p><strong>Inlet/Outlet {{ $index + 1 }}:</strong></p>
+                                <p><strong>Location:</strong> {{ $inlet['primary_location'] ?? 'N/A' }}</p>
+                                @if(!empty($inlet['secondary_location']))
+                                <p><strong>Alignment:</strong> {{ $inlet['secondary_location'] }}</p>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <!-- Lights -->
+                    @if($request->lights && json_decode($request->lights))
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">Large Lights</h4>
+                        <div class="pl-4 mt-2">
+                            @foreach(json_decode($request->lights, true) as $index => $light)
+                            <div class="mb-3 pb-2 border-b border-gray-200">
+                                <p><strong>Light {{ $index + 1 }}:</strong></p>
+                                <p><strong>Location:</strong> {{ $light['primary_location'] ?? 'N/A' }}</p>
+                                @if(!empty($light['secondary_location']))
+                                <p><strong>Alignment:</strong> {{ $light['secondary_location'] }}</p>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <!-- Ladders -->
+                    @if($request->ladders && json_decode($request->ladders))
+                    <div class="mb-4">
+                        <h4 class="font-medium text-gray-700">In-wall Ladders</h4>
+                        <div class="pl-4 mt-2">
+                            @foreach(json_decode($request->ladders, true) as $index => $ladder)
+                            <div class="mb-3 pb-2 border-b border-gray-200">
+                                <p><strong>Ladder {{ $index + 1 }}:</strong></p>
+                                <p><strong>Location:</strong> {{ $ladder['primary_location'] ?? 'N/A' }}</p>
+                                @if(!empty($ladder['secondary_location']))
+                                <p><strong>Alignment:</strong> {{ $ladder['secondary_location'] }}</p>
+                                @endif
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                    
+                    <hr class="my-4">
+                    
                     <p><strong>Description:</strong> {{ $request->description }}</p>
                     <p><strong>Entered By:</strong> {{ $request->enteredBy->name ?? 'N/A' }}</p>
                     <p><strong>Claimed By:</strong> {{ $request->claimedBy->name ?? 'Unclaimed' }}</p>
