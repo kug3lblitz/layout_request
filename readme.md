@@ -9,6 +9,16 @@ my own idea:
 have a save and review option or something, where the user can check the values of the form to confirm, or save it so they can come back to anything prior to submission
 
 NEW SETUP FLOW
+## create network
+lr-network is "external" so you'll need to create it first
+```
+docker network create lr-network
+```
+
+if you're newly setting up for the first time on a machine, create the network,
+juggle the comments in docker-compose, composer update, then kill the process,
+juggle comments, and restart.
+
 ## Rebuild assets
 docker exec -it lr-app npm run build
 

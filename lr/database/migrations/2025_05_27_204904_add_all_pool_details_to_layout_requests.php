@@ -92,6 +92,10 @@ return new class extends Migration
             if (!Schema::hasColumn('layout_requests', 'auto_cover')) {
                 $table->string('auto_cover')->nullable();
             }
+            
+            if (!Schema::hasColumn('layout_requests', 'steps')) {
+                $table->json('steps')->nullable();
+            }
         });
     }
 
@@ -121,7 +125,8 @@ return new class extends Migration
                 'coping',
                 'deck_support',
                 'deck_support_quantity',
-                'auto_cover'
+                'auto_cover',
+                'steps'
             ];
             
             // Simply attempt to drop each column one by one

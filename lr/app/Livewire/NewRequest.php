@@ -32,6 +32,7 @@ class NewRequest extends Component
     public $auto_cover;
     public $description;
     public $attachments = [];
+    public $steps = [];
 
     protected $rules = [
         'cname' => 'required|string|max:255',
@@ -55,6 +56,11 @@ class NewRequest extends Component
         'auto_cover' => 'required|string',
         'description' => 'required|string|max:1000',
         'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
+        'steps' => 'nullable|array',
+        'steps.*.material' => 'required_with:steps|string',
+        'steps.*.type' => 'required_with:steps|string',
+        'steps.*.primary_location' => 'required_with:steps|string',
+        'steps.*.secondary_location' => 'nullable|string',
     ];
 
     public function submitRequest()
@@ -85,6 +91,7 @@ class NewRequest extends Component
             'deck_support' => $this->deck_support,
             'deck_support_quantity' => $this->deck_support_quantity,
             'auto_cover' => $this->auto_cover,
+            'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
         ]);
 
         // handle file uploads
@@ -100,6 +107,24 @@ class NewRequest extends Component
 
         session()->flash('message', 'Request submitted successfully!');
         $this->reset();
+    }
+
+    public function addStep()
+    {
+        $this->steps[] = [
+            'material' => '',
+            'type' => '',
+            'primary_location' => '',
+            'secondary_location' => '',
+        ];
+    }
+
+    public function removeStep($index)
+    {
+        if (isset($this->steps[$index])) {
+            unset($this->steps[$index]);
+            $this->steps = array_values($this->steps); // Re-index array
+        }
     }
 
     public function render()

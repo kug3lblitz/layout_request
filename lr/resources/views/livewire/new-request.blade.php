@@ -252,6 +252,89 @@
                     </select>
                     <x-input-error :messages="$errors->get('auto_cover')" class="mt-2" />
 
+                    <x-input-label for="steps" :value="__('Steps (Optional - Click Add Step to include steps in your pool design)')" />
+                   <div class="mt-2">
+                       <div class="mb-4">
+                           <button type="button" wire:click="addStep" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 focus:bg-indigo-700 active:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
+                               <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                               </svg>
+                               Add Step
+                           </button>
+                       </div>
+
+                       @if(count($steps) > 0)
+                           <div class="space-y-6">
+                               @foreach($steps as $index => $step)
+                                   <div class="p-4 border border-gray-200 rounded-md bg-gray-50">
+                                       <div class="flex justify-between items-center mb-3">
+                                           <h3 class="font-medium">Step {{ $index + 1 }}</h3>
+                                           <button type="button" wire:click="removeStep({{ $index }})" class="text-red-600 hover:text-red-800">
+                                               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                               </svg>
+                                           </button>
+                                       </div>
+
+                                       <div class="grid grid-cols-2 gap-4">
+                                           <div>
+                                               <x-input-label for="steps.{{ $index }}.material" :value="__('Material')" />
+                                               <select id="steps.{{ $index }}.material" wire:model="steps.{{ $index }}.material" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                   <option value="">Select Material</option>
+                                                   <option value="vinyl">Vinyl</option>
+                                                   <option value="fiberglass">Fiberglass</option>
+                                                   <option value="concrete">Concrete</option>
+                                                   <option value="steel">Steel</option>
+                                               </select>
+                                               <x-input-error :messages="$errors->get('steps.'.$index.'.material')" class="mt-2" />
+                                           </div>
+
+                                           <div>
+                                               <x-input-label for="steps.{{ $index }}.type" :value="__('Type')" />
+                                               <select id="steps.{{ $index }}.type" wire:model="steps.{{ $index }}.type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                   <option value="">Select Type</option>
+                                                   <option value="corner">Corner</option>
+                                                   <option value="straight">Straight</option>
+                                                   <option value="wedding_cake">Wedding Cake</option>
+                                                   <option value="roman">Roman</option>
+                                                   <option value="custom">Custom</option>
+                                               </select>
+                                               <x-input-error :messages="$errors->get('steps.'.$index.'.type')" class="mt-2" />
+                                           </div>
+
+                                           <div>
+                                               <x-input-label for="steps.{{ $index }}.primary_location" :value="__('Primary Location')" />
+                                               <select id="steps.{{ $index }}.primary_location" wire:model="steps.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                                   <option value="">Select Location</option>
+                                                   <option value="shallow_end">Shallow End</option>
+                                                   <option value="deep_end">Deep End</option>
+                                                   <option value="left_side">Left Side</option>
+                                                   <option value="right_side">Right Side</option>
+                                               </select>
+                                               <x-input-error :messages="$errors->get('steps.'.$index.'.primary_location')" class="mt-2" />
+                                           </div>
+
+                                           <div>
+                                               <x-input-label for="steps.{{ $index }}.secondary_location" :value="__('Secondary Location (Optional)')" />
+                                               <select id="steps.{{ $index }}.secondary_location" wire:model="steps.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                                                   <option value="">None</option>
+                                                   <option value="left_corner">Left Corner</option>
+                                                   <option value="right_corner">Right Corner</option>
+                                                   <option value="center">Center</option>
+                                                   <option value="full_width">Full Width</option>
+                                               </select>
+                                               <x-input-error :messages="$errors->get('steps.'.$index.'.secondary_location')" class="mt-2" />
+                                           </div>
+                                       </div>
+                                   </div>
+                               @endforeach
+                           </div>
+                       @else
+                           <p class="text-gray-500 italic">No steps added yet.</p>
+                       @endif
+                   </div>
+                    <x-input-error :messages="$errors->get('steps')" class="mt-2" />
+
                     <div>
                         <x-input-label for="description" :value="__('Description, Notes, or other Comments')" />
                         <textarea id="description" wire:model="description" rows="4" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required></textarea>
