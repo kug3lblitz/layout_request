@@ -279,49 +279,140 @@
                                        <div class="grid grid-cols-2 gap-4">
                                            <div>
                                                <x-input-label for="steps.{{ $index }}.material" :value="__('Material')" />
-                                               <select id="steps.{{ $index }}.material" wire:model="steps.{{ $index }}.material" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                               <select id="steps.{{ $index }}.material" wire:model.live="steps.{{ $index }}.material" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                                    <option value="">Select Material</option>
-                                                   <option value="vinyl">Vinyl</option>
-                                                   <option value="fiberglass">Fiberglass</option>
-                                                   <option value="concrete">Concrete</option>
                                                    <option value="steel">Steel</option>
+                                                   <option value="polymer">Polymer</option>
                                                </select>
                                                <x-input-error :messages="$errors->get('steps.'.$index.'.material')" class="mt-2" />
                                            </div>
 
                                            <div>
                                                <x-input-label for="steps.{{ $index }}.type" :value="__('Type')" />
-                                               <select id="steps.{{ $index }}.type" wire:model="steps.{{ $index }}.type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                                               <select id="steps.{{ $index }}.type" wire:model.live="steps.{{ $index }}.type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                                    <option value="">Select Type</option>
-                                                   <option value="corner">Corner</option>
-                                                   <option value="straight">Straight</option>
-                                                   <option value="wedding_cake">Wedding Cake</option>
-                                                   <option value="roman">Roman</option>
-                                                   <option value="custom">Custom</option>
+                                                   @if(isset($steps[$index]['material']) && $steps[$index]['material'] === 'steel')
+                                                       <option value="HSS07980">HSS07980 - Steel Top - 4 Tread - Not Open Pour</option>
+                                                       <option value="HSS07988">HSS07988 - Steel Top - 4 Tread - Not Open Pour</option>
+                                                       <option value="HSSM40041">HSSM40041 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40044">HSSM40044 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40045">HSSM40045 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40048">HSSM40048 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40049">HSSM40049 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40050">HSSM40050 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40052">HSSM40052 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40028">HSSM40028 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40031">HSSM40031 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40033">HSSM40033 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40036">HSSM40036 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40037">HSSM40037 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40038">HSSM40038 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM40040">HSSM40040 - Full Length 4 Tread - Open Pour Steps</option>
+                                                       <option value="HSSM34362">HSSM34362 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34364">HSSM34364 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34363">HSSM34363 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34365">HSSM34365 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34368">HSSM34368 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34374">HSSM34374 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34375">HSSM34375 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34341">HSSM34341 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34342">HSSM34342 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34347">HSSM34347 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34345">HSSM34345 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34352">HSSM34352 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34349">HSSM34349 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34346">HSSM34346 - Combo Tanning Ledge With Side Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM36100">HSSM36100 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM36098">HSSM36098 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34993">HSSM34993 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34995">HSSM34995 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM35012">HSSM35012 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM35014">HSSM35014 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM35016">HSSM35016 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM36097">HSSM36097 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM36096">HSSM36096 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34864">HSSM34864 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34592">HSSM34592 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34865">HSSM34865 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34866">HSSM34866 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSM34868">HSSM34868 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF37316">HSSF37316 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37317">HSSF37317 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37319">HSSF37319 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37322">HSSF37322 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37324">HSSF37324 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37325">HSSF37325 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37326">HSSF37326 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF13685">HSSF13685 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37263">HSSF37263 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37271">HSSF37271 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37273">HSSF37273 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37285">HSSF37285 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37286">HSSF37286 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37288">HSSF37288 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37289">HSSF37289 - Full Length 4 Tread Open Pour Steps</option>
+                                                       <option value="HSSF37859">HSSF37859 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF37858">HSSF37858 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF35242">HSSF35242 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF35243">HSSF35243 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF35246">HSSF35246 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF35247">HSSF35247 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF35248">HSSF35248 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF37888">HSSF37888 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF37882">HSSF37882 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF34932">HSSF34932 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF34933">HSSF34933 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF34934">HSSF34934 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF34935">HSSF34935 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="HSSF34936">HSSF34936 - 5'8" Tanning Ledge With Corner Steps - Open Pour Ledge & Steps</option>
+                                                       <option value="other_stock">Other Stock Steel Steps - Indicated In Comments</option>
+
+                                                   @elseif(isset($steps[$index]['material']) && $steps[$index]['material'] === 'polymer')
+                                                       <option value="hs390">HS390 - 90° Cantilever Radius Step</option>
+                                                       <option value="hs609n">HS609N - 2' Radius Corner Step</option>
+                                                       <option value="hs609nb">HS609NB - 2' Radius Corner Step Blue</option>
+                                                       <option value="hs609ng">HS609NG - 2' Radius Corner Step Gray</option>
+                                                   @else
+                                                       <option value="hs111n">HS111N - 6' Four Tread Radius Step</option>
+                                                       <option value="hs111ng">HS111NG - 6 Four Tread Radius Gray Step</option>
+                                                       <option value="hs112n">HS112N - 8' Four Tread Radius Step</option>
+                                                       <option value="hs112ng">HS112NG - 8 Four Tread Radius Gray Step</option>
+                                                       <option value="hs102n">HS102N 4' Three Tread Straight Step</option>
+                                                       <option value="hs105n">HS105N 6' Four Tread Straight Step</option>
+                                                       <option value="hs105ng">HS105NG 6 Four Tread Straight Gray Step</option>
+                                                       <option value="hs108n">HS108N 8' Four Tread Straight Step</option>
+                                                       <option value="hs108ng">HS108NG 8 Four Tread Straight Gray Step</option>
+                                                       <option value="hs110n">HS110N 8' Four Tread Straight Twin Seat Step</option>
+                                                       <option value="hs110ng">HS110NG 8' Four Tread Straight Twin Seat Gray Step</option>
+                                                       <option value="hs113n">HS113N 8' Four Tread Straight Step</option>
+                                                       <option value="hs113ng">HS113NG 8' Four Tread Straight Gray Step</option>
+                                                       <option value="hs101n">HS101N 4' Cozy Corner Radius Step</option>
+                                                       <option value="hs101ng">HS101NG 4' Cozy Corner Radius Gray Step</option>
+                                                   @endif
                                                </select>
                                                <x-input-error :messages="$errors->get('steps.'.$index.'.type')" class="mt-2" />
                                            </div>
 
                                            <div>
-                                               <x-input-label for="steps.{{ $index }}.primary_location" :value="__('Primary Location')" />
+                                               <x-input-label for="steps.{{ $index }}.primary_location" :value="__('Location')" />
                                                <select id="steps.{{ $index }}.primary_location" wire:model="steps.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                                   <option value="">Select Location</option>
+                                                   <option value="designer_choice">Designer's Choice</option>
                                                    <option value="shallow_end">Shallow End</option>
                                                    <option value="deep_end">Deep End</option>
-                                                   <option value="left_side">Left Side</option>
-                                                   <option value="right_side">Right Side</option>
+                                                   <option value="center">Center</option>
                                                </select>
                                                <x-input-error :messages="$errors->get('steps.'.$index.'.primary_location')" class="mt-2" />
                                            </div>
 
                                            <div>
-                                               <x-input-label for="steps.{{ $index }}.secondary_location" :value="__('Secondary Location (Optional)')" />
+                                               <x-input-label for="steps.{{ $index }}.secondary_location" :value="__('Alignment')" />
                                                <select id="steps.{{ $index }}.secondary_location" wire:model="steps.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                                                   <option value="">None</option>
+                                                   <option value="designer_choice">Designer's Choice</option>
                                                    <option value="left_corner">Left Corner</option>
                                                    <option value="right_corner">Right Corner</option>
                                                    <option value="center">Center</option>
-                                                   <option value="full_width">Full Width</option>
+                                                   <option value="left_side">Left Side</option>
+                                                   <option value="right_side">Right Side</option>
                                                </select>
                                                <x-input-error :messages="$errors->get('steps.'.$index.'.secondary_location')" class="mt-2" />
                                            </div>
