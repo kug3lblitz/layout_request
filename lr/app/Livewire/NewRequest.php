@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\LayoutRequest;
+use Illuminate\Support\Facades\Auth;
 
 class NewRequest extends Component
 {
@@ -43,6 +44,7 @@ class NewRequest extends Component
     public $ladders = [];
     public $layout_type = 'hydra';
     public $express_kit = false;
+    public $request_id = null;
 
     protected $rules = [
         'cname' => 'required|string|max:255',
@@ -96,16 +98,157 @@ class NewRequest extends Component
         'express_kit' => 'boolean',
     ];
 
+    public function mount($id = null)
+    {
+        if ($id) {
+            $this->loadDraft($id);
+        }
+    }
+
+    public function loadDraft($id)
+    {
+        $draft = LayoutRequest::where('id', $id)
+            ->where('entered_by', Auth::id())
+            ->where('is_draft', true)
+            ->first();
+
+        if (!$draft) {
+            session()->flash('error', 'Draft not found or you do not have permission to edit it.');
+            return redirect()->route('dashboard');
+        }
+
+        $this->request_id = $draft->id;
+        $this->cname = $draft->customer;
+        $this->order = $draft->order;
+        $this->pool_shape = $draft->type;
+        $this->width_feet = $draft->width_feet;
+        $this->width_inches = $draft->width_inches;
+        $this->length_feet = $draft->length_feet;
+        $this->length_inches = $draft->length_inches;
+        $this->shallow_depth_feet = $draft->shallow_depth_feet;
+        $this->shallow_depth_inches = $draft->shallow_depth_inches;
+        $this->deep_depth_feet = $draft->deep_depth_feet;
+        $this->deep_depth_inches = $draft->deep_depth_inches;
+        $this->panel_line = $draft->panel_line;
+        $this->dig_type = $draft->dig_type;
+        $this->corners = $draft->corners;
+        $this->corner_size = $draft->corner_size;
+        $this->coping = $draft->coping;
+        $this->deck_support = $draft->deck_support;
+        $this->deck_support_quantity = $draft->deck_support_quantity;
+        $this->auto_cover = $draft->auto_cover;
+        $this->description = $draft->description;
+        $this->steps = $draft->steps ? json_decode($draft->steps, true) : [];
+        $this->benches = $draft->benches ? json_decode($draft->benches, true) : [];
+        $this->tanning_ledge = $draft->tanning_ledge;
+        $this->tanning_ledge_primary_location = $draft->tanning_ledge_primary_location;
+        $this->tanning_ledge_secondary_location = $draft->tanning_ledge_secondary_location;
+        $this->skimmers = $draft->skimmers ? json_decode($draft->skimmers, true) : [];
+        $this->inlets = $draft->inlets ? json_decode($draft->inlets, true) : [];
+        $this->lights = $draft->lights ? json_decode($draft->lights, true) : [];
+        $this->ladders = $draft->ladders ? json_decode($draft->ladders, true) : [];
+        $this->layout_type = $draft->layout_type;
+        $this->express_kit = $draft->express_kit;
+    }
+
+    public function saveDraft()
+    {
+        $data = [
+            'is_draft' => true,
+            'status' => 'draft',
+            'type' => $this->pool_shape ?? '',
+            'entered_by' => auth()->id(),
+            'customer' => $this->cname ?? '',
+            'order' => $this->order ?? '',
+            'description' => $this->description ?? '',
+            'width_feet' => $this->width_feet ?? null,
+            'width_inches' => $this->width_inches ?? null,
+            'length_feet' => $this->length_feet ?? null,
+            'length_inches' => $this->length_inches ?? null,
+            'shallow_depth_feet' => $this->shallow_depth_feet ?? null,
+            'shallow_depth_inches' => $this->shallow_depth_inches ?? null,
+            'deep_depth_feet' => $this->deep_depth_feet ?? null,
+            'deep_depth_inches' => $this->deep_depth_inches ?? null,
+            'panel_line' => $this->panel_line ?? '',
+            'dig_type' => $this->dig_type ?? '',
+            'corners' => $this->corners ?? '',
+            'corner_size' => $this->corner_size ?? '',
+            'coping' => $this->coping ?? '',
+            'deck_support' => $this->deck_support ?? '',
+            'deck_support_quantity' => $this->deck_support_quantity ?? null,
+            'auto_cover' => $this->auto_cover ?? '',
+            'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
+            'benches' => !empty($this->benches) ? json_encode($this->benches) : null,
+            'tanning_ledge' => $this->tanning_ledge ?? 'no',
+            'tanning_ledge_primary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_primary_location : null,
+            'tanning_ledge_secondary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_secondary_location : null,
+            'skimmers' => !empty($this->skimmers) ? json_encode($this->skimmers) : null,
+            'inlets' => !empty($this->inlets) ? json_encode($this->inlets) : null,
+            'lights' => !empty($this->lights) ? json_encode($this->lights) : null,
+            'ladders' => !empty($this->ladders) ? json_encode($this->ladders) : null,
+            'layout_type' => $this->layout_type ?? 'hydra',
+            'express_kit' => $this->express_kit ?? false,
+        ];
+        
+        if ($this->request_id) {
+            // Update existing draft
+            $draft = LayoutRequest::find($this->request_id);
+            $draft->update($data);
+            
+            // handle file uploads
+            if (!empty($this->attachments)) {
+                $paths = [];
+                foreach ($this->attachments as $attachment) {
+                    $paths[] = $attachment->store('attachments', 'public');
+                }
+                
+                if (!empty($paths)) {
+                    $existingPaths = $draft->dwg ? json_decode($draft->dwg, true) : [];
+                    $draft->dwg = json_encode(array_merge($existingPaths, $paths));
+                    $draft->save();
+                }
+            }
+            
+            session()->flash('message', 'Draft updated successfully!');
+        } else {
+            // Create new draft
+            $draft = LayoutRequest::create($data);
+            $this->request_id = $draft->id;
+            
+            // handle file uploads
+            if (!empty($this->attachments)) {
+                $paths = [];
+                foreach ($this->attachments as $attachment) {
+                    $paths[] = $attachment->store('attachments', 'public');
+                }
+                
+                if (!empty($paths)) {
+                    $draft->dwg = json_encode($paths);
+                    $draft->save();
+                }
+            }
+            
+            session()->flash('message', 'Draft saved successfully!');
+        }
+        
+        // Clear attachments
+        $this->attachments = [];
+    }
+
     public function submitRequest()
     {
         $this->validate();
 
         // save to db
-        $layoutRequest = LayoutRequest::create([
+        $layoutRequest = $this->request_id ? LayoutRequest::find($this->request_id) : new LayoutRequest();
+        
+        $layoutRequest->fill([
             'status' => 'open',
+            'is_draft' => false,
             'type' => $this->pool_shape,
             'entered_by' => auth()->id(),
             'customer' => $this->cname,
+            'order' => $this->order,
             'order_number' => $this->order,
             'description' => $this->description,
             'width_feet' => $this->width_feet,
@@ -136,20 +279,31 @@ class NewRequest extends Component
             'layout_type' => $this->layout_type,
             'express_kit' => $this->express_kit,
         ]);
-
-        // handle file uploads
-        $paths = [];
-        foreach ($this->attachments as $attachment) {
-            $paths[] = $attachment->store('attachments', 'public');
+        
+        if ($this->request_id) {
+            $layoutRequest->save();
+        } else {
+            $layoutRequest = LayoutRequest::create($layoutRequest->toArray());
         }
 
-        if (!empty($paths)) {
-            $layoutRequest->dwg = json_encode($paths);
-            $layoutRequest->save();
+        // handle file uploads
+        if (!empty($this->attachments)) {
+            $paths = [];
+            foreach ($this->attachments as $attachment) {
+                $paths[] = $attachment->store('attachments', 'public');
+            }
+
+            if (!empty($paths)) {
+                // If this was a draft, merge with any existing attachments
+                $existingPaths = $layoutRequest->dwg ? json_decode($layoutRequest->dwg, true) : [];
+                $layoutRequest->dwg = json_encode(array_merge($existingPaths, $paths));
+                $layoutRequest->save();
+            }
         }
 
         session()->flash('message', 'Request submitted successfully!');
         $this->reset();
+        $this->request_id = null;
     }
 
     public function addStep()

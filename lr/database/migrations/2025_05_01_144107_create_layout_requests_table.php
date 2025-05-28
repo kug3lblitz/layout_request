@@ -14,6 +14,7 @@ return new class extends Migration
          Schema::create('layout_requests', function (Blueprint $table) {
              $table->id();
              $table->string('status')->default('open');
+             $table->boolean('is_draft')->default(false);
              $table->string('type');
              $table->boolean('express')->default(false);
              $table->string('priority')->default('normal');

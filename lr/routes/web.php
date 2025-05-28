@@ -20,6 +20,14 @@ Route::get('new-request', \App\Livewire\NewRequest::class)
     ->middleware(['auth', 'verified'])
     ->name('new-request');
 
+Route::get('incomplete-requests', \App\Livewire\IncompleteRequests::class)
+    ->middleware(['auth', 'verified'])
+    ->name('incomplete-requests');
+
+Route::get('edit-request/{id}', \App\Livewire\NewRequest::class)
+    ->middleware(['auth', 'verified'])
+    ->name('layout-requests.edit');
+
 Route::post('new-request', [LayoutRequestController::class, 'store'])
     ->middleware(['auth', 'verified']);
 

@@ -33,6 +33,9 @@ $logout = function (Logout $logout) {
                     <x-nav-link :href="route('new-request')" :active="request()->routeIs('new-request')" wire:navigate>
                         {{ __('New Request') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('incomplete-requests')" :active="request()->routeIs('incomplete-requests')" wire:navigate>
+                        {{ __('Incomplete Requests') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -89,6 +92,9 @@ $logout = function (Logout $logout) {
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('new-request')" :active="request()->routeIs('new-request')" wire:navigate>
                 {{ __('New Request') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('incomplete-requests')" :active="request()->routeIs('incomplete-requests')" wire:navigate>
+                {{ __('Incomplete Requests') }}
             </x-responsive-nav-link>
         </div>
 
