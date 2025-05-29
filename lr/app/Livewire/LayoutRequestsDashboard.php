@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\LayoutRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class LayoutRequestsDashboard extends Component
 {
@@ -17,11 +18,23 @@ class LayoutRequestsDashboard extends Component
     {
         // Fetch layout requests based on the filter
         $this->loadRequests();
+        
+        // Check for flash message from form submission
+        if (session()->has('message')) {
+            \Log::info('Dashboard received flash message: ' . session('message'));
+        }
     }
     
     public function loadRequests()
     {
+        \Log::info('Loading requests. showClosedRequests: ' . ($this->showClosedRequests ? 'true' : 'false') . ', showDrafts: ' . ($this->showDrafts ? 'true' : 'false'));
+        
         $query = LayoutRequest::with(['enteredBy', 'claimedBy']);
+        
+        // If we're not showing drafts, exclude draft requests
+        if (!$this->showDrafts) {
+            $query->where('is_draft', false);
+        }
         
         if (!$this->showClosedRequests) {
             $query->where('status', '!=', 'closed');
@@ -31,11 +44,33 @@ class LayoutRequestsDashboard extends Component
         $query->orderByDesc('express_kit')->orderByDesc('created_at');
         
         $allRequests = $query->get();
+        \Log::info('Total requests before filtering: ' . $allRequests->count());
         
         // Filter requests based on draft status and user permissions
         $this->requests = $allRequests->filter(function($request) {
-            return $request->canView($this->showDrafts);
+            // Debug request properties
+            \Log::info('Processing request', [
+                'id' => $request->id,
+                'is_draft' => $request->is_draft ? 'true' : 'false',
+                'status' => $request->status,
+                'entered_by' => $request->entered_by,
+                'claimed_by' => $request->claimed_by,
+                'current_user' => auth()->id()
+            ]);
+            
+            // Always show non-draft requests
+            if (!$request->is_draft) {
+                \Log::info("Request {$request->id} is not a draft, showing");
+                return true;
+            }
+            
+            // Show drafts only if showDrafts is enabled and user has permission
+            $canView = $request->canView($this->showDrafts);
+            \Log::info("Request {$request->id} is a draft, canView: " . ($canView ? 'true' : 'false'));
+            return $canView;
         });
+        
+        \Log::info('Filtered requests count: ' . $this->requests->count());
     }
 
     public function viewRequest($requestId)
@@ -96,6 +131,7 @@ class LayoutRequestsDashboard extends Component
     public function toggleDrafts()
     {
         $this->showDrafts = !$this->showDrafts;
+        \Log::info('Toggled drafts visibility to: ' . ($this->showDrafts ? 'visible' : 'hidden'));
         $this->loadRequests();
     }
     

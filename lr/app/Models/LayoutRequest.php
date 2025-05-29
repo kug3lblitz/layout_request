@@ -43,6 +43,10 @@ class LayoutRequest extends Model
     {
         $user = Auth::user();
         
+        if (!$user) {
+            return false;
+        }
+        
         // If it's not a draft, anyone can see it
         if (!$this->is_draft) {
             return true;
@@ -60,5 +64,19 @@ class LayoutRequest extends Model
         
         // Creator and assigned user can see their drafts
         return $user->id == $this->entered_by || $user->id == $this->claimed_by;
+    }
+    
+    /**
+     * Override the boot method to set the entered_by to the current user if not set
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        static::creating(function ($request) {
+            if (empty($request->entered_by) && Auth::check()) {
+                $request->entered_by = Auth::id();
+            }
+        });
     }
 }

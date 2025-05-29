@@ -8,10 +8,15 @@
                     </h2>
                 </x-slot>
 
-                <form wire:submit.prevent="submitRequest" class="space-y-6">
+                <div class="space-y-6">
                     @if(session()->has('message'))
                     <div class="p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg" role="alert">
                         {{ session('message') }}
+                    </div>
+                    @endif
+                    @if(session()->has('error'))
+                    <div class="p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
+                        {{ session('error') }}
                     </div>
                     @endif
                     <div>
@@ -66,7 +71,7 @@
                                 </div>
                                 <div>
                                     <x-input-label for="width_inches" :value="__('Width (in)')" />
-                                    <x-text-input id="width_inches" wire:model="width_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-text-input id="width_inches" wire:model="width_inches" type="number" min="0" max="11" class="mt-1 block w-full" />
                                     <x-input-error :messages="$errors->get('width_inches')" class="mt-2" />
                                 </div>
                             </div>
@@ -79,7 +84,7 @@
                                 </div>
                                 <div>
                                     <x-input-label for="length_inches" :value="__('Length (in)')" />
-                                    <x-text-input id="length_inches" wire:model="length_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-text-input id="length_inches" wire:model="length_inches" type="number" min="0" max="11" class="mt-1 block w-full" />
                                     <x-input-error :messages="$errors->get('length_inches')" class="mt-2" />
                                 </div>
                             </div>
@@ -92,7 +97,7 @@
                                 </div>
                                 <div>
                                     <x-input-label for="shallow_depth_inches" :value="__('Shallow Depth (in)')" />
-                                    <x-text-input id="shallow_depth_inches" wire:model="shallow_depth_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-text-input id="shallow_depth_inches" wire:model="shallow_depth_inches" type="number" min="0" max="11" class="mt-1 block w-full" />
                                     <x-input-error :messages="$errors->get('shallow_depth_inches')" class="mt-2" />
                                 </div>
                             </div>
@@ -105,7 +110,7 @@
                                 </div>
                                 <div>
                                     <x-input-label for="deep_depth_inches" :value="__('Deep Depth (in)')" />
-                                    <x-text-input id="deep_depth_inches" wire:model="deep_depth_inches" type="number" min="0" max="11" class="mt-1 block w-full" required />
+                                    <x-text-input id="deep_depth_inches" wire:model="deep_depth_inches" type="number" min="0" max="11" class="mt-1 block w-full" />
                                     <x-input-error :messages="$errors->get('deep_depth_inches')" class="mt-2" />
                                 </div>
                             </div>
@@ -250,8 +255,8 @@
                         @endif
                     </div>
 
-                    <x-input-label for="auto_cover" :value="__('Auto Cover')" />
-                    <select id="auto_cover" wire:model="auto_cover" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                    <x-input-label for="auto_cover" :value="__('Auto Cover (Optional)')" />
+                    <select id="auto_cover" wire:model="auto_cover" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                         <option value="no">No</option>
                         <option value="yes">Yes</option>
                     </select>
@@ -775,8 +780,8 @@
                     </div>
 
                     <div>
-                        <x-input-label for="description" :value="__('Description, Notes, or other Comments')" />
-                        <textarea id="description" wire:model="description" rows="4" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required></textarea>
+                        <x-input-label for="description" :value="__('Description, Notes, or other Comments (Optional)')" />
+                        <textarea id="description" wire:model="description" rows="4" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"></textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
 
@@ -789,16 +794,22 @@
                     </div>
 
                     <div class="flex items-center gap-4">
-                        <x-primary-button wire:loading.attr="disabled">
-                            <span wire:loading wire:target="submitRequest" class="mr-2">
-                                <svg class="animate-spin -ml-1 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                            </span>
-                            {{ __('Submit Request') }}
-                        </x-primary-button>
+                            <button wire:click="submitRequest" type="button" class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150" wire:loading.attr="disabled">
+                                <span wire:loading wire:target="submitRequest" class="mr-2">
+                                    <svg class="animate-spin -ml-1 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </span>
+                                {{ __('Submit Request') }}
+                            </button>
                         
+                        @if($errors->any())
+                        <div class="text-red-500">
+                            Please correct the errors above before submitting.
+                        </div>
+                        @endif
+
                         <button type="button" wire:click="saveDraft" class="inline-flex items-center px-4 py-2 bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition ease-in-out duration-150">
                             <span wire:loading wire:target="saveDraft" class="mr-2">
                                 <svg class="animate-spin -ml-1 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -808,14 +819,14 @@
                             </span>
                             {{ __('Save Draft') }}
                         </button>
-                        
+
                         @if($request_id)
                             <div class="ml-2 text-sm text-gray-600">
-                                Last saved: {{ now()->format('M d, Y h:i A') }}
+                                Last saved: {{ now()->format('M d, Y h:i A') }} UTC
                             </div>
                         @endif
                     </div>
-                </form>
+                </div>
             </div>
 
         </div>

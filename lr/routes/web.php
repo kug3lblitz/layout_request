@@ -51,9 +51,9 @@ Route::post('unclaim/{id}', [LayoutRequestController::class, 'unclaim'])
     ->middleware(['auth', 'verified'])
     ->name('unclaim-request');
 
-Route::view('profile', 'profile')
-    ->middleware(['auth'])
-    ->name('profile');
+// Route::view('profile', 'profile')
+//     ->middleware(['auth'])
+//     ->name('profile');
 
 Route::get('request-details/{id}', \App\Livewire\RequestDetails::class)
     ->middleware(['auth', 'verified'])

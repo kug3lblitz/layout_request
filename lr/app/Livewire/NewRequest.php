@@ -6,6 +6,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\LayoutRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class NewRequest extends Component
 {
@@ -51,48 +52,48 @@ class NewRequest extends Component
         'order' => 'required|string|max:255',
         'pool_shape' => 'required|string',
         'width_feet' => 'required|numeric|min:0',
-        'width_inches' => 'required|numeric|min:0|max:11',
+        'width_inches' => 'nullable|numeric|min:0|max:11',
         'length_feet' => 'required|numeric|min:0',
-        'length_inches' => 'required|numeric|min:0|max:11',
+        'length_inches' => 'nullable|numeric|min:0|max:11',
         'shallow_depth_feet' => 'required|numeric|min:0',
-        'shallow_depth_inches' => 'required|numeric|min:0|max:11',
+        'shallow_depth_inches' => 'nullable|numeric|min:0|max:11',
         'deep_depth_feet' => 'required|numeric|min:0',
-        'deep_depth_inches' => 'required|numeric|min:0|max:11',
+        'deep_depth_inches' => 'nullable|numeric|min:0|max:11',
         'panel_line' => 'required|string',
         'dig_type' => 'required|string',
         'corners' => 'required|string',
-        'corner_size' => 'required_if:corners,radius,diagonal',
+        'corner_size' => 'nullable|string',
         'coping' => 'required|string',
         'deck_support' => 'required|string',
-        'deck_support_quantity' => 'required_if:deck_support,hpsfods|nullable|integer|min:1',
-        'auto_cover' => 'required|string',
-        'description' => 'required|string|max:1000',
+        'deck_support_quantity' => 'nullable|integer|min:1',
+        'auto_cover' => 'nullable|string',
+        'description' => 'nullable|string|max:5000',
         'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
         'steps' => 'nullable|array',
-        'steps.*.material' => 'required_with:steps|string',
-        'steps.*.type' => 'required_with:steps|string',
-        'steps.*.primary_location' => 'required_with:steps|string',
+        'steps.*.material' => 'nullable|string',
+        'steps.*.type' => 'nullable|string',
+        'steps.*.primary_location' => 'nullable|string',
         'steps.*.secondary_location' => 'nullable|string',
         'benches' => 'nullable|array',
-        'benches.*.material' => 'required_with:benches|string',
-        'benches.*.length' => 'required_with:benches|numeric|min:8|max:24',
-        'benches.*.primary_location' => 'required_with:benches|string',
+        'benches.*.material' => 'nullable|string',
+        'benches.*.length' => 'nullable|numeric|min:0|max:100',
+        'benches.*.primary_location' => 'nullable|string',
         'benches.*.secondary_location' => 'nullable|string',
-        'tanning_ledge' => 'required|string|in:yes,no',
-        'tanning_ledge_primary_location' => 'required_if:tanning_ledge,yes|string',
+        'tanning_ledge' => 'nullable|string|in:yes,no',
+        'tanning_ledge_primary_location' => 'nullable|string',
         'tanning_ledge_secondary_location' => 'nullable|string',
         'skimmers' => 'nullable|array',
-        'skimmers.*.type' => 'required_with:skimmers|string',
-        'skimmers.*.primary_location' => 'required_with:skimmers|string',
+        'skimmers.*.type' => 'nullable|string',
+        'skimmers.*.primary_location' => 'nullable|string',
         'skimmers.*.secondary_location' => 'nullable|string',
         'inlets' => 'nullable|array',
-        'inlets.*.primary_location' => 'required_with:inlets|string',
+        'inlets.*.primary_location' => 'nullable|string',
         'inlets.*.secondary_location' => 'nullable|string',
         'lights' => 'nullable|array',
-        'lights.*.primary_location' => 'required_with:lights|string',
+        'lights.*.primary_location' => 'nullable|string',
         'lights.*.secondary_location' => 'nullable|string',
         'ladders' => 'nullable|array',
-        'ladders.*.primary_location' => 'required_with:ladders|string',
+        'ladders.*.primary_location' => 'nullable|string',
         'ladders.*.secondary_location' => 'nullable|string',
         'layout_type' => 'required|string|in:hydra,drawing',
         'express_kit' => 'boolean',
@@ -153,6 +154,8 @@ class NewRequest extends Component
 
     public function saveDraft()
     {
+        \Log::info('SaveDraft method called');
+        
         $data = [
             'is_draft' => true,
             'status' => 'draft',
@@ -162,13 +165,13 @@ class NewRequest extends Component
             'order' => $this->order ?? '',
             'description' => $this->description ?? '',
             'width_feet' => $this->width_feet ?? null,
-            'width_inches' => $this->width_inches ?? null,
+            'width_inches' => $this->width_inches ?: null,
             'length_feet' => $this->length_feet ?? null,
-            'length_inches' => $this->length_inches ?? null,
+            'length_inches' => $this->length_inches ?: null,
             'shallow_depth_feet' => $this->shallow_depth_feet ?? null,
-            'shallow_depth_inches' => $this->shallow_depth_inches ?? null,
+            'shallow_depth_inches' => $this->shallow_depth_inches ?: null,
             'deep_depth_feet' => $this->deep_depth_feet ?? null,
-            'deep_depth_inches' => $this->deep_depth_inches ?? null,
+            'deep_depth_inches' => $this->deep_depth_inches ?: null,
             'panel_line' => $this->panel_line ?? '',
             'dig_type' => $this->dig_type ?? '',
             'corners' => $this->corners ?? '',
@@ -176,7 +179,7 @@ class NewRequest extends Component
             'coping' => $this->coping ?? '',
             'deck_support' => $this->deck_support ?? '',
             'deck_support_quantity' => $this->deck_support_quantity ?? null,
-            'auto_cover' => $this->auto_cover ?? '',
+            'auto_cover' => $this->auto_cover ?? null,
             'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
             'benches' => !empty($this->benches) ? json_encode($this->benches) : null,
             'tanning_ledge' => $this->tanning_ledge ?? 'no',
@@ -189,6 +192,8 @@ class NewRequest extends Component
             'layout_type' => $this->layout_type ?? 'hydra',
             'express_kit' => $this->express_kit ?? false,
         ];
+        
+        \Log::info('Draft data prepared', ['userId' => auth()->id()]);
         
         if ($this->request_id) {
             // Update existing draft
@@ -237,73 +242,104 @@ class NewRequest extends Component
 
     public function submitRequest()
     {
-        $this->validate();
-
-        // save to db
-        $layoutRequest = $this->request_id ? LayoutRequest::find($this->request_id) : new LayoutRequest();
-        
-        $layoutRequest->fill([
-            'status' => 'open',
-            'is_draft' => false,
-            'type' => $this->pool_shape,
-            'entered_by' => auth()->id(),
-            'customer' => $this->cname,
-            'order' => $this->order,
-            'order_number' => $this->order,
-            'description' => $this->description,
-            'width_feet' => $this->width_feet,
-            'width_inches' => $this->width_inches,
-            'length_feet' => $this->length_feet,
-            'length_inches' => $this->length_inches,
-            'shallow_depth_feet' => $this->shallow_depth_feet,
-            'shallow_depth_inches' => $this->shallow_depth_inches,
-            'deep_depth_feet' => $this->deep_depth_feet,
-            'deep_depth_inches' => $this->deep_depth_inches,
-            'panel_line' => $this->panel_line,
-            'dig_type' => $this->dig_type,
-            'corners' => $this->corners,
-            'corner_size' => $this->corner_size,
-            'coping' => $this->coping,
-            'deck_support' => $this->deck_support,
-            'deck_support_quantity' => $this->deck_support_quantity,
-            'auto_cover' => $this->auto_cover,
-            'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
-            'benches' => !empty($this->benches) ? json_encode($this->benches) : null,
-            'tanning_ledge' => $this->tanning_ledge,
-            'tanning_ledge_primary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_primary_location : null,
-            'tanning_ledge_secondary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_secondary_location : null,
-            'skimmers' => !empty($this->skimmers) ? json_encode($this->skimmers) : null,
-            'inlets' => !empty($this->inlets) ? json_encode($this->inlets) : null,
-            'lights' => !empty($this->lights) ? json_encode($this->lights) : null,
-            'ladders' => !empty($this->ladders) ? json_encode($this->ladders) : null,
-            'layout_type' => $this->layout_type,
-            'express_kit' => $this->express_kit,
-        ]);
-        
-        if ($this->request_id) {
-            $layoutRequest->save();
-        } else {
-            $layoutRequest = LayoutRequest::create($layoutRequest->toArray());
-        }
-
-        // handle file uploads
-        if (!empty($this->attachments)) {
-            $paths = [];
-            foreach ($this->attachments as $attachment) {
-                $paths[] = $attachment->store('attachments', 'public');
+        try {
+            // Create the same data as with saveDraft but set status to open instead of draft
+            $data = [
+                'is_draft' => false,
+                'status' => 'open',
+                'type' => $this->pool_shape ?? '',
+                'entered_by' => auth()->id(),
+                'customer' => $this->cname ?? '',
+                'order' => $this->order ?? '',
+                'description' => $this->description ?? '',
+                'width_feet' => $this->width_feet ?? null,
+                'width_inches' => $this->width_inches ?: null,
+                'length_feet' => $this->length_feet ?? null,
+                'length_inches' => $this->length_inches ?: null,
+                'shallow_depth_feet' => $this->shallow_depth_feet ?? null,
+                'shallow_depth_inches' => $this->shallow_depth_inches ?: null,
+                'deep_depth_feet' => $this->deep_depth_feet ?? null,
+                'deep_depth_inches' => $this->deep_depth_inches ?: null,
+                'panel_line' => $this->panel_line ?? '',
+                'dig_type' => $this->dig_type ?? '',
+                'corners' => $this->corners ?? '',
+                'corner_size' => $this->corner_size ?? '',
+                'coping' => $this->coping ?? '',
+                'deck_support' => $this->deck_support ?? '',
+                'deck_support_quantity' => $this->deck_support_quantity ?? null,
+                'auto_cover' => $this->auto_cover ?? null,
+                'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
+                'benches' => !empty($this->benches) ? json_encode($this->benches) : null,
+                'tanning_ledge' => $this->tanning_ledge ?? 'no',
+                'tanning_ledge_primary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_primary_location : null,
+                'tanning_ledge_secondary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_secondary_location : null,
+                'skimmers' => !empty($this->skimmers) ? json_encode($this->skimmers) : null,
+                'inlets' => !empty($this->inlets) ? json_encode($this->inlets) : null,
+                'lights' => !empty($this->lights) ? json_encode($this->lights) : null,
+                'ladders' => !empty($this->ladders) ? json_encode($this->ladders) : null,
+                'layout_type' => $this->layout_type ?? 'hydra',
+                'express_kit' => $this->express_kit ?? false,
+            ];
+            
+            if ($this->request_id) {
+                // Update existing draft to be a submitted request
+                $request = LayoutRequest::find($this->request_id);
+                $request->update($data);
+                
+                // handle file uploads
+                if (!empty($this->attachments)) {
+                    $paths = [];
+                    foreach ($this->attachments as $attachment) {
+                        $paths[] = $attachment->store('attachments', 'public');
+                    }
+                    
+                    if (!empty($paths)) {
+                        $existingPaths = $request->dwg ? json_decode($request->dwg, true) : [];
+                        $request->dwg = json_encode(array_merge($existingPaths, $paths));
+                        $request->save();
+                    }
+                }
+            } else {
+                // Create new request (not draft)
+                $request = LayoutRequest::create($data);
+                
+                // handle file uploads
+                if (!empty($this->attachments)) {
+                    $paths = [];
+                    foreach ($this->attachments as $attachment) {
+                        $paths[] = $attachment->store('attachments', 'public');
+                    }
+                    
+                    if (!empty($paths)) {
+                        $request->dwg = json_encode($paths);
+                        $request->save();
+                    }
+                }
             }
-
-            if (!empty($paths)) {
-                // If this was a draft, merge with any existing attachments
-                $existingPaths = $layoutRequest->dwg ? json_decode($layoutRequest->dwg, true) : [];
-                $layoutRequest->dwg = json_encode(array_merge($existingPaths, $paths));
-                $layoutRequest->save();
-            }
+            
+            $this->attachments = [];
+            session()->flash('message', 'Request submitted successfully!');
+            
+            // Reset form fields
+            $this->reset();
+            $this->request_id = null;
+            
+            // Navigate to dashboard
+            return redirect()->route('dashboard');
+            
+        } catch (\Exception $e) {
+            session()->flash('error', 'Error submitting request: ' . $e->getMessage());
         }
-
-        session()->flash('message', 'Request submitted successfully!');
-        $this->reset();
-        $this->request_id = null;
+    }
+    
+    public function testButton()
+    {
+        try {
+            session()->flash('message', 'Test button clicked successfully!');
+            return redirect()->route('dashboard');
+        } catch (\Exception $e) {
+            session()->flash('error', 'Test failed: ' . $e->getMessage());
+        }
     }
 
     public function addStep()

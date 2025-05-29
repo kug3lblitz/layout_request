@@ -27,9 +27,9 @@
                     <span class="ml-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full">Active</span>
                 @endif
             </button>
-
+            
             <button
-                wire:click="toggleDrafts" 
+                wire:click="toggleDrafts"
                 class="px-4 py-2 {{ $showDrafts ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-700' }} hover:bg-gray-300 rounded-md flex items-center transition-colors duration-200"
             >
                 <span class="{{ $showDrafts ? 'text-green-600' : 'text-gray-600' }} mr-2">
@@ -66,7 +66,7 @@
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
             @forelse ($requests as $request)
-                <tr class="{{ $request->status === 'closed' ? 'bg-gray-50' : '' }}">
+                <tr class="{{ $request->status === 'closed' ? 'bg-gray-50' : '' }} {{ $request->is_draft ? 'bg-amber-50' : '' }}">
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $request->id }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium {{ $request->status === 'closed' ? 'text-red-500' : ($request->is_draft ? 'text-amber-500' : 'text-green-500') }}">
                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
@@ -137,4 +137,5 @@
                 </tr>
             @endforelse
         </tbody>
-    </table></div>
+    </table>
+</div>
