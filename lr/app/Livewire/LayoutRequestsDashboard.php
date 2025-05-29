@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\LayoutRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Services\LayoutRequestNotificationService;
 
 class LayoutRequestsDashboard extends Component
 {
@@ -71,6 +72,15 @@ class LayoutRequestsDashboard extends Component
 
         $request->claimed_by = Auth::id();
         $request->save();
+        
+        // Send notifications
+        $notificationService = new LayoutRequestNotificationService();
+        $notificationService->notifyStatusChange(
+            $request,
+            'claimed',
+            Auth::user()
+        );
+        
         session()->flash('message', 'Request claimed successfully!');
 
         $this->loadRequests();

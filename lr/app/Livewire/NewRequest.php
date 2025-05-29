@@ -7,6 +7,7 @@ use Livewire\WithFileUploads;
 use App\Models\LayoutRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Services\LayoutRequestNotificationService;
 
 class NewRequest extends Component
 {
@@ -304,6 +305,10 @@ class NewRequest extends Component
                         $request->save();
                     }
                 }
+
+                // Send notification to managers for submitted request (draft converted)
+                $notificationService = new LayoutRequestNotificationService();
+                $notificationService->notifyNewRequest($request);
             } else {
                 // Create new request (not draft)
                 $request = LayoutRequest::create($data);
@@ -324,6 +329,10 @@ class NewRequest extends Component
                         $request->save();
                     }
                 }
+
+                // Send notification to managers for new request
+                $notificationService = new LayoutRequestNotificationService();
+                $notificationService->notifyNewRequest($request);
             }
 
             $this->attachments = [];

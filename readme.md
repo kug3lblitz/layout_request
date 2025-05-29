@@ -1,12 +1,15 @@
 # layout request template
 
-## feature request
-from Israel:
-managers need the aiblity to assign tickets to other employees, so I'll need to create classes of user, e.g. admin, manager, engineer, csr
-also display user activity in real time while users are logged in
-
-my own idea:
-have a save and review option or something, where the user can check the values of the form to confirm, or save it so they can come back to anything prior to submission
+## SMTP setup, once it's ready to go
+- switch mailer from log to smtp in .env
+```
+   MAIL_MAILER=smtp
+   MAIL_HOST=your-smtp-server.com
+   MAIL_PORT=587
+   MAIL_USERNAME=your-email@company.com
+   MAIL_PASSWORD=your-password
+   MAIL_FROM_ADDRESS=your-email@company.com
+```
 
 NEW SETUP FLOW
 ## create network

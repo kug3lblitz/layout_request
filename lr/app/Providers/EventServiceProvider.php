@@ -7,6 +7,7 @@ use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
 use App\Events\CommentAdded;
+use App\Listeners\CommentAddedListener;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -20,7 +21,7 @@ class EventServiceProvider extends ServiceProvider
             SendEmailVerificationNotification::class,
         ],
         CommentAdded::class => [
-            // We're using broadcasting so no explicit listeners needed here
+            CommentAddedListener::class,
         ],
     ];
 

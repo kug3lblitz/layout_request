@@ -7,11 +7,12 @@ use App\Models\LayoutRequest;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Livewire\WithFileUploads;
-use App\Notifications\CompletedDrawingNotification;
-use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Schema;
+
+
+
 use App\Models\User;
-use Illuminate\Support\Collection;
+
+use App\Services\LayoutRequestNotificationService;
 
 class RequestDetails extends Component
 {
@@ -78,32 +79,11 @@ class RequestDetails extends Component
         ]);
 
         try {
-            // Process notification emails
-            $emailArray = [];
-            if (!empty($this->notificationEmails)) {
-                // Split emails by commas and sanitize
-                $emails = explode(',', $this->notificationEmails);
-                foreach ($emails as $email) {
-                    $email = trim($email);
-                    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                        $emailArray[] = $email;
-                    }
-                }
-            }
-            
-            // Always add the request creator's email
-            $enteredBy = User::find($this->request->entered_by);
-            if ($enteredBy && $enteredBy->email) {
-                $emailArray[] = $enteredBy->email;
-            }
-            
-            // Remove duplicates
-            $emailArray = array_unique($emailArray);
-            
             // Store the completed drawing
             $drawingPath = $this->completedDrawing->store('completed_drawings', 'public');
             
             // Update the layout request - simple approach to avoid constraints
+            $oldStatus = $this->request->status;
             $this->request->status = 'closed';
             $this->request->closed_on = Carbon::now();
             
@@ -120,23 +100,19 @@ class RequestDetails extends Component
             }
             
             $this->request->save();
-        
-            // Send notifications
-            if (!empty($emailArray)) {
-                foreach ($emailArray as $email) {
-                    try {
-                        Notification::route('mail', $email)
-                            ->notify(new CompletedDrawingNotification(
-                                $this->request, 
-                                $drawingPath,
-                                true // indicating that the file is stored in the public disk
-                            ));
-                    } catch (\Exception $e) {
-                        // Log the error but continue with other emails
-                        \Log::error("Failed to send notification to {$email}: " . $e->getMessage());
-                    }
-                }
-            }
+
+            // Process additional notification emails
+            $notificationService = new LayoutRequestNotificationService();
+            $additionalEmails = $notificationService->parseEmailList($this->notificationEmails ?? '');
+            
+            // Send comprehensive notifications using the service
+            $notificationService->notifyRequestClosed(
+                $this->request,
+                $drawingPath,
+                Auth::user(),
+                $additionalEmails,
+                true
+            );
             
             // Reset the form
             $this->closeConfirmation = false;
@@ -155,9 +131,20 @@ class RequestDetails extends Component
     public function reopenRequest()
     {
         // Update the layout request status
+        $oldStatus = $this->request->status;
         $this->request->status = 'open';
         $this->request->closed_on = null;
         $this->request->save();
+        
+        // Send notifications
+        $notificationService = new LayoutRequestNotificationService();
+        $notificationService->notifyStatusChange(
+            $this->request,
+            'reopened',
+            Auth::user(),
+            $oldStatus,
+            'open'
+        );
         
         // Reset the confirmation modal
         $this->reopenConfirmation = false;
@@ -196,9 +183,25 @@ class RequestDetails extends Component
             'selectedUserId' => 'required|exists:users,id',
         ]);
         
+        // Get old and new assignees for notification
+        $oldAssignee = $this->request->claimed_by ? User::find($this->request->claimed_by) : null;
+        $newAssignee = User::find($this->selectedUserId);
+        
         // Update the request with the new assigned user
         $this->request->claimed_by = $this->selectedUserId;
         $this->request->save();
+        
+        // Send notifications
+        $notificationService = new LayoutRequestNotificationService();
+        $notificationService->notifyStatusChange(
+            $this->request,
+            'assigned',
+            Auth::user(),
+            null,
+            null,
+            $oldAssignee,
+            $newAssignee
+        );
         
         // Reset the confirmation modal
         $this->assignUserConfirmation = false;
