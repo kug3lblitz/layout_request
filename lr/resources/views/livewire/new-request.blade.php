@@ -35,29 +35,29 @@
                         <p>General Details</p>
                         <x-input-label for="pool_shape" :value="__('Pool Shape')" />
                         <select id="pool_shape" wire:model="pool_shape" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                            <option value="rectangle">Rectangle</option>
-                            <option value="grecian">Grecian</option>
-                            <option value="roman">Roman End</option>
-                            <option value="hampton">Hampton</option>
-                            <option value="truel">True L</option>
-                            <option value="lazyl">Lazy L</option>
-                            <option value="tee">Tee</option>
-                            <option value="kidney">Kidney</option>
-                            <option value="fbkidney">Flat Back Kidney</option>
-                            <option value="oval">Oval</option>
-                            <option value="spa">Spa/Hot Tub</option>
-                            <option value="agcoast">Gold Coast</option>
-                            <option value="mloch">Mountain Loch</option>
-                            <option value="mlake">Mountain Lake</option>
-                            <option value="malibu">Malibu</option>
-                            <option value="oasis">Oasis</option>
-                            <option value="lagoon">Lagoon/Ameba</option>
-                            <option value="dubai">Dubai</option>
-                            <option value="round">Round</option>
-                            <option value="lap">Lap</option>
-                            <option value="lshapedlap">L Shaped Lap</option>
-                            <option value="smallplunge">Small Plunge Pools</option>
-                            <option value="custom">Custom</option>
+                            <option value="Rectangle">Rectangle</option>
+                            <option value="Grecian">Grecian</option>
+                            <option value="Roman">Roman End</option>
+                            <option value="Hampton">Hampton</option>
+                            <option value="True L">True L</option>
+                            <option value="Lazy L">Lazy L</option>
+                            <option value="Tee">Tee</option>
+                            <option value="Kidney">Kidney</option>
+                            <option value="Flat Back Kidney">Flat Back Kidney</option>
+                            <option value="Oval">Oval</option>
+                            <option value="Spa/Hot Tub">Spa/Hot Tub</option>
+                            <option value="Gold Coast">Gold Coast</option>
+                            <option value="Mountain Loch">Mountain Loch</option>
+                            <option value="Mountain Lake">Mountain Lake</option>
+                            <option value="Malibu">Malibu</option>
+                            <option value="Oasis">Oasis</option>
+                            <option value="Lagoon">Lagoon/Ameba</option>
+                            <option value="Dubai">Dubai</option>
+                            <option value="Round">Round</option>
+                            <option value="Lap">Lap</option>
+                            <option value="L Shaped Lap">L Shaped Lap</option>
+                            <option value="Small Plunge Pools">Small Plunge Pools</option>
+                            <option value="Custom">Custom</option>
                         </select>
                         <x-input-error :messages="$errors->get('pool_shape')" class="mt-2" />
 
@@ -121,28 +121,28 @@
                         <div>
                             <x-input-label for="panel_line" :value="__('Panel Line')" />
                             <select id="panel_line" wire:model="panel_line" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                <option value="ss14">Samson Steel 14 Gauge</option>
-                                <option value="as18">Atlas Steel 18 Gauge</option>
-                                <option value="ss48">Samson Steel 48" Wall</option>
-                                <option value="100h">100 Hydra Series</option>
-                                <option value="200e">200 E Series</option>
-                                <option value="500p">500 Pinnacle Series</option>
-                                <option value="825s">825 Series</option>
-                                <option value="850s">850 Series</option>
-                                <option value="875s">875 Series</option>
-                                <option value="950s">950 Series</option>
+                                <option value="Samson Steel 14 Gauge">Samson Steel 14 Gauge</option>
+                                <option value="Atlas Steel 18 Gauge">Atlas Steel 18 Gauge</option>
+                                <option value="Samson Steel 48 Wall">Samson Steel 48" Wall</option>
+                                <option value="100 Hydra Series">100 Hydra Series</option>
+                                <option value="200 E Series">200 E Series</option>
+                                <option value="500 Pinnacle Series">500 Pinnacle Series</option>
+                                <option value="825 Series">825 Series</option>
+                                <option value="850 Series">850 Series</option>
+                                <option value="875 Series">875 Series</option>
+                                <option value="950 Series">950 Series</option>
                             </select>
                             <x-input-error :messages="$errors->get('panel_line')" class="mt-2" />
                         </div>
                         <div>
                             <x-input-label for="dig_type" :value="__('Dig Type')" />
                             <select id="dig_type" wire:model="dig_type" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                <option value="diving">Diving</option>
-                                <option value="ndiving">Non-Diving</option>
-                                <option value="sportbottom">Sport Bottom</option>
-                                <option value="wedge">Wedge</option>
-                                <option value="flatbottom">Flat Bottom</option>
-                                <option value="other">Other</option>
+                                <option value="Diving">Diving</option>
+                                <option value="Non-Diving">Non-Diving</option>
+                                <option value="Sport Bottom">Sport Bottom</option>
+                                <option value="Wedge">Wedge</option>
+                                <option value="Flat Bottom">Flat Bottom</option>
+                                <option value="Other">Other</option>
                             </select>
                             <x-input-error :messages="$errors->get('dig_type')" class="mt-2" />
                         </div>
@@ -155,10 +155,10 @@
                                 <x-input-label for="corners" :value="__('Corners')" />
                                 <select id="corners" wire:model="corners" onchange="toggleCornerSizes()" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                     <option value="">Select corner type</option>
-                                    <option value="radius">Radius</option>
-                                    <option value="diagonal">Diagonal</option>
-                                    <option value="freeform">Free Form</option>
-                                    <option value="square">Square</option>
+                                    <option value="Radius">Radius</option>
+                                    <option value="Diagonal">Diagonal</option>
+                                    <option value="Free Form">Free Form</option>
+                                    <option value="Square">Square</option>
                                 </select>
                                 <x-input-error :messages="$errors->get('corners')" class="mt-2" />
                             </div>
@@ -213,8 +213,8 @@
                                     var radiusSizes = document.getElementById('radius_sizes');
                                     var diagonalSizes = document.getElementById('diagonal_sizes');
 
-                                    radiusSizes.style.display = (cornerType === 'radius') ? 'block' : 'none';
-                                    diagonalSizes.style.display = (cornerType === 'diagonal') ? 'block' : 'none';
+                                    radiusSizes.style.display = (cornerType === 'Radius') ? 'block' : 'none';
+                                    diagonalSizes.style.display = (cornerType === 'Diagonal') ? 'block' : 'none';
                                 }
 
                                 // Listen for Livewire updates
@@ -230,8 +230,8 @@
 
                     <x-input-label for="coping" :value="__('Coping')" />
                     <select id="coping" wire:model="coping" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                        <option value="bullnoseflex">Bullnose/Flex</option>
-                        <option value="cantilever">Cantilever</option>
+                        <option value="Bullnose/Flex">Bullnose/Flex</option>
+                        <option value="Cantilever">Cantilever</option>
                     </select>
                     <x-input-error :messages="$errors->get('coping')" class="mt-2" />
 
@@ -241,7 +241,7 @@
                             <x-input-label for="deck_support" :value="__('Deck Support')" />
                             <select id="deck_support" wire:model="deck_support" wire:change="$refresh" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                 <option value="none">No Deck Supports Needed</option>
-                                <option value="hpsfods">HPSFODS (00002635) - one piece deck support</option>
+                                <option value="HPSFODS(00002635)">HPSFODS (00002635) - one piece deck support</option>
                             </select>
                             <x-input-error :messages="$errors->get('deck_support')" class="mt-2" />
                         </div>
@@ -257,8 +257,8 @@
 
                     <x-input-label for="auto_cover" :value="__('Auto Cover (Optional)')" />
                     <select id="auto_cover" wire:model="auto_cover" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                        <option value="no">No</option>
-                        <option value="yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
                     </select>
                     <x-input-error :messages="$errors->get('auto_cover')" class="mt-2" />
 
@@ -291,24 +291,24 @@
                                         <x-input-label for="steps.{{ $index }}.material" :value="__('Material')" />
                                         <div class="mt-2 space-y-2">
                                             <div class="flex items-center">
-                                                <input id="steps.{{ $index }}.material_steel_open" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="steel_open" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="steps.{{ $index }}.material_steel_open" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="Steel - Open Pour" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="steps.{{ $index }}.material_steel_open" class="ml-2 block text-sm text-gray-900">Steel - Open-Pour</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="steps.{{ $index }}.material_steel_emboss" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="steel_emboss" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="steps.{{ $index }}.material_steel_emboss" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="Steel - Emboss" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="steps.{{ $index }}.material_steel_emboss" class="ml-2 block text-sm text-gray-900">Steel - Emboss</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="steps.{{ $index }}.material_steel_closed" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="steel_closed" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="steps.{{ $index }}.material_steel_closed" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="Steel - Closed-Top" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="steps.{{ $index }}.material_steel_closed" class="ml-2 block text-sm text-gray-900">Steel - Closed-Top</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="steps.{{ $index }}.material_polymer" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="polymer" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="steps.{{ $index }}.material_polymer" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="Polymer" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="steps.{{ $index }}.material_polymer" class="ml-2 block text-sm text-gray-900">Polymer</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="steps.{{ $index }}.material_pore" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="pore" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
-                                                <label for="steps.{{ $index }}.material_pore" class="ml-2 block text-sm text-gray-900">Open-Pour Polymer</label>
+                                                <input id="steps.{{ $index }}.material_polypour" name="steps.{{ $index }}.material" type="radio" wire:model.live="steps.{{ $index }}.material" value="Polymer - Open Pour" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="steps.{{ $index }}.material_polypour" class="ml-2 block text-sm text-gray-900">Open-Pour Polymer</label>
                                             </div>
                                         </div>
 
@@ -326,21 +326,21 @@
                                     <div>
                                         <x-input-label for="steps.{{ $index }}.primary_location" :value="__('Location')" />
                                         <select id="steps.{{ $index }}.primary_location" wire:model="steps.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                            <option value="designer_choice">Designer's Choice</option>
-                                            <option value="shallow_end">Shallow End</option>
-                                            <option value="deep_end">Deep End</option>
-                                            <option value="center">Center</option>
+                                            <option value="Designer's Choice">Designer's Choice</option>
+                                            <option value="Shallow End">Shallow End</option>
+                                            <option value="Deep End">Deep End</option>
+                                            <option value="Center">Center</option>
                                         </select>
                                         <x-input-error :messages="$errors->get('steps.'.$index.'.primary_location')" class="mt-2" />
 
                                         <x-input-label for="steps.{{ $index }}.secondary_location" :value="__('Alignment')" class="mt-4" />
                                         <select id="steps.{{ $index }}.secondary_location" wire:model="steps.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                                            <option value="designer_choice">Designer's Choice</option>
-                                            <option value="left_corner">Left Corner</option>
-                                            <option value="right_corner">Right Corner</option>
-                                            <option value="center">Center</option>
-                                            <option value="left_side">Left Side</option>
-                                            <option value="right_side">Right Side</option>
+                                            <option value="Designer's Choice">Designer's Choice</option>
+                                            <option value="Left Corner">Left Corner</option>
+                                            <option value="Right Corner">Right Corner</option>
+                                            <option value="Center">Center</option>
+                                            <option value="Left Side">Left Side</option>
+                                            <option value="Right Side">Right Side</option>
                                         </select>
                                         <x-input-error :messages="$errors->get('steps.'.$index.'.secondary_location')" class="mt-2" />
                                     </div>
@@ -383,24 +383,24 @@
                                         <x-input-label for="benches.{{ $index }}.material" :value="__('Material')" />
                                         <div class="mt-2 space-y-2">
                                             <div class="flex items-center">
-                                                <input id="benches.{{ $index }}.material_steel_open" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="steel_open" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="benches.{{ $index }}.material_steel_open" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="Steel - Open Pour" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="benches.{{ $index }}.material_steel_open" class="ml-2 block text-sm text-gray-900">Steel - Open-Pour</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="benches.{{ $index }}.material_steel_emboss" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="steel_emboss" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="benches.{{ $index }}.material_steel_emboss" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="Steel - Emboss" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="benches.{{ $index }}.material_steel_emboss" class="ml-2 block text-sm text-gray-900">Steel - Emboss</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="benches.{{ $index }}.material_steel_closed" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="steel_closed" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="benches.{{ $index }}.material_steel_closed" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="Steel - Closed-top" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="benches.{{ $index }}.material_steel_closed" class="ml-2 block text-sm text-gray-900">Steel - Closed-Top</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="benches.{{ $index }}.material_polymer" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="polymer" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <input id="benches.{{ $index }}.material_polymer" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="Polymer" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                 <label for="benches.{{ $index }}.material_polymer" class="ml-2 block text-sm text-gray-900">Polymer</label>
                                             </div>
                                             <div class="flex items-center">
-                                                <input id="benches.{{ $index }}.material_pore" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="pore" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
-                                                <label for="benches.{{ $index }}.material_pore" class="ml-2 block text-sm text-gray-900">Open-Pour Polymer</label>
+                                                <input id="benches.{{ $index }}.material_polypour" name="benches.{{ $index }}.material" type="radio" wire:model.live="benches.{{ $index }}.material" value="Polymer - Open Pour" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                <label for="benches.{{ $index }}.material_polypour" class="ml-2 block text-sm text-gray-900">Open-Pour Polymer</label>
                                             </div>
                                         </div>
 
@@ -418,21 +418,21 @@
                                     <div>
                                         <x-input-label for="benches.{{ $index }}.primary_location" :value="__('Location')" />
                                         <select id="benches.{{ $index }}.primary_location" wire:model="benches.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                                            <option value="designer_choice">Designer's Choice</option>
-                                            <option value="shallow_end">Shallow End</option>
-                                            <option value="deep_end">Deep End</option>
-                                            <option value="center">Center</option>
+                                            <option value="Designer's Choice">Designer's Choice</option>
+                                            <option value="Shallow End">Shallow End</option>
+                                            <option value="Deep End">Deep End</option>
+                                            <option value="Center">Center</option>
                                         </select>
                                         <x-input-error :messages="$errors->get('benches.'.$index.'.primary_location')" class="mt-2" />
 
                                         <x-input-label for="benches.{{ $index }}.secondary_location" :value="__('Alignment')" class="mt-4" />
                                         <select id="benches.{{ $index }}.secondary_location" wire:model="benches.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                                            <option value="designer_choice">Designer's Choice</option>
-                                            <option value="left_corner">Left Corner</option>
-                                            <option value="right_corner">Right Corner</option>
-                                            <option value="center">Center</option>
-                                            <option value="left_side">Left Side</option>
-                                            <option value="right_side">Right Side</option>
+                                            <option value="Designer's Choice">Designer's Choice</option>
+                                            <option value="Left Corner">Left Corner</option>
+                                            <option value="Right Corner">Right Corner</option>
+                                            <option value="Center">Center</option>
+                                            <option value="Left Side">Left Side</option>
+                                            <option value="Right Side">Right Side</option>
                                         </select>
                                         <x-input-error :messages="$errors->get('benches.'.$index.'.secondary_location')" class="mt-2" />
                                     </div>
@@ -450,11 +450,11 @@
                         <x-input-label for="tanning_ledge" :value="__('Tanning Ledge')" />
                         <div class="mt-2 space-y-2">
                             <div class="flex items-center">
-                                <input id="tanning_ledge_no" name="tanning_ledge" type="radio" wire:model.live="tanning_ledge" value="no" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                <input id="tanning_ledge_no" name="tanning_ledge" type="radio" wire:model.live="tanning_ledge" value="No" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                 <label for="tanning_ledge_no" class="ml-2 block text-sm text-gray-900">No</label>
                             </div>
                             <div class="flex items-center">
-                                <input id="tanning_ledge_yes" name="tanning_ledge" type="radio" wire:model.live="tanning_ledge" value="yes" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                <input id="tanning_ledge_yes" name="tanning_ledge" type="radio" wire:model.live="tanning_ledge" value="Yes" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                 <label for="tanning_ledge_yes" class="ml-2 block text-sm text-gray-900">Yes</label>
                             </div>
                         </div>
@@ -466,10 +466,10 @@
                                     <x-input-label for="tanning_ledge_primary_location" :value="__('Location')" />
                                     <select id="tanning_ledge_primary_location" wire:model="tanning_ledge_primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                         <option value="">Select Location</option>
-                                        <option value="designer_choice">Designer's Choice</option>
-                                        <option value="shallow_end">Shallow End</option>
-                                        <option value="deep_end">Deep End</option>
-                                        <option value="center">Center</option>
+                                        <option value="Designer's Choice">Designer's Choice</option>
+                                        <option value="Shallow End">Shallow End</option>
+                                        <option value="Deep End">Deep End</option>
+                                        <option value="Center">Center</option>
                                     </select>
                                     <x-input-error :messages="$errors->get('tanning_ledge_primary_location')" class="mt-2" />
                                 </div>
@@ -478,12 +478,12 @@
                                     <x-input-label for="tanning_ledge_secondary_location" :value="__('Alignment')" />
                                     <select id="tanning_ledge_secondary_location" wire:model="tanning_ledge_secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                         <option value="">Select Alignment</option>
-                                        <option value="designer_choice">Designer's Choice</option>
-                                        <option value="left_corner">Left Corner</option>
-                                        <option value="right_corner">Right Corner</option>
-                                        <option value="center">Center</option>
-                                        <option value="left_side">Left Side</option>
-                                        <option value="right_side">Right Side</option>
+                                        <option value="Designer's Choice">Designer's Choice</option>
+                                        <option value="Left Corner">Left Corner</option>
+                                        <option value="Right Corner">Right Corner</option>
+                                        <option value="Center">Center</option>
+                                        <option value="Left Side">Left Side</option>
+                                        <option value="Right Side">Right Side</option>
                                     </select>
                                     <x-input-error :messages="$errors->get('tanning_ledge_secondary_location')" class="mt-2" />
                                 </div>
@@ -523,7 +523,7 @@
                                             <x-input-label for="skimmers.{{ $index }}.type" :value="__('Type')" />
                                             <div class="mt-2 space-y-2">
                                                 <div class="flex items-center">
-                                                    <input id="skimmers.{{ $index }}.type_aqua_genie" name="skimmers.{{ $index }}.type" type="radio" wire:model.live="skimmers.{{ $index }}.type" value="aqua_genie" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                                                    <input id="skimmers.{{ $index }}.type_aqua_genie" name="skimmers.{{ $index }}.type" type="radio" wire:model.live="skimmers.{{ $index }}.type" value="Aqua Genie" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
                                                     <label for="skimmers.{{ $index }}.type_aqua_genie" class="ml-2 block text-sm text-gray-900">Aqua Genie</label>
                                                 </div>
                                                 <div class="flex items-center">
@@ -542,22 +542,22 @@
                                             <x-input-label for="skimmers.{{ $index }}.primary_location" :value="__('Location')" />
                                             <select id="skimmers.{{ $index }}.primary_location" wire:model="skimmers.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                                 <option value="">Select Location</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="shallow_end">Shallow End</option>
-                                                <option value="deep_end">Deep End</option>
-                                                <option value="center">Center</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Shallow End">Shallow End</option>
+                                                <option value="Deep End">Deep End</option>
+                                                <option value="Center">Center</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('skimmers.'.$index.'.primary_location')" class="mt-2" />
 
                                             <x-input-label for="skimmers.{{ $index }}.secondary_location" :value="__('Alignment')" class="mt-4" />
                                             <select id="skimmers.{{ $index }}.secondary_location" wire:model="skimmers.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                                 <option value="">Select Alignment</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="left_corner">Left Corner</option>
-                                                <option value="right_corner">Right Corner</option>
-                                                <option value="center">Center</option>
-                                                <option value="left_side">Left Side</option>
-                                                <option value="right_side">Right Side</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Left Corner">Left Corner</option>
+                                                <option value="Right Corner">Right Corner</option>
+                                                <option value="Center">Center</option>
+                                                <option value="Left Side">Left Side</option>
+                                                <option value="Right Side">Right Side</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('skimmers.'.$index.'.secondary_location')" class="mt-2" />
                                         </div>
@@ -602,10 +602,10 @@
                                             <x-input-label for="inlets.{{ $index }}.primary_location" :value="__('Location')" />
                                             <select id="inlets.{{ $index }}.primary_location" wire:model="inlets.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                                 <option value="">Select Location</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="shallow_end">Shallow End</option>
-                                                <option value="deep_end">Deep End</option>
-                                                <option value="center">Center</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Shallow End">Shallow End</option>
+                                                <option value="Deep End">Deep End</option>
+                                                <option value="Center">Center</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('inlets.'.$index.'.primary_location')" class="mt-2" />
                                         </div>
@@ -614,12 +614,12 @@
                                             <x-input-label for="inlets.{{ $index }}.secondary_location" :value="__('Alignment')" />
                                             <select id="inlets.{{ $index }}.secondary_location" wire:model="inlets.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                                 <option value="">Select Alignment</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="left_corner">Left Corner</option>
-                                                <option value="right_corner">Right Corner</option>
-                                                <option value="center">Center</option>
-                                                <option value="left_side">Left Side</option>
-                                                <option value="right_side">Right Side</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Left Corner">Left Corner</option>
+                                                <option value="Right Corner">Right Corner</option>
+                                                <option value="Center">Center</option>
+                                                <option value="Left Side">Left Side</option>
+                                                <option value="Right Side">Right Side</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('inlets.'.$index.'.secondary_location')" class="mt-2" />
                                         </div>
@@ -664,10 +664,10 @@
                                             <x-input-label for="lights.{{ $index }}.primary_location" :value="__('Location')" />
                                             <select id="lights.{{ $index }}.primary_location" wire:model="lights.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                                 <option value="">Select Location</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="shallow_end">Shallow End</option>
-                                                <option value="deep_end">Deep End</option>
-                                                <option value="center">Center</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Shallow End">Shallow End</option>
+                                                <option value="Deep End">Deep End</option>
+                                                <option value="Center">Center</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('lights.'.$index.'.primary_location')" class="mt-2" />
                                         </div>
@@ -676,12 +676,12 @@
                                             <x-input-label for="lights.{{ $index }}.secondary_location" :value="__('Alignment')" />
                                             <select id="lights.{{ $index }}.secondary_location" wire:model="lights.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                                 <option value="">Select Alignment</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="left_corner">Left Corner</option>
-                                                <option value="right_corner">Right Corner</option>
-                                                <option value="center">Center</option>
-                                                <option value="left_side">Left Side</option>
-                                                <option value="right_side">Right Side</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Left Corner">Left Corner</option>
+                                                <option value="Right Corner">Right Corner</option>
+                                                <option value="Center">Center</option>
+                                                <option value="Left Side">Left Side</option>
+                                                <option value="Right Side">Right Side</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('lights.'.$index.'.secondary_location')" class="mt-2" />
                                         </div>
@@ -726,10 +726,10 @@
                                             <x-input-label for="ladders.{{ $index }}.primary_location" :value="__('Location')" />
                                             <select id="ladders.{{ $index }}.primary_location" wire:model="ladders.{{ $index }}.primary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
                                                 <option value="">Select Location</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="shallow_end">Shallow End</option>
-                                                <option value="deep_end">Deep End</option>
-                                                <option value="center">Center</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Shallow End">Shallow End</option>
+                                                <option value="Deep End">Deep End</option>
+                                                <option value="Center">Center</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('ladders.'.$index.'.primary_location')" class="mt-2" />
                                         </div>
@@ -738,12 +738,12 @@
                                             <x-input-label for="ladders.{{ $index }}.secondary_location" :value="__('Alignment')" />
                                             <select id="ladders.{{ $index }}.secondary_location" wire:model="ladders.{{ $index }}.secondary_location" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                                 <option value="">Select Alignment</option>
-                                                <option value="designer_choice">Designer's Choice</option>
-                                                <option value="left_corner">Left Corner</option>
-                                                <option value="right_corner">Right Corner</option>
-                                                <option value="center">Center</option>
-                                                <option value="left_side">Left Side</option>
-                                                <option value="right_side">Right Side</option>
+                                                <option value="Designer's Choice">Designer's Choice</option>
+                                                <option value="Left Corner">Left Corner</option>
+                                                <option value="Right Corner">Right Corner</option>
+                                                <option value="Center">Center</option>
+                                                <option value="Left Side">Left Side</option>
+                                                <option value="Right Side">Right Side</option>
                                             </select>
                                             <x-input-error :messages="$errors->get('ladders.'.$index.'.secondary_location')" class="mt-2" />
                                         </div>
@@ -803,7 +803,7 @@
                                 </span>
                                 {{ __('Submit Request') }}
                             </button>
-                        
+
                         @if($errors->any())
                         <div class="text-red-500">
                             Please correct the errors above before submitting.

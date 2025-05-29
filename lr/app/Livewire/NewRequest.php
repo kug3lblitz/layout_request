@@ -121,7 +121,7 @@ class NewRequest extends Component
         $this->request_id = $draft->id;
         $this->cname = $draft->customer;
         $this->order = $draft->order;
-        $this->pool_shape = $draft->type;
+        $this->pool_shape = $draft->pool_shape;
         $this->width_feet = $draft->width_feet;
         $this->width_inches = $draft->width_inches;
         $this->length_feet = $draft->length_feet;
@@ -155,11 +155,12 @@ class NewRequest extends Component
     public function saveDraft()
     {
         \Log::info('SaveDraft method called');
-        
+
         $data = [
             'is_draft' => true,
             'status' => 'draft',
-            'type' => $this->pool_shape ?? '',
+            'type' => 'layout',
+            'pool_shape' => $this->pool_shape ?? '',
             'entered_by' => auth()->id(),
             'customer' => $this->cname ?? '',
             'order' => $this->order ?? '',
@@ -192,50 +193,50 @@ class NewRequest extends Component
             'layout_type' => $this->layout_type ?? 'hydra',
             'express_kit' => $this->express_kit ?? false,
         ];
-        
+
         \Log::info('Draft data prepared', ['userId' => auth()->id()]);
-        
+
         if ($this->request_id) {
             // Update existing draft
             $draft = LayoutRequest::find($this->request_id);
             $draft->update($data);
-            
+
             // handle file uploads
             if (!empty($this->attachments)) {
                 $paths = [];
                 foreach ($this->attachments as $attachment) {
                     $paths[] = $attachment->store('attachments', 'public');
                 }
-                
+
                 if (!empty($paths)) {
                     $existingPaths = $draft->dwg ? json_decode($draft->dwg, true) : [];
                     $draft->dwg = json_encode(array_merge($existingPaths, $paths));
                     $draft->save();
                 }
             }
-            
+
             session()->flash('message', 'Draft updated successfully!');
         } else {
             // Create new draft
             $draft = LayoutRequest::create($data);
             $this->request_id = $draft->id;
-            
+
             // handle file uploads
             if (!empty($this->attachments)) {
                 $paths = [];
                 foreach ($this->attachments as $attachment) {
                     $paths[] = $attachment->store('attachments', 'public');
                 }
-                
+
                 if (!empty($paths)) {
                     $draft->dwg = json_encode($paths);
                     $draft->save();
                 }
             }
-            
+
             session()->flash('message', 'Draft saved successfully!');
         }
-        
+
         // Clear attachments
         $this->attachments = [];
     }
@@ -243,23 +244,24 @@ class NewRequest extends Component
     public function submitRequest()
     {
         try {
-            // Create the same data as with saveDraft but set status to open instead of draft
+            // Create data for a regular open request - not a draft
             $data = [
-                'is_draft' => false,
-                'status' => 'open',
-                'type' => $this->pool_shape ?? '',
+                'is_draft' => false, // Not a draft
+                'status' => 'open',  // Open status
+                'type' => 'layout',
+                'pool_shape' => $this->pool_shape ?? '',
                 'entered_by' => auth()->id(),
                 'customer' => $this->cname ?? '',
                 'order' => $this->order ?? '',
                 'description' => $this->description ?? '',
                 'width_feet' => $this->width_feet ?? null,
-                'width_inches' => $this->width_inches ?: null,
+                'width_inches' => $this->width_inches ?: '0',
                 'length_feet' => $this->length_feet ?? null,
-                'length_inches' => $this->length_inches ?: null,
+                'length_inches' => $this->length_inches ?: '0',
                 'shallow_depth_feet' => $this->shallow_depth_feet ?? null,
-                'shallow_depth_inches' => $this->shallow_depth_inches ?: null,
+                'shallow_depth_inches' => $this->shallow_depth_inches ?: '0',
                 'deep_depth_feet' => $this->deep_depth_feet ?? null,
-                'deep_depth_inches' => $this->deep_depth_inches ?: null,
+                'deep_depth_inches' => $this->deep_depth_inches ?: '0',
                 'panel_line' => $this->panel_line ?? '',
                 'dig_type' => $this->dig_type ?? '',
                 'corners' => $this->corners ?? '',
@@ -280,19 +282,22 @@ class NewRequest extends Component
                 'layout_type' => $this->layout_type ?? 'hydra',
                 'express_kit' => $this->express_kit ?? false,
             ];
-            
+
             if ($this->request_id) {
                 // Update existing draft to be a submitted request
                 $request = LayoutRequest::find($this->request_id);
+                // Set these fields directly to ensure they override any other values
+                $request->is_draft = false;
+                $request->status = 'open';
                 $request->update($data);
-                
+
                 // handle file uploads
                 if (!empty($this->attachments)) {
                     $paths = [];
                     foreach ($this->attachments as $attachment) {
                         $paths[] = $attachment->store('attachments', 'public');
                     }
-                    
+
                     if (!empty($paths)) {
                         $existingPaths = $request->dwg ? json_decode($request->dwg, true) : [];
                         $request->dwg = json_encode(array_merge($existingPaths, $paths));
@@ -302,36 +307,40 @@ class NewRequest extends Component
             } else {
                 // Create new request (not draft)
                 $request = LayoutRequest::create($data);
-                
+                // Ensure these are explicitly set
+                $request->is_draft = false;
+                $request->status = 'open';
+                $request->save();
+
                 // handle file uploads
                 if (!empty($this->attachments)) {
                     $paths = [];
                     foreach ($this->attachments as $attachment) {
                         $paths[] = $attachment->store('attachments', 'public');
                     }
-                    
+
                     if (!empty($paths)) {
                         $request->dwg = json_encode($paths);
                         $request->save();
                     }
                 }
             }
-            
+
             $this->attachments = [];
             session()->flash('message', 'Request submitted successfully!');
-            
+
             // Reset form fields
             $this->reset();
             $this->request_id = null;
-            
+
             // Navigate to dashboard
             return redirect()->route('dashboard');
-            
+
         } catch (\Exception $e) {
             session()->flash('error', 'Error submitting request: ' . $e->getMessage());
         }
     }
-    
+
     public function testButton()
     {
         try {
@@ -377,7 +386,7 @@ class NewRequest extends Component
             $this->benches = array_values($this->benches); // Re-index array
         }
     }
-    
+
     public function addSkimmer()
     {
         $this->skimmers[] = [
@@ -394,7 +403,7 @@ class NewRequest extends Component
             $this->skimmers = array_values($this->skimmers); // Re-index array
         }
     }
-    
+
     public function addInlet()
     {
         $this->inlets[] = [
@@ -410,7 +419,7 @@ class NewRequest extends Component
             $this->inlets = array_values($this->inlets); // Re-index array
         }
     }
-    
+
     public function addLight()
     {
         $this->lights[] = [
@@ -426,7 +435,7 @@ class NewRequest extends Component
             $this->lights = array_values($this->lights); // Re-index array
         }
     }
-    
+
     public function addLadder()
     {
         $this->ladders[] = [
@@ -442,7 +451,7 @@ class NewRequest extends Component
             $this->ladders = array_values($this->ladders); // Re-index array
         }
     }
-    
+
     public function render()
     {
         return view('livewire.new-request')->layout('layouts.app');

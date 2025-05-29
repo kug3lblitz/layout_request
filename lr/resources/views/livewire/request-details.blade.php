@@ -24,7 +24,7 @@
                     <h3 class="text-lg font-semibold mb-3">Pool Specifications</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
-                            <p><strong>Shape:</strong> {{ $request->pool_shape }}</p>
+                            <p><strong>Shape:</strong> {{ $request->pool_shape ?: $request->type }}</p>
                             <p><strong>Width:</strong> {{ $request->width_feet }}' {{ $request->width_inches }}"</p>
                             <p><strong>Length:</strong> {{ $request->length_feet }}' {{ $request->length_inches }}"</p>
                             <p><strong>Shallow Depth:</strong> {{ $request->shallow_depth_feet }}' {{ $request->shallow_depth_inches }}"</p>

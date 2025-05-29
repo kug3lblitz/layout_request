@@ -47,17 +47,17 @@ class LayoutRequest extends Model
             return false;
         }
         
-        // If it's not a draft, anyone can see it
-        if (!$this->is_draft) {
+        // If not a draft, or if status is "open", anyone can see it in regular view
+        if (!$this->is_draft || $this->status === 'open') {
             return true;
         }
         
-        // If showing drafts is turned off, don't show draft requests
+        // Draft visibility only when toggle is enabled
         if (!$showDrafts) {
             return false;
         }
         
-        // Managers and admins can see all drafts
+        // Managers can see all drafts
         if ($user->isManager()) {
             return true;
         }
@@ -68,6 +68,7 @@ class LayoutRequest extends Model
     
     /**
      * Override the boot method to set the entered_by to the current user if not set
+     * and enforce open requests are never drafts
      */
     protected static function boot()
     {
@@ -76,6 +77,13 @@ class LayoutRequest extends Model
         static::creating(function ($request) {
             if (empty($request->entered_by) && Auth::check()) {
                 $request->entered_by = Auth::id();
+            }
+        });
+        
+        static::saving(function ($request) {
+            // Enforce that open requests can never be drafts
+            if ($request->status === 'open') {
+                $request->is_draft = false;
             }
         });
     }
