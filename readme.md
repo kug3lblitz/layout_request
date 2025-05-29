@@ -1,6 +1,17 @@
 # layout request template
 
-## SMTP setup, once it's ready to go
+## NEW SETUP FLOW
+### create network
+lr-network is "external" so you'll need to create it first
+```
+docker network create lr-network
+```
+
+if you're newly setting up for the first time on a machine, create the network,
+juggle the comments in docker-compose, composer update, then kill the process,
+juggle comments, and restart.
+
+### SMTP setup, once it's ready to go
 - switch mailer from log to smtp in .env
 ```
    MAIL_MAILER=smtp
@@ -11,42 +22,20 @@
    MAIL_FROM_ADDRESS=your-email@company.com
 ```
 
-NEW SETUP FLOW
-## create network
-lr-network is "external" so you'll need to create it first
-```
-docker network create lr-network
-```
-
-if you're newly setting up for the first time on a machine, create the network,
-juggle the comments in docker-compose, composer update, then kill the process,
-juggle comments, and restart.
-
-## Rebuild assets
+### Rebuild assets
 docker exec -it lr-app npm run build
 
-## Restart the containers
+### Restart the containers
 docker-compose down
 docker-compose up -d
 
-## Clear Laravel caches
+### Clear Laravel caches
 docker exec -it lr-app php artisan config:clear
 docker exec -it lr-app php artisan cache:clear
 docker exec -it lr-app php artisan route:clear
 
-## Ensure queue worker is running
+### Ensure queue worker is running
 docker exec -d lr-app php artisan queue:work
-
-FEATURE requests
-emails go to person who opened ticket, salesperson, engineer, and any others that they want to specify
-make it so that people cannot edit any of these records once they're entered
-
-the migration should take care of this, but in case it doesn't:
-```
-ALTER TABLE layout_requests
-ADD COLUMN notification_emails JSON NULL AFTER closed_on,
-ADD COLUMN completed_drawing VARCHAR(255) NULL AFTER notification_emails;
-```
 
 ## Real-time Comments System Documentation
 

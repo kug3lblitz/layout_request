@@ -459,7 +459,7 @@
                             </div>
                         </div>
 
-                        @if($tanning_ledge === 'yes')
+                        @if($tanning_ledge === 'Yes')
                         <div class="mt-4 p-4 border border-gray-200 rounded-md bg-gray-50">
                             <div class="grid grid-cols-2 gap-4">
                                 <div>

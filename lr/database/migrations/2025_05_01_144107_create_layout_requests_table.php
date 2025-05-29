@@ -32,7 +32,7 @@ return new class extends Migration
              $table->text('closing_comment')->nullable();
              $table->text('description')->nullable();
              $table->string('pool_shape')->nullable();
-             
+
              // Dimensions
              $table->integer('width_feet')->nullable();
              $table->integer('width_inches')->nullable();
@@ -42,15 +42,15 @@ return new class extends Migration
              $table->integer('shallow_depth_inches')->nullable();
              $table->integer('deep_depth_feet')->nullable();
              $table->integer('deep_depth_inches')->nullable();
-             
+
              // Pool details
              $table->string('panel_line')->nullable();
              $table->string('dig_type')->nullable();
-             
+
              // Corner details
              $table->string('corners')->nullable();
              $table->string('corner_size')->nullable();
-             
+
              // Additional options
              $table->string('coping')->nullable();
              $table->string('deck_support')->nullable();
@@ -58,7 +58,7 @@ return new class extends Migration
              $table->string('auto_cover')->nullable();
              $table->json('steps')->nullable();
              $table->json('benches')->nullable();
-             $table->string('tanning_ledge')->default('no');
+             $table->string('tanning_ledge')->default('No');
              $table->string('tanning_ledge_primary_location')->nullable();
              $table->string('tanning_ledge_secondary_location')->nullable();
              $table->json('skimmers')->nullable();

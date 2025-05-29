@@ -88,7 +88,7 @@
                     @endif
                     
                     <!-- Tanning Ledge -->
-                    @if($request->tanning_ledge === 'yes')
+                    @if($request->tanning_ledge === 'Yes')
                     <div class="mb-4">
                         <h4 class="font-medium text-gray-700">Tanning Ledge</h4>
                         <div class="pl-4 mt-2">

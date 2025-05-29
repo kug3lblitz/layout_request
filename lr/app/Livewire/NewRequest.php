@@ -37,7 +37,7 @@ class NewRequest extends Component
     public $attachments = [];
     public $steps = [];
     public $benches = [];
-    public $tanning_ledge = 'no';
+    public $tanning_ledge = 'No';
     public $tanning_ledge_primary_location = '';
     public $tanning_ledge_secondary_location = '';
     public $skimmers = [];
@@ -67,7 +67,7 @@ class NewRequest extends Component
         'coping' => 'required|string',
         'deck_support' => 'required|string',
         'deck_support_quantity' => 'nullable|integer|min:1',
-        'auto_cover' => 'nullable|string',
+        'auto_cover' => 'nullable|string|in:Yes,No',
         'description' => 'nullable|string|max:5000',
         'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
         'steps' => 'nullable|array',
@@ -80,7 +80,7 @@ class NewRequest extends Component
         'benches.*.length' => 'nullable|numeric|min:0|max:100',
         'benches.*.primary_location' => 'nullable|string',
         'benches.*.secondary_location' => 'nullable|string',
-        'tanning_ledge' => 'nullable|string|in:yes,no',
+        'tanning_ledge' => 'nullable|string|in:Yes,No',
         'tanning_ledge_primary_location' => 'nullable|string',
         'tanning_ledge_secondary_location' => 'nullable|string',
         'skimmers' => 'nullable|array',
@@ -104,6 +104,16 @@ class NewRequest extends Component
     {
         if ($id) {
             $this->loadDraft($id);
+        } else {
+            // Set default values for new requests
+            $this->pool_shape = 'Rectangle';
+            $this->panel_line = 'Samson Steel 14 Gauge';
+            $this->dig_type = 'Diving';
+            $this->corners = 'Radius';
+            $this->corner_size = '6in';
+            $this->coping = 'Bullnose/Flex';
+            $this->deck_support = 'none';
+            $this->auto_cover = 'No';
         }
     }
 
@@ -184,9 +194,9 @@ class NewRequest extends Component
             'auto_cover' => $this->auto_cover ?? null,
             'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
             'benches' => !empty($this->benches) ? json_encode($this->benches) : null,
-            'tanning_ledge' => $this->tanning_ledge ?? 'no',
-            'tanning_ledge_primary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_primary_location : null,
-            'tanning_ledge_secondary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_secondary_location : null,
+            'tanning_ledge' => $this->tanning_ledge ?? 'No',
+            'tanning_ledge_primary_location' => $this->tanning_ledge === 'Yes' ? $this->tanning_ledge_primary_location : null,
+            'tanning_ledge_secondary_location' => $this->tanning_ledge === 'Yes' ? $this->tanning_ledge_secondary_location : null,
             'skimmers' => !empty($this->skimmers) ? json_encode($this->skimmers) : null,
             'inlets' => !empty($this->inlets) ? json_encode($this->inlets) : null,
             'lights' => !empty($this->lights) ? json_encode($this->lights) : null,
@@ -273,9 +283,9 @@ class NewRequest extends Component
                 'auto_cover' => $this->auto_cover ?? null,
                 'steps' => !empty($this->steps) ? json_encode($this->steps) : null,
                 'benches' => !empty($this->benches) ? json_encode($this->benches) : null,
-                'tanning_ledge' => $this->tanning_ledge ?? 'no',
-                'tanning_ledge_primary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_primary_location : null,
-                'tanning_ledge_secondary_location' => $this->tanning_ledge === 'yes' ? $this->tanning_ledge_secondary_location : null,
+                'tanning_ledge' => $this->tanning_ledge ?? 'No',
+                'tanning_ledge_primary_location' => $this->tanning_ledge === 'Yes' ? $this->tanning_ledge_primary_location : null,
+                'tanning_ledge_secondary_location' => $this->tanning_ledge === 'Yes' ? $this->tanning_ledge_secondary_location : null,
                 'skimmers' => !empty($this->skimmers) ? json_encode($this->skimmers) : null,
                 'inlets' => !empty($this->inlets) ? json_encode($this->inlets) : null,
                 'lights' => !empty($this->lights) ? json_encode($this->lights) : null,
