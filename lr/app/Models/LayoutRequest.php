@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class LayoutRequest extends Model
 {
@@ -30,5 +31,34 @@ class LayoutRequest extends Model
     public function claimedBy()
     {
         return $this->belongsTo(User::class, 'claimed_by');
+    }
+    
+    /**
+     * Check if the current user can view this request
+     * 
+     * @param bool $showDrafts Whether to show draft requests
+     * @return bool
+     */
+    public function canView(bool $showDrafts = false): bool
+    {
+        $user = Auth::user();
+        
+        // If it's not a draft, anyone can see it
+        if (!$this->is_draft) {
+            return true;
+        }
+        
+        // If showing drafts is turned off, don't show draft requests
+        if (!$showDrafts) {
+            return false;
+        }
+        
+        // Managers and admins can see all drafts
+        if ($user->isManager()) {
+            return true;
+        }
+        
+        // Creator and assigned user can see their drafts
+        return $user->id == $this->entered_by || $user->id == $this->claimed_by;
     }
 }

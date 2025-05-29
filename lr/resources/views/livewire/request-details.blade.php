@@ -243,10 +243,22 @@
                         <button wire:click="confirmClose" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
                             Close Request
                         </button>
+                        
+                        @can('assign', $request)
+                            <button wire:click="confirmAssignUser" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                Assign Request
+                            </button>
+                        @endcan
                     @else
                         <button wire:click="confirmReopen" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
                             Reopen Request
                         </button>
+                        
+                        @can('assign', $request)
+                            <button wire:click="confirmAssignUser" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                Reassign Request
+                            </button>
+                        @endcan
                     @endif
                 </div>
 
@@ -307,6 +319,40 @@
                                 </button>
                                 <button wire:click="reopenRequest" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
                                     Reopen Request
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+                
+                <!-- Assign User Modal -->
+                @if($assignUserConfirmation)
+                    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
+                        <div class="bg-white p-6 rounded shadow-lg max-w-md w-full">
+                            <h3 class="text-lg font-bold mb-4">Assign Request</h3>
+                            <p class="mb-4">Select a user to assign this request to:</p>
+                            
+                            <div class="mb-4">
+                                <label for="userSelect" class="block text-sm font-medium text-gray-700">Select User</label>
+                                <select
+                                    id="userSelect"
+                                    wire:model="selectedUserId"
+                                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                                >
+                                    <option value="">Select a user...</option>
+                                    @foreach($users as $user)
+                                        <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('selectedUserId') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+                            
+                            <div class="flex justify-end space-x-3">
+                                <button wire:click="cancelAssignUser" class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">
+                                    Cancel
+                                </button>
+                                <button wire:click="assignUser" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                    Assign User
                                 </button>
                             </div>
                         </div>

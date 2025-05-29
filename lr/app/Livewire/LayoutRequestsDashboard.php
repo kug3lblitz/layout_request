@@ -4,11 +4,14 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\LayoutRequest;
+use Illuminate\Support\Facades\Auth;
 
 class LayoutRequestsDashboard extends Component
 {
     public $requests = [];
     public $showClosedRequests = false;
+    public $showDrafts = false;
+    public $filteredRequests = [];
 
     public function mount()
     {
@@ -27,11 +30,30 @@ class LayoutRequestsDashboard extends Component
         // Order by express_kit (true first) and then by created_at (newest first)
         $query->orderByDesc('express_kit')->orderByDesc('created_at');
         
-        $this->requests = $query->get();
+        $allRequests = $query->get();
+        
+        // Filter requests based on draft status and user permissions
+        $this->requests = $allRequests->filter(function($request) {
+            return $request->canView($this->showDrafts);
+        });
     }
 
     public function viewRequest($requestId)
     {
+        // Get the request
+        $request = LayoutRequest::find($requestId);
+        
+        if (!$request) {
+            session()->flash('error', 'Request not found.');
+            return;
+        }
+        
+        // Check authorization
+        if (!auth()->user()->can('view', $request)) {
+            session()->flash('error', 'You do not have permission to view this request.');
+            return;
+        }
+        
         // Redirect to the request details page
         return redirect()->route('request-details', ['id' => $requestId]);
     }
@@ -40,17 +62,27 @@ class LayoutRequestsDashboard extends Component
     {
         // Claim the request
         $request = LayoutRequest::find($requestId);
-
-        if ($request->claimed_by) {
-            session()->flash('error', 'Request already claimed by another user.');
+        
+        if (!$request) {
+            session()->flash('error', 'Request not found.');
             return;
         }
 
-        if ($request) {
-            $request->claimed_by = auth()->id();
-            $request->save();
-            session()->flash('message', 'Request claimed successfully!');
+        // Check authorization
+        if (!auth()->user()->can('claim', $request)) {
+            if ($request->claimed_by) {
+                session()->flash('error', 'Request already claimed by another user.');
+            } else if ($request->is_draft) {
+                session()->flash('error', 'You cannot claim this draft request.');
+            } else {
+                session()->flash('error', 'You do not have permission to claim this request.');
+            }
+            return;
         }
+
+        $request->claimed_by = auth()->id();
+        $request->save();
+        session()->flash('message', 'Request claimed successfully! Note: Managers can reassign this request if needed.');
 
         $this->loadRequests();
     }
@@ -59,6 +91,17 @@ class LayoutRequestsDashboard extends Component
     {
         $this->showClosedRequests = !$this->showClosedRequests;
         $this->loadRequests();
+    }
+    
+    public function toggleDrafts()
+    {
+        $this->showDrafts = !$this->showDrafts;
+        $this->loadRequests();
+    }
+    
+    public function isManager()
+    {
+        return Auth::user() && Auth::user()->isManager();
     }
 
     public function render()

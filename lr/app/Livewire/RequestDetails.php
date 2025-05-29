@@ -11,6 +11,7 @@ use App\Notifications\CompletedDrawingNotification;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 use App\Models\User;
+use Illuminate\Support\Collection;
 
 class RequestDetails extends Component
 {
@@ -21,6 +22,9 @@ class RequestDetails extends Component
     public $completedDrawing = null;
     public $notificationEmails = '';
     public $reopenConfirmation = false;
+    public $users;
+    public $selectedUserId = null;
+    public $assignUserConfirmation = false;
 
     // Rules are applied directly in the closeRequest method
     protected $rules = [];
@@ -29,6 +33,12 @@ class RequestDetails extends Component
     {
         // Fetch the layout request by ID
         $this->request = LayoutRequest::findOrFail($id);
+        
+        // Fetch users for assignment dropdown (only if user is manager or admin)
+        if (Auth::user()->isManager()) {
+            $this->users = User::orderBy('name')->get();
+            $this->selectedUserId = $this->request->claimed_by;
+        }
     }
 
     public function confirmClose()
@@ -156,6 +166,52 @@ class RequestDetails extends Component
         $this->request = LayoutRequest::findOrFail($this->request->id);
         
         session()->flash('message', 'Request has been reopened successfully.');
+    }
+    
+    public function confirmAssignUser()
+    {
+        // Check authorization using policy
+        if (!Auth::user()->can('assign', $this->request)) {
+            session()->flash('error', 'You do not have permission to assign requests.');
+            return;
+        }
+        
+        $this->assignUserConfirmation = true;
+    }
+    
+    public function cancelAssignUser()
+    {
+        $this->assignUserConfirmation = false;
+    }
+    
+    public function assignUser()
+    {
+        // Check authorization using policy
+        if (!Auth::user()->can('assign', $this->request)) {
+            session()->flash('error', 'You do not have permission to assign requests.');
+            return;
+        }
+        
+        $this->validate([
+            'selectedUserId' => 'required|exists:users,id',
+        ]);
+        
+        // Update the request with the new assigned user
+        $this->request->claimed_by = $this->selectedUserId;
+        $this->request->save();
+        
+        // Reset the confirmation modal
+        $this->assignUserConfirmation = false;
+        
+        // Fetch fresh data
+        $this->request = LayoutRequest::findOrFail($this->request->id);
+        
+        session()->flash('message', 'Request has been assigned successfully.');
+    }
+    
+    public function isManager()
+    {
+        return Auth::user() && Auth::user()->isManager();
     }
 
     // Pass Carbon to the view
