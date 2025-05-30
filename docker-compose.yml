@@ -43,7 +43,7 @@ services:
       - lr-network
 
   lr-redis:
-    image: redis:latest
+    image: valkey/valkey:latest
     container_name: lr-redis
     restart: unless-stopped
     ports:
