@@ -1,5 +1,5 @@
 {
-  "authHost": "http://lr-app:8000",
+  "authHost": "http://lr-webserver",
   "authEndpoint": "/broadcasting/auth",
   "clients": [],
   "database": "redis",

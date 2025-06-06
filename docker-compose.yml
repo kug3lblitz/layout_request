@@ -3,26 +3,25 @@ services:
     build: .
     container_name: lr-app
     # for new projects
-    # working_dir: /var/www/html
+    working_dir: /var/www/html
     # uncomment these lines and comment the preceding once project is set up
-    working_dir: /var/www/html/lr
-    command: php artisan serve --host=0.0.0.0
+    # working_dir: /var/www/html/lr
     volumes:
       - ./:/var/www/html
-    ports:
-      - "8010:8000"
+    expose:
+      - "9000"
     networks:
       - lr-network
 
   lr-webserver:
-    image: nginx:alpine
+    build: ./docker/nginx
     container_name: lr-webserver
     restart: unless-stopped
+    privileged: true
     ports:
-      - "86:80"
+      - "80:80"
     volumes:
       - ./:/var/www/html
-      - ./docker/nginx/conf.d:/etc/nginx/conf.d
     networks:
       - lr-network
 
@@ -38,7 +37,7 @@ services:
     volumes:
       - lrdata:/var/lib/mysql
     ports:
-      - "3309:3306"
+      - "3306:3306"
     networks:
       - lr-network
 
@@ -47,7 +46,20 @@ services:
     container_name: lr-redis
     restart: unless-stopped
     ports:
-      - "6380:6379"
+      - "6379:6379"
+    networks:
+      - lr-network
+
+  lr-mailpit:
+    image: axllent/mailpit:latest
+    container_name: lr-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"  # Web interface
+      - "1025:1025"  # SMTP server
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
     networks:
       - lr-network
 
@@ -62,8 +74,8 @@ services:
     environment:
       - REDIS_HOST=lr-redis
       - REDIS_PORT=6379
-      - LARAVEL_HOST=lr-app
-      - LARAVEL_PORT=8000
+      - LARAVEL_HOST=lr-webserver
+      - LARAVEL_PORT=80
       - NODE_ENV=production
     volumes:
       - ./lr:/app

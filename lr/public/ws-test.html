@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.connecting {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        .test-section {
+            border-top: 1px solid #dee2e6;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebSocket Connection Test</h1>
+        <p>This page tests the WebSocket connection to the Laravel Echo server.</p>
+        
+        <div id="status" class="status disconnected">
+            Status: Disconnected
+        </div>
+        
+        <div>
+            <button onclick="testBasicSocketIO()">Test Basic Socket.IO</button>
+            <button onclick="testEchoConnection()">Test Laravel Echo</button>
+            <button onclick="testBroadcastAuth()">Test Broadcast Auth</button>
+            <button onclick="clearLog()">Clear Log</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Connection Information</h3>
+            <div id="connection-info">
+                <p><strong>Host:</strong> <span id="host-info">-</span></p>
+                <p><strong>Socket ID:</strong> <span id="socket-id">-</span></p>
+                <p><strong>Transport:</strong> <span id="transport-info">-</span></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Log Output</h3>
+            <div id="log" class="log"></div>
+        </div>
+    </div>
+
+    <!-- Load Socket.IO from CDN for testing -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    
+    <script>
+        let socket = null;
+        let echoSocket = null;
+        
+        const statusEl = document.getElementById('status');
+        const logEl = document.getElementById('log');
+        const hostInfoEl = document.getElementById('host-info');
+        const socketIdEl = document.getElementById('socket-id');
+        const transportInfoEl = document.getElementById('transport-info');
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+            logEl.innerHTML += `<div style="color: ${color}">[${timestamp}] ${message}</div>`;
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(`[WebSocket Test] ${message}`);
+        }
+        
+        function updateStatus(status, className) {
+            statusEl.textContent = `Status: ${status}`;
+            statusEl.className = `status ${className}`;
+        }
+        
+        function updateConnectionInfo() {
+            if (socket) {
+                hostInfoEl.textContent = `${window.location.hostname}:6001`;
+                socketIdEl.textContent = socket.id || 'Not connected';
+                transportInfoEl.textContent = socket.io?.engine?.transport?.name || 'Unknown';
+            } else {
+                hostInfoEl.textContent = '-';
+                socketIdEl.textContent = '-';
+                transportInfoEl.textContent = '-';
+            }
+        }
+        
+        function testBasicSocketIO() {
+            log('Testing basic Socket.IO connection...');
+            updateStatus('Connecting...', 'connecting');
+            
+            if (socket) {
+                socket.disconnect();
+            }
+            
+            const host = `${window.location.hostname}:6001`;
+            log(`Connecting to: ${host}`);
+            
+            socket = io(`http://${host}`, {
+                transports: ['websocket', 'polling'],
+                upgrade: true,
+                rememberUpgrade: false,
+                timeout: 10000
+            });
+            
+            socket.on('connect', () => {
+                log('✅ Socket.IO connected successfully!', 'success');
+                updateStatus('Connected', 'connected');
+                updateConnectionInfo();
+                log(`Socket ID: ${socket.id}`, 'success');
+                log(`Transport: ${socket.io.engine.transport.name}`, 'success');
+            });
+            
+            socket.on('disconnect', (reason) => {
+                log(`❌ Socket.IO disconnected: ${reason}`, 'error');
+                updateStatus('Disconnected', 'disconnected');
+                updateConnectionInfo();
+            });
+            
+            socket.on('connect_error', (error) => {
+                log(`❌ Socket.IO connection error: ${error.message}`, 'error');
+                updateStatus('Connection Error', 'disconnected');
+                updateConnectionInfo();
+            });
+            
+            socket.on('error', (error) => {
+                log(`❌ Socket.IO error: ${error}`, 'error');
+            });
+        }
+        
+        function testEchoConnection() {
+            log('Testing Laravel Echo connection...');
+            
+            // Check if Laravel Echo is available from the main app
+            if (typeof window.Echo !== 'undefined') {
+                log('✅ Laravel Echo is available from main app', 'success');
+                testEchoFromApp();
+            } else {
+                log('⚠️ Laravel Echo not available, creating manual test', 'error');
+                testManualEcho();
+            }
+        }
+        
+        function testEchoFromApp() {
+            try {
+                const echoConnector = window.Echo.connector;
+                
+                if (echoConnector && echoConnector.socket) {
+                    log('✅ Echo connector found', 'success');
+                    
+                    if (echoConnector.socket.connected) {
+                        log(`✅ Echo is connected with Socket ID: ${echoConnector.socket.id}`, 'success');
+                    } else {
+                        log('⚠️ Echo socket exists but not connected', 'error');
+                    }
+                    
+                    // Test channel subscription
+                    const testChannel = window.Echo.channel('test-channel');
+                    log('✅ Test channel subscription created', 'success');
+                    
+                } else {
+                    log('❌ Echo connector or socket not found', 'error');
+                }
+            } catch (error) {
+                log(`❌ Error testing Echo: ${error.message}`, 'error');
+            }
+        }
+        
+        function testManualEcho() {
+            log('Creating manual Echo test...');
+            
+            // This would require loading Echo library manually
+            log('⚠️ Manual Echo test requires Echo library to be loaded', 'error');
+        }
+        
+        function testBroadcastAuth() {
+            log('Testing broadcast authentication endpoint...');
+            
+            fetch('/broadcasting/auth', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                },
+                body: JSON.stringify({
+                    socket_id: socket?.id || 'test-socket-id',
+                    channel_name: 'test-channel'
+                })
+            })
+            .then(response => {
+                log(`Broadcast auth response status: ${response.status}`);
+                if (response.status === 200) {
+                    log('✅ Broadcast auth endpoint accessible', 'success');
+                } else if (response.status === 403) {
+                    log('⚠️ Broadcast auth returned 403 (expected if not authenticated)', 'error');
+                } else if (response.status === 302) {
+                    log('⚠️ Broadcast auth redirected (probably to login)', 'error');
+                } else {
+                    log(`❌ Unexpected response: ${response.status}`, 'error');
+                }
+                return response.text();
+            })
+            .then(text => {
+                log(`Response body: ${text.substring(0, 200)}...`);
+            })
+            .catch(error => {
+                log(`❌ Broadcast auth error: ${error.message}`, 'error');
+            });
+        }
+        
+        function clearLog() {
+            logEl.innerHTML = '';
+        }
+        
+        // Auto-start basic test on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            log('WebSocket Test Page Loaded');
+            log(`Current URL: ${window.location.href}`);
+            log(`Testing connection to: ${window.location.hostname}:6001`);
+            
+            // Test if the Echo server is reachable
+            fetch(`http://${window.location.hostname}:6001/socket.io/?EIO=4&transport=polling`)
+                .then(response => {
+                    if (response.ok) {
+                        log('✅ Echo server is reachable', 'success');
+                        testBasicSocketIO();
+                    } else {
+                        log(`❌ Echo server returned status: ${response.status}`, 'error');
+                    }
+                })
+                .catch(error => {
+                    log(`❌ Cannot reach Echo server: ${error.message}`, 'error');
+                });
+        });
+    </script>
+</body>
+</html>
