@@ -26,6 +26,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // Manually register the password broker manager
+        $this->app->singleton('auth.password', function ($app) {
+            return new \Illuminate\Auth\Passwords\PasswordBrokerManager($app);
+        });
     }
 }
