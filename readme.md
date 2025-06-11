@@ -1,5 +1,11 @@
 # layout request template
 
+## for production - needed for email service
+```
+composer require symfony/postmark-mailer
+composer require symfony/http-client
+```
+
 ## NEW SETUP FLOW
 ### create network
 lr-network is "external" so you'll need to create it first
@@ -10,17 +16,6 @@ docker network create lr-network
 if you're newly setting up for the first time on a machine, create the network,
 juggle the comments in docker-compose, composer update, then kill the process,
 juggle comments, and restart.
-
-### SMTP setup, once it's ready to go
-- switch mailer from log to smtp in .env
-```
-   MAIL_MAILER=smtp
-   MAIL_HOST=your-smtp-server.com
-   MAIL_PORT=587
-   MAIL_USERNAME=your-email@company.com
-   MAIL_PASSWORD=your-password
-   MAIL_FROM_ADDRESS=your-email@company.com
-```
 
 ### Rebuild assets
 docker exec -it lr-app npm run build
