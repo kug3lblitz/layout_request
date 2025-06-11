@@ -34,7 +34,9 @@ class NewCommentNotification extends Notification implements ShouldQueue
      */
     public function shouldSend(object $notifiable): bool
     {
-        $cacheKey = "comment_notification_sent_{$this->layoutRequest->id}_{$notifiable->id}";
+        // Get a unique identifier for the notifiable
+        $notifiableId = $notifiable->id ?? $notifiable->routes['mail'] ?? 'anonymous';
+        $cacheKey = "comment_notification_sent_{$this->layoutRequest->id}_{$notifiableId}";
 
         // Check if we've sent a notification in the last 10 minutes
         if (Cache::has($cacheKey)) {

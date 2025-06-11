@@ -3,9 +3,9 @@ services:
     build: .
     container_name: lr-app
     # for new projects
-    working_dir: /var/www/html
+    # working_dir: /var/www/html
     # uncomment these lines and comment the preceding once project is set up
-    # working_dir: /var/www/html/lr
+    working_dir: /var/www/html/lr
     volumes:
       - ./:/var/www/html
     expose:
