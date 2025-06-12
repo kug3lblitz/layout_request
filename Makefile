@@ -3,29 +3,29 @@ setup:
 	@make up
 
 build:
-	docker-compose build --no-cache --force-rm
+	podman-compose build --no-cache --force-rm
 
 shell:
-	docker exec -it lr-app ash
+	podman exec -it lr-app ash
 
 stop:
-	docker-compose stop
+	podman-compose stop
 
 up:
-	docker-compose up -d
+	podman-compose up -d
 
 down:
-	docker-compose down
+	podman-compose down
 
 purge:
-	docker system prune -a --volumes
+	podman system prune -a --volumes
 
 composer-update:
-	docker exec lr-app ash -c "composer update"
+	podman exec lr-app ash -c "composer update"
 
 data-seed:
-	docker exec lr-app ash -c "php artisan migrate"
-	docker exec lr-app ash -c "php artisan db:seed"
+	podman exec lr-app ash -c "php artisan migrate"
+	podman exec lr-app ash -c "php artisan db:seed"
 
 data:
-	docker exec lr-app ash -c "php artisan migrate"
+	podman exec lr-app ash -c "php artisan migrate"

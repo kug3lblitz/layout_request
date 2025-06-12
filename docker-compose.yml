@@ -13,13 +13,30 @@ services:
     networks:
       - lr-network
 
+# port settings will be different depending on if you're using podman
+# or docker. If you're using podman, and running into a privileged port something
+# or other error, verify by doing podman machine ssh, followed by
+# sysctl net.ipv4.ip_unprivileged_port_start. It will return the port
+# that you should alias for the webserver, or whatever you're doing
+# ## FOR PRODUCTION, you'd want to modify the sysctl net.ipv4.ip_unprivileged_port_start value
+# on the host system/physical server, e.g. net.ipv4.ip_unprivileged_port_start=80
+# changes to this file can be applied immediately with sudo sysctl -p, or restart.
+# podman machine stop podman machine start
+# on an actual server, there's obviously no vm, so the edits are done to the host sysctl
+# or create a new file, ex /etc/sysctl.d/99-lr-podman.conf add that line, then restart
+# also, once this is done, the webserver assignment in the dockerfile can be 80:80
+# NOTE: this unprivileged "hack" is usually not that insecure, since 80/443 need to be exposed
+# anyway for a webserver to be generally accessible.
   lr-webserver:
     build: ./docker/nginx
     container_name: lr-webserver
     restart: unless-stopped
     privileged: true
     ports:
-      - "80:80"
+      # docker port assignment
+      # - "80:80"
+      # podman port assignment, from vm sysctl
+      - "1024:80"
     volumes:
       - ./:/var/www/html
     networks:
