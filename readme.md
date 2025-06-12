@@ -1,5 +1,7 @@
 # layout request template
 
+Current development branch's latest commits are for podman compatibility
+
 ## for production - needed for email service
 ```
 composer require symfony/postmark-mailer
