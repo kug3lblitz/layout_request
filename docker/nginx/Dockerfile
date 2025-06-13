@@ -1,4 +1,4 @@
-FROM nginx:alpine
+FROM docker.io/nginx:alpine
 
 # Create www user and group with UID/GID 1000
 RUN addgroup -g 1000 -S www && \

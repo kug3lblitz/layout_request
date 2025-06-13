@@ -1,6 +1,41 @@
 # layout request template
 
-## NEW SETUP FLOW
+## Podman Setup (Recommended)
+
+### Prerequisites
+- Podman and podman-compose installed
+- User UID 1000 (check with `id $(whoami)`)
+
+### Quick Start
+```bash
+# Create network
+podman network create lr-network
+
+# Build and start services
+podman compose build
+podman compose up -d
+
+# Install PHP dependencies (required step)
+podman exec -it --user root lr-app composer install --working-dir=/var/www/html/lr
+
+# Fix permissions
+podman exec -it --user root lr-app chown -R www:www /var/www/html/lr/vendor
+
+# Fix git warnings
+podman exec -it lr-app git config --global --add safe.directory /var/www/html
+podman exec -it lr-app git config --global --add safe.directory /var/www/html/lr
+```
+
+### Access Points
+- **Web Application:** http://localhost:1024
+- **Database:** localhost:3306
+- **Mailpit:** http://localhost:8025
+
+### Troubleshooting
+See `PODMAN_TROUBLESHOOTING.md` for detailed troubleshooting guide and `PODMAN_QUICK_REFERENCE.md` for common commands.
+
+## Docker Setup (Legacy)
+
 ### create network
 lr-network is "external" so you'll need to create it first
 ```
