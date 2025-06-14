@@ -32,6 +32,9 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 # Add user for laravel application
 RUN addgroup -g 1000 www && adduser -u 1000 -G www -s /bin/sh -D www
 
+# Configure PHP-FPM to listen on all interfaces for container communication
+RUN sed -i 's/listen = 127.0.0.1:9000/listen = 0.0.0.0:9000/' /usr/local/etc/php-fpm.d/www.conf
+
 # Copy application files
 COPY . /var/www/html
 
