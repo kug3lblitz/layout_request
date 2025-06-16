@@ -58,7 +58,7 @@ class NewLayoutRequestNotification extends Notification implements ShouldQueue
             $message->line("**Description:** " . $this->layoutRequest->description);
         }
 
-        return $message->action('View and Claim Request', url("/requests/{$requestId}"))
+        return $message->action('View and Claim Request', route('request-details', $requestId))
                       ->line("Please review and claim this request if you will be handling it.");
     }
 

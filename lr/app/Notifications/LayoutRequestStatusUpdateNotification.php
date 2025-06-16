@@ -89,7 +89,7 @@ class LayoutRequestStatusUpdateNotification extends Notification implements Shou
             $message->line("A completed drawing should be attached or will be sent separately.");
         }
 
-        return $message->action('View Request Details', url("/requests/{$requestId}"))
+        return $message->action('View Request Details', route('request-details', $requestId))
                       ->line("Thank you for using our layout request system.");
     }
 

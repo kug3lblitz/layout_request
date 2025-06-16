@@ -91,7 +91,7 @@ class NewCommentNotification extends Notification implements ShouldQueue
             $message->line("*Note: There have been {$recentCommentsCount} comments in the last 10 minutes. Please check the request for all updates.*");
         }
 
-        return $message->action('View Full Request and Comments', url("/requests/{$requestId}"))
+        return $message->action('View Full Request and Comments', route('request-details', $requestId))
                       ->line("You're receiving this because you are involved with this layout request.");
     }
 

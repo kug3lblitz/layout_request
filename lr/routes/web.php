@@ -9,27 +9,27 @@ Route::get('/', function () {
 })->middleware('guest')->name('welcome');
 
 Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('dashboard');
 
 Route::get('claimed-requests', \App\Livewire\ClaimedRequests::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('claimed-requests');
 
 Route::get('new-request', \App\Livewire\NewRequest::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('new-request');
 
 Route::get('incomplete-requests', \App\Livewire\IncompleteRequests::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('incomplete-requests');
 
 Route::get('edit-request/{id}', \App\Livewire\NewRequest::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('edit-request');
 
 Route::get('layout-requests/create', \App\Livewire\NewRequest::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('layout-requests.create');
 
 Route::post('new-request', [LayoutRequestController::class, 'store'])
@@ -56,8 +56,13 @@ Route::post('unclaim/{id}', [LayoutRequestController::class, 'unclaim'])
 //     ->name('profile');
 
 Route::get('request-details/{id}', \App\Livewire\RequestDetails::class)
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth.redirect', 'verified'])
     ->name('request-details');
+
+// Backward compatibility route for email links
+Route::get('requests/{id}', function ($id) {
+    return redirect()->route('request-details', $id);
+})->middleware(['auth.redirect', 'verified']);
 
 // Broadcasting routes
 Broadcast::routes(['middleware' => ['auth']]);

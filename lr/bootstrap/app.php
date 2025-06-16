@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
+            'auth.redirect' => \App\Http\Middleware\RedirectIfUnauthenticated::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

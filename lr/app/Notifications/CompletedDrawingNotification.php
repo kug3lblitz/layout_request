@@ -45,7 +45,7 @@ class CompletedDrawingNotification extends Notification implements ShouldQueue
             ->greeting("Hello!")
             ->line("The layout request for {$customer} has been completed and closed.")
             ->line("Please find the completed drawing attached to this email.")
-            ->action('View Request Details', url("/requests/{$requestId}"))
+            ->action('View Request Details', route('request-details', $requestId))
             ->line("Thank you for using our layout request system.")
             ->attach($this->isStoredInPublicDisk ? storage_path('app/public/' . $this->drawingPath) : storage_path('app/' . $this->drawingPath), [
                 'mime' => 'application/pdf',
