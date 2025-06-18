@@ -270,6 +270,19 @@
                             <p class="mb-4">Are you sure you want to close this request?</p>
                             
                             <div class="mb-4">
+                                <label for="drawingNumber" class="block text-sm font-medium text-gray-700">Drawing Number</label>
+                                <input 
+                                    id="drawingNumber"
+                                    type="text"
+                                    wire:model.defer="drawingNumber"
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"
+                                    placeholder="Enter drawing number (e.g., DWG-2024-001)"
+                                    required
+                                />
+                                @error('drawingNumber') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div class="mb-4">
                                 <label for="completedDrawing" class="block text-sm font-medium text-gray-700">Upload Completed Drawing (PDF only)</label>
                                 <input 
                                     id="completedDrawing"

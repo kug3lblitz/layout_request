@@ -165,7 +165,7 @@
 
                             <div>
                                 <!-- Radius Sizes -->
-                                <div id="radius_sizes" style="display: {{ isset($corners) && $corners === 'radius' ? 'block' : 'none' }};">
+                                <div id="radius_sizes" style="display: {{ isset($corners) && $corners === 'Radius' ? 'block' : 'none' }};">
                                     <x-input-label :value="__('Radius Sizes')" />
                                     <div class="mt-2 space-y-2">
                                         <div class="flex items-center">
@@ -184,7 +184,7 @@
                                 </div>
 
                                 <!-- Diagonal Sizes -->
-                                <div id="diagonal_sizes" style="display: {{ isset($corners) && $corners === 'diagonal' ? 'block' : 'none' }};">
+                                <div id="diagonal_sizes" style="display: {{ isset($corners) && $corners === 'Diagonal' ? 'block' : 'none' }};">
                                     <x-input-label :value="__('Diagonal Sizes')" />
                                     <div class="mt-2 space-y-2">
                                         <div class="flex items-center">

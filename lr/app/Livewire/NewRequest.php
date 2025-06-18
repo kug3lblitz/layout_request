@@ -109,8 +109,8 @@ class NewRequest extends Component
             $this->pool_shape = 'Rectangle';
             $this->panel_line = 'Samson Steel 14 Gauge';
             $this->dig_type = 'Diving';
-            $this->corners = 'Radius';
-            $this->corner_size = '6in';
+            $this->corners = '';
+            $this->corner_size = '';
             $this->coping = 'Bullnose/Flex';
             $this->deck_support = 'none';
             $this->auto_cover = 'No';

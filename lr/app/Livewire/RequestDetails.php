@@ -21,6 +21,7 @@ class RequestDetails extends Component
     public $request;
     public $closeConfirmation = false;
     public $completedDrawing = null;
+    public $drawingNumber = '';
     public $notificationEmails = '';
     public $reopenConfirmation = false;
     public $users;
@@ -57,6 +58,7 @@ class RequestDetails extends Component
     {
         $this->closeConfirmation = false;
         $this->completedDrawing = null;
+        $this->drawingNumber = '';
         $this->notificationEmails = '';
     }
     
@@ -72,15 +74,19 @@ class RequestDetails extends Component
 
     public function closeRequest()
     {
-        // Validate the completed drawing (must be PDF)
+        // Validate the completed drawing (must be PDF) and drawing number
         $this->validate([
             'completedDrawing' => 'required|file|mimes:pdf|max:10240',
+            'drawingNumber' => 'required|string|max:255|regex:/^[a-zA-Z0-9\-_\s]+$/',
             'notificationEmails' => 'nullable|string',
         ]);
 
         try {
-            // Store the completed drawing
-            $drawingPath = $this->completedDrawing->store('completed_drawings', 'public');
+            // Store the completed drawing with custom name
+            $fileName = preg_replace('/[^a-zA-Z0-9\-_\s]/', '', $this->drawingNumber);
+            $fileName = preg_replace('/\s+/', '_', trim($fileName));
+            $fileName = $fileName . '.pdf';
+            $drawingPath = $this->completedDrawing->storeAs('completed_drawings', $fileName, 'public');
             
             // Update the layout request - simple approach to avoid constraints
             $oldStatus = $this->request->status;
@@ -117,6 +123,7 @@ class RequestDetails extends Component
             // Reset the form
             $this->closeConfirmation = false;
             $this->completedDrawing = null;
+            $this->drawingNumber = '';
             $this->notificationEmails = '';
             
             // Fetch fresh data
