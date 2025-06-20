@@ -27,6 +27,9 @@ RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS \
 # Copy Composer from the official Composer image
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 
+# Copy development PHP configuration
+COPY docker/php/development.ini /usr/local/etc/php/conf.d/development.ini
+
 # Add user for laravel application
 RUN addgroup -g 1000 www && adduser -u 1000 -G www -s /bin/sh -D www
 

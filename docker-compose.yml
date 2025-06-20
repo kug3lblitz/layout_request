@@ -8,6 +8,7 @@ services:
     working_dir: /var/www/html/lr
     volumes:
       - ./:/var/www/html
+      - ./docker/php/development.ini:/usr/local/etc/php/conf.d/development.ini:ro
     expose:
       - "9000"
     networks:
@@ -110,6 +111,7 @@ services:
       "
     volumes:
       - ./:/var/www/html
+      - ./docker/php/development.ini:/usr/local/etc/php/conf.d/development.ini:ro
     depends_on:
       - lr-app
       - lr-redis

@@ -8,6 +8,10 @@ use App\Models\LayoutRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use App\Services\LayoutRequestNotificationService;
+use App\Services\ImageCompressionService;
+use App\Jobs\CompressImageJob;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class NewRequest extends Component
 {
@@ -69,7 +73,7 @@ class NewRequest extends Component
         'deck_support_quantity' => 'nullable|integer|min:1',
         'auto_cover' => 'nullable|string|in:Yes,No',
         'description' => 'nullable|string|max:5000',
-        'attachments.*' => 'nullable|file|max:10240', // 10MB max per file, validate each
+        'attachments.*' => 'nullable|file|max:10240|mimes:jpeg,jpg,png,gif,bmp,webp,pdf,txt,csv,doc,docx,xls,xlsx', // 10MB max, secure file types only
         'steps' => 'nullable|array',
         'steps.*.material' => 'nullable|string',
         'steps.*.type' => 'nullable|string',
@@ -212,17 +216,51 @@ class NewRequest extends Component
             $draft = LayoutRequest::find($this->request_id);
             $draft->update($data);
 
-            // handle file uploads
+            // handle file uploads with compression
             if (!empty($this->attachments)) {
+                \Log::info('Processing file uploads for draft update', [
+                    'files_count' => count($this->attachments),
+                    'draft_id' => $draft->id
+                ]);
+                
+                $compressionService = new ImageCompressionService();
                 $paths = [];
-                foreach ($this->attachments as $attachment) {
-                    $paths[] = $attachment->store('attachments', 'public');
+                foreach ($this->attachments as $index => $attachment) {
+                    $originalSize = $attachment->getSize();
+                    $originalName = $attachment->getClientOriginalName();
+                    
+                    \Log::info('Processing file upload', [
+                        'file_index' => $index,
+                        'original_name' => $originalName,
+                        'original_size' => $originalSize,
+                        'original_size_formatted' => ImageCompressionService::formatFileSize($originalSize),
+                        'mime_type' => $attachment->getMimeType()
+                    ]);
+                    
+                    $storedPath = $compressionService->compressAndStore($attachment, 'attachments', 'public');
+                    if ($storedPath) {
+                        $paths[] = $storedPath;
+                        \Log::info('File uploaded successfully', [
+                            'original_name' => $originalName,
+                            'stored_path' => $storedPath
+                        ]);
+                    } else {
+                        \Log::error('Failed to upload file', [
+                            'original_name' => $originalName,
+                            'original_size' => $originalSize
+                        ]);
+                    }
                 }
 
                 if (!empty($paths)) {
                     $existingPaths = $draft->dwg ? json_decode($draft->dwg, true) : [];
                     $draft->dwg = json_encode(array_merge($existingPaths, $paths));
                     $draft->save();
+                    \Log::info('Updated draft with new attachments', [
+                        'draft_id' => $draft->id,
+                        'new_files_count' => count($paths),
+                        'total_files_count' => count(array_merge($existingPaths, $paths))
+                    ]);
                 }
             }
 
@@ -232,16 +270,49 @@ class NewRequest extends Component
             $draft = LayoutRequest::create($data);
             $this->request_id = $draft->id;
 
-            // handle file uploads
+            // handle file uploads with compression
             if (!empty($this->attachments)) {
+                \Log::info('Processing file uploads for new draft', [
+                    'files_count' => count($this->attachments),
+                    'draft_id' => $draft->id
+                ]);
+                
+                $compressionService = new ImageCompressionService();
                 $paths = [];
-                foreach ($this->attachments as $attachment) {
-                    $paths[] = $attachment->store('attachments', 'public');
+                foreach ($this->attachments as $index => $attachment) {
+                    $originalSize = $attachment->getSize();
+                    $originalName = $attachment->getClientOriginalName();
+                    
+                    \Log::info('Processing file upload', [
+                        'file_index' => $index,
+                        'original_name' => $originalName,
+                        'original_size' => $originalSize,
+                        'original_size_formatted' => ImageCompressionService::formatFileSize($originalSize),
+                        'mime_type' => $attachment->getMimeType()
+                    ]);
+                    
+                    $storedPath = $compressionService->compressAndStore($attachment, 'attachments', 'public');
+                    if ($storedPath) {
+                        $paths[] = $storedPath;
+                        \Log::info('File uploaded successfully', [
+                            'original_name' => $originalName,
+                            'stored_path' => $storedPath
+                        ]);
+                    } else {
+                        \Log::error('Failed to upload file', [
+                            'original_name' => $originalName,
+                            'original_size' => $originalSize
+                        ]);
+                    }
                 }
 
                 if (!empty($paths)) {
                     $draft->dwg = json_encode($paths);
                     $draft->save();
+                    \Log::info('Saved new draft with attachments', [
+                        'draft_id' => $draft->id,
+                        'files_count' => count($paths)
+                    ]);
                 }
             }
 
@@ -302,17 +373,51 @@ class NewRequest extends Component
                 $request->status = 'open';
                 $request->update($data);
 
-                // handle file uploads
+                // handle file uploads with compression
                 if (!empty($this->attachments)) {
+                    \Log::info('Processing file uploads for request submission (update)', [
+                        'files_count' => count($this->attachments),
+                        'request_id' => $request->id
+                    ]);
+                    
+                    $compressionService = new ImageCompressionService();
                     $paths = [];
-                    foreach ($this->attachments as $attachment) {
-                        $paths[] = $attachment->store('attachments', 'public');
+                    foreach ($this->attachments as $index => $attachment) {
+                        $originalSize = $attachment->getSize();
+                        $originalName = $attachment->getClientOriginalName();
+                        
+                        \Log::info('Processing file upload', [
+                            'file_index' => $index,
+                            'original_name' => $originalName,
+                            'original_size' => $originalSize,
+                            'original_size_formatted' => ImageCompressionService::formatFileSize($originalSize),
+                            'mime_type' => $attachment->getMimeType()
+                        ]);
+                        
+                        $storedPath = $compressionService->compressAndStore($attachment, 'attachments', 'public');
+                        if ($storedPath) {
+                            $paths[] = $storedPath;
+                            \Log::info('File uploaded successfully', [
+                                'original_name' => $originalName,
+                                'stored_path' => $storedPath
+                            ]);
+                        } else {
+                            \Log::error('Failed to upload file', [
+                                'original_name' => $originalName,
+                                'original_size' => $originalSize
+                            ]);
+                        }
                     }
 
                     if (!empty($paths)) {
                         $existingPaths = $request->dwg ? json_decode($request->dwg, true) : [];
                         $request->dwg = json_encode(array_merge($existingPaths, $paths));
                         $request->save();
+                        \Log::info('Updated request with new attachments', [
+                            'request_id' => $request->id,
+                            'new_files_count' => count($paths),
+                            'total_files_count' => count(array_merge($existingPaths, $paths))
+                        ]);
                     }
                 }
 
@@ -327,16 +432,49 @@ class NewRequest extends Component
                 $request->status = 'open';
                 $request->save();
 
-                // handle file uploads
+                // handle file uploads with compression
                 if (!empty($this->attachments)) {
+                    \Log::info('Processing file uploads for new request submission', [
+                        'files_count' => count($this->attachments),
+                        'request_id' => $request->id
+                    ]);
+                    
+                    $compressionService = new ImageCompressionService();
                     $paths = [];
-                    foreach ($this->attachments as $attachment) {
-                        $paths[] = $attachment->store('attachments', 'public');
+                    foreach ($this->attachments as $index => $attachment) {
+                        $originalSize = $attachment->getSize();
+                        $originalName = $attachment->getClientOriginalName();
+                        
+                        \Log::info('Processing file upload', [
+                            'file_index' => $index,
+                            'original_name' => $originalName,
+                            'original_size' => $originalSize,
+                            'original_size_formatted' => ImageCompressionService::formatFileSize($originalSize),
+                            'mime_type' => $attachment->getMimeType()
+                        ]);
+                        
+                        $storedPath = $compressionService->compressAndStore($attachment, 'attachments', 'public');
+                        if ($storedPath) {
+                            $paths[] = $storedPath;
+                            \Log::info('File uploaded successfully', [
+                                'original_name' => $originalName,
+                                'stored_path' => $storedPath
+                            ]);
+                        } else {
+                            \Log::error('Failed to upload file', [
+                                'original_name' => $originalName,
+                                'original_size' => $originalSize
+                            ]);
+                        }
                     }
 
                     if (!empty($paths)) {
                         $request->dwg = json_encode($paths);
                         $request->save();
+                        \Log::info('Saved new request with attachments', [
+                            'request_id' => $request->id,
+                            'files_count' => count($paths)
+                        ]);
                     }
                 }
 
@@ -470,6 +608,8 @@ class NewRequest extends Component
             $this->ladders = array_values($this->ladders); // Re-index array
         }
     }
+
+
 
     public function render()
     {
