@@ -48,6 +48,7 @@ class CompletedDrawingNotification extends Notification implements ShouldQueue
             ->action('View Request Details', route('request-details', $requestId))
             ->line("Thank you for using our layout request system.")
             ->attach($this->isStoredInPublicDisk ? storage_path('app/public/' . $this->drawingPath) : storage_path('app/' . $this->drawingPath), [
+                'as' => basename($this->drawingPath),
                 'mime' => 'application/pdf',
             ]);
     }

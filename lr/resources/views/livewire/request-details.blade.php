@@ -181,19 +181,7 @@
                     @if($request->closed_on)
                         <p><strong>Closed On:</strong> {{ \Carbon\Carbon::parse($request->closed_on)->format('Y-m-d') }}</p>
                         @php
-                            $completedDrawingPath = null;
-                            
-                            // Look for a PDF in the dwg field that could be a completed drawing
-                            if($request->dwg) {
-                                $attachments = json_decode($request->dwg, true);
-                                if(is_array($attachments) && count($attachments) > 0) {
-                                    // Get the last attachment added after the request was closed
-                                    $latestAttachment = end($attachments);
-                                    if(is_string($latestAttachment)) {
-                                        $completedDrawingPath = $latestAttachment;
-                                    }
-                                }
-                            }
+                            $completedDrawingPath = $request->completed_drawing;
                         @endphp
                         
                         @if($completedDrawingPath)

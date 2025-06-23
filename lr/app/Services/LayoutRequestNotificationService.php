@@ -163,17 +163,8 @@ class LayoutRequestNotificationService
             ));
         }
 
-        // Also send status update notification
-        $this->notifyStatusChange(
-            $layoutRequest,
-            'closed',
-            $closedBy,
-            'open',
-            'closed',
-            null,
-            null,
-            $additionalEmails
-        );
+        // Don't send separate status update notification as the completed drawing notification
+        // already contains the closure information
     }
 
     /**

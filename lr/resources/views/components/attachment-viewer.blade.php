@@ -9,7 +9,7 @@
                 </svg>
                 Attachments ({{ count($attachments) }})
             </h4>
-            
+
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @foreach ($attachments as $index => $attachment)
                     @php
@@ -18,24 +18,24 @@
                         $isImage = in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp']);
                         $isPdf = $extension === 'pdf';
                         $isDocument = in_array($extension, ['doc', 'docx', 'xls', 'xlsx', 'txt', 'csv']);
-                        
+
                         // Get file size if possible - handle different path formats
                         $filePath = public_path('storage/' . $attachment);
                         $fileSize = file_exists($filePath) ? filesize($filePath) : null;
                         $fileSizeFormatted = $fileSize ? \App\Services\ImageCompressionService::formatFileSize($fileSize) : 'Unknown size';
-                        
+
                         // Check if file actually exists for display purposes
                         $fileExists = Storage::disk('public')->exists($attachment);
                         $imageUrl = $fileExists ? Storage::url($attachment) : null;
                     @endphp
-                    
+
                     <div class="bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden">
                         <!-- File Preview/Icon -->
                         <div class="aspect-square bg-gray-50 flex items-center justify-center relative group">
                             @if ($isImage && $fileExists)
                                 <!-- Image Preview -->
-                                <img src="{{ $imageUrl }}" 
-                                     alt="{{ $filename }}" 
+                                <img src="{{ $imageUrl }}"
+                                     alt="{{ $filename }}"
                                      class="w-full h-full object-cover cursor-pointer"
                                      onclick="openImageModal('{{ $imageUrl }}', '{{ $filename }}')"
                                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -82,25 +82,25 @@
                                     </svg>
                                 </div>
                             @endif
-                            
+
                             <!-- File Type Badge -->
                             <div class="absolute top-2 right-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
                                 {{ strtoupper($extension) }}
                             </div>
                         </div>
-                        
+
                         <!-- File Info -->
                         <div class="p-3">
                             <h5 class="text-sm font-medium text-gray-900 truncate mb-1" title="{{ $filename }}">
                                 {{ $filename }}
                             </h5>
                             <p class="text-xs text-gray-500 mb-3">{{ $fileSizeFormatted }}</p>
-                            
+
                             <!-- Action Buttons -->
                             <div class="flex space-x-2">
                                 @if ($fileExists)
                                     @if ($isImage)
-                                        <button onclick="openImageModal('{{ $imageUrl }}', '{{ $filename }}')" 
+                                        <button onclick="openImageModal('{{ $imageUrl }}', '{{ $filename }}')"
                                                 class="flex-1 bg-blue-500 hover:bg-blue-600 text-white text-xs py-2 px-3 rounded transition-colors">
                                             <svg class="w-3 h-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -109,8 +109,8 @@
                                             View
                                         </button>
                                     @else
-                                        <a href="{{ $imageUrl }}" 
-                                           target="_blank" 
+                                        <a href="{{ $imageUrl }}"
+                                           target="_blank"
                                            class="flex-1 bg-blue-500 hover:bg-blue-600 text-white text-xs py-2 px-3 rounded transition-colors text-center">
                                             <svg class="w-3 h-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -118,9 +118,9 @@
                                             Open
                                         </a>
                                     @endif
-                                    
-                                    <a href="{{ $imageUrl }}" 
-                                       download 
+
+                                    <a href="{{ $imageUrl }}"
+                                       download
                                        class="flex-1 bg-gray-500 hover:bg-gray-600 text-white text-xs py-2 px-3 rounded transition-colors text-center">
                                         <svg class="w-3 h-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -139,7 +139,7 @@
             </div>
         </div>
     @else
-        <div class="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+        <div class="text-center py-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300" style="width: 200px;">
             <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
             </svg>
@@ -168,19 +168,19 @@ function openImageModal(imageSrc, imageName) {
     const modal = document.getElementById('imageModal');
     const modalImage = document.getElementById('modalImage');
     const modalImageName = document.getElementById('modalImageName');
-    
+
     modalImage.src = imageSrc;
     modalImage.alt = imageName;
     modalImageName.textContent = imageName;
     modal.classList.remove('hidden');
-    
+
     // Close modal on escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
             closeImageModal();
         }
     });
-    
+
     // Close modal on background click
     modal.addEventListener('click', function(e) {
         if (e.target === modal) {
@@ -192,7 +192,7 @@ function openImageModal(imageSrc, imageName) {
 function closeImageModal() {
     const modal = document.getElementById('imageModal');
     modal.classList.add('hidden');
-    
+
     // Remove event listeners
     document.removeEventListener('keydown', function(e) {
         if (e.key === 'Escape') {

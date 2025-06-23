@@ -86,24 +86,31 @@ class RequestDetails extends Component
             $fileName = preg_replace('/[^a-zA-Z0-9\-_\s]/', '', $this->drawingNumber);
             $fileName = preg_replace('/\s+/', '_', trim($fileName));
             $fileName = $fileName . '.pdf';
+            
+            // Debug logging for production troubleshooting
+            \Log::info('RequestDetails::closeRequest - File naming debug', [
+                'original_drawing_number' => $this->drawingNumber,
+                'cleaned_filename' => $fileName,
+                'uploaded_file_original_name' => $this->completedDrawing->getClientOriginalName(),
+                'uploaded_file_size' => $this->completedDrawing->getSize(),
+            ]);
+            
             $drawingPath = $this->completedDrawing->storeAs('completed_drawings', $fileName, 'public');
+            
+            // Log the final storage path
+            \Log::info('RequestDetails::closeRequest - Storage result', [
+                'drawing_path' => $drawingPath,
+                'full_storage_path' => storage_path('app/public/' . $drawingPath),
+                'file_exists' => file_exists(storage_path('app/public/' . $drawingPath)),
+            ]);
             
             // Update the layout request - simple approach to avoid constraints
             $oldStatus = $this->request->status;
             $this->request->status = 'closed';
             $this->request->closed_on = Carbon::now();
             
-            // Always store in the existing dwg field
-            if ($this->request->dwg) {
-                $dwgData = json_decode($this->request->dwg, true);
-                if (!is_array($dwgData)) {
-                    $dwgData = [];
-                }
-                $dwgData[] = $drawingPath;
-                $this->request->dwg = json_encode($dwgData);
-            } else {
-                $this->request->dwg = json_encode([$drawingPath]);
-            }
+            // Store completed drawing separately from original attachments
+            $this->request->completed_drawing = $drawingPath;
             
             $this->request->save();
 
