@@ -38,10 +38,11 @@ class CompletedDrawingNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $requestId = $this->layoutRequest->id;
+        $orderNumber = $this->layoutRequest->order_number;
         $customer = $this->layoutRequest->customer;
         
         return (new MailMessage)
-            ->subject("Layout Request #{$requestId} - Completed Drawing")
+            ->subject("Layout Request #{$requestId} (Order #{$orderNumber}) - Completed Drawing")
             ->greeting("Hello!")
             ->line("The layout request for {$customer} has been completed and closed.")
             ->line("Please find the completed drawing attached to this email.")

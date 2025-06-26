@@ -26,9 +26,9 @@
                     </div>
 
                     <div>
-                        <x-input-label for="order" :value="__('Order (PO/SO)')" />
-                        <x-text-input id="order" wire:model="order" type="text" class="mt-1 block w-full" required />
-                        <x-input-error :messages="$errors->get('order')" class="mt-2" />
+                        <x-input-label for="order_number" :value="__('Order# (PO/SO)')" />
+                        <x-text-input id="order_number" wire:model="order_number" type="text" class="mt-1 block w-full" required />
+                        <x-input-error :messages="$errors->get('order_number')" class="mt-2" />
                     </div>
 
                     <div>

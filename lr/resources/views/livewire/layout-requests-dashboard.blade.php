@@ -54,6 +54,7 @@
         <thead class="bg-gray-50">
             <tr>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Express</th>
@@ -68,6 +69,7 @@
             @forelse ($requests as $request)
                 <tr class="{{ $request->status === 'closed' ? 'bg-gray-50' : ($request->is_draft ? 'bg-amber-50' : '') }}">
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $request->id }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $request->order_number }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium {{ $request->status === 'closed' ? 'text-red-500' : ($request->is_draft ? 'text-amber-500' : 'text-green-500') }}">
                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
                             {{ $request->status === 'closed' ? 'bg-red-100 text-red-800' :
