@@ -2,6 +2,18 @@
 
 Current development branch's latest commits are for podman compatibility
 
+## side note - if you mistakenly commmit something important, like a token
+```
+# 1. backup
+git branch backup-before-filter
+
+# 2. rewrite history, replacing the token everywhere - this example is using a random value, not a token
+git filter-branch --tree-filter 'find . -type f -not -path "./.git/*" | xargs sed -i /716079ab-6edb-4bc6-846b-974b3000e9c/YOUR_POSTMARK_TOKEN_HERE/g" 2>/dev/null; true' --tag-name-filter cat -- --all
+
+# 3. force push
+git push origin --force --all
+```
+
 ## for production - needed for email service
 ```
 composer require symfony/postmark-mailer
